@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d3425ce3-8ef2-4191-9c8c-8554c9129033" name="Admin@PHUC-BANG 2025-07-01 17:47:15" runUser="PHUC-BANG\Admin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-07-01T17:47:15.3053601+07:00" queuing="2025-07-01T17:47:15.3053606+07:00" start="2025-07-01T17:47:13.6963240+07:00" finish="2025-07-01T17:47:15.3133619+07:00" />
+  <TestSettings name="default" id="f7588ce1-c752-473b-89ab-d5f582fa4473">
+    <Deployment runDeploymentRoot="Admin_PHUC-BANG_2025-07-01_17_47_15" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="16fe81bd-78eb-4021-b0b2-6cfb6f368db2" testId="fd03422f-2510-fa47-afcc-a23a7066320a" testName="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests.Index_ShouldReturnView_WhenUserIsAuthenticated" computerName="PHUC-BANG" duration="00:00:00.1959536" startTime="2025-07-01T17:47:15.1167368+07:00" endTime="2025-07-01T17:47:15.1167533+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16fe81bd-78eb-4021-b0b2-6cfb6f368db2" />
+    <UnitTestResult executionId="1ef44183-fa12-4265-9622-8877198d2d7b" testId="445f9506-e8c8-8a28-06ad-1adbd9a26214" testName="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests.Index_ShouldRedirectToLogin_WhenUserIsNotAuthenticated" computerName="PHUC-BANG" duration="00:00:00.0042495" startTime="2025-07-01T17:47:15.1205505+07:00" endTime="2025-07-01T17:47:15.1205510+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ef44183-fa12-4265-9622-8877198d2d7b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests.Index_ShouldRedirectToLogin_WhenUserIsNotAuthenticated" storage="e:\btl\dnu_resource_booker\tests\frontend.tests\bin\debug\net9.0\dnuresourcebooker.web.tests.dll" id="445f9506-e8c8-8a28-06ad-1adbd9a26214">
+      <Execution id="1ef44183-fa12-4265-9622-8877198d2d7b" />
+      <TestMethod codeBase="E:\BTL\DNU_Resource_Booker\Tests\Frontend.Tests\bin\Debug\net9.0\DNUResourceBooker.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests" name="Index_ShouldRedirectToLogin_WhenUserIsNotAuthenticated" />
+    </UnitTest>
+    <UnitTest name="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests.Index_ShouldReturnView_WhenUserIsAuthenticated" storage="e:\btl\dnu_resource_booker\tests\frontend.tests\bin\debug\net9.0\dnuresourcebooker.web.tests.dll" id="fd03422f-2510-fa47-afcc-a23a7066320a">
+      <Execution id="16fe81bd-78eb-4021-b0b2-6cfb6f368db2" />
+      <TestMethod codeBase="E:\BTL\DNU_Resource_Booker\Tests\Frontend.Tests\bin\Debug\net9.0\DNUResourceBooker.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="DNUResourceBooker.Web.Tests.Controllers.HomeControllerTests" name="Index_ShouldReturnView_WhenUserIsAuthenticated" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fd03422f-2510-fa47-afcc-a23a7066320a" executionId="16fe81bd-78eb-4021-b0b2-6cfb6f368db2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="445f9506-e8c8-8a28-06ad-1adbd9a26214" executionId="1ef44183-fa12-4265-9622-8877198d2d7b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.6+bf9b858c26 (64-bit .NET 9.0.6)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: DNUResourceBooker.Web.Tests&#xD;
+[xUnit.net 00:00:00.24]   Discovered:  DNUResourceBooker.Web.Tests&#xD;
+[xUnit.net 00:00:00.25]   Starting:    DNUResourceBooker.Web.Tests&#xD;
+[xUnit.net 00:00:00.64]   Finished:    DNUResourceBooker.Web.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

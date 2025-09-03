@@ -1,0 +1,340 @@
+@{
+    ViewData["Title"] = "Hỗ trợ";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-dnuBlue mb-4">
+            <i class="fas fa-headset mr-3"></i>Trung tâm hỗ trợ
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Chúng tôi luôn sẵn sàng hỗ trợ bạn sử dụng hệ thống đặt tài nguyên một cách hiệu quả nhất
+        </p>
+    </div>
+
+    <!-- Quick Help Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-book text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Hướng dẫn sử dụng</h3>
+            <p class="text-gray-600 mb-4">Tìm hiểu cách sử dụng các tính năng của hệ thống</p>
+            <a href="#guides" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                Xem hướng dẫn <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-question-circle text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Câu hỏi thường gặp</h3>
+            <p class="text-gray-600 mb-4">Tìm câu trả lời cho những thắc mắc phổ biến</p>
+            <a href="@Url.Action("FAQ", "Home")" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                Xem FAQ <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-envelope text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Liên hệ hỗ trợ</h3>
+            <p class="text-gray-600 mb-4">Gửi yêu cầu hỗ trợ trực tiếp đến chúng tôi</p>
+            <a href="#contact" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                Liên hệ ngay <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- User Guides Section -->
+    <div id="guides" class="mb-12">
+        <h2 class="text-2xl font-bold text-dnuBlue mb-8 text-center">
+            <i class="fas fa-graduation-cap mr-2"></i>Hướng dẫn sử dụng
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- How to Book -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-calendar-check text-dnuBlue mr-2"></i>Hướng dẫn đặt chỗ
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">1</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Tìm kiếm tài nguyên</p>
+                            <p class="text-sm text-gray-600">Sử dụng tính năng tìm kiếm để tìm tài nguyên phù hợp</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">2</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Kiểm tra lịch trống</p>
+                            <p class="text-sm text-gray-600">Xem lịch sử dụng để chọn thời gian phù hợp</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">3</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Điền thông tin đặt chỗ</p>
+                            <p class="text-sm text-gray-600">Nhập đầy đủ thông tin và mục đích sử dụng</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">4</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Gửi yêu cầu và chờ xác nhận</p>
+                            <p class="text-sm text-gray-600">Hệ thống sẽ gửi email xác nhận khi được phê duyệt</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Management -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-user-cog text-dnuBlue mr-2"></i>Quản lý tài khoản
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">1</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Cập nhật thông tin cá nhân</p>
+                            <p class="text-sm text-gray-600">Đảm bảo thông tin cá nhân luôn chính xác</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">2</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Thay đổi mật khẩu</p>
+                            <p class="text-sm text-gray-600">Định kỳ thay đổi mật khẩu để bảo mật</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">3</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Xem lịch sử hoạt động</p>
+                            <p class="text-sm text-gray-600">Theo dõi các lượt đặt chỗ và hoạt động</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-dnuBlue text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                            <span class="text-xs">4</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Quản lý thông báo</p>
+                            <p class="text-sm text-gray-600">Cài đặt nhận thông báo qua email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Common Issues -->
+    <div class="mb-12">
+        <h2 class="text-2xl font-bold text-dnuBlue mb-8 text-center">
+            <i class="fas fa-exclamation-triangle mr-2"></i>Vấn đề thường gặp
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center">
+                    <i class="fas fa-clock text-yellow-500 mr-2"></i>Không thể đặt chỗ
+                </h3>
+                <p class="text-gray-600 mb-3">Kiểm tra các nguyên nhân sau:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Thời gian đã được đặt bởi người khác</li>
+                    <li>• Tài nguyên đang bảo trì</li>
+                    <li>• Vượt quá thời gian đặt trước</li>
+                    <li>• Tài khoản bị khóa</li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center">
+                    <i class="fas fa-envelope text-red-500 mr-2"></i>Không nhận được email
+                </h3>
+                <p class="text-gray-600 mb-3">Các bước khắc phục:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Kiểm tra thư mục spam</li>
+                    <li>• Cập nhật email trong tài khoản</li>
+                    <li>• Liên hệ hỗ trợ để kiểm tra</li>
+                    <li>• Xem thông báo trong hệ thống</li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center">
+                    <i class="fas fa-key text-blue-500 mr-2"></i>Quên mật khẩu
+                </h3>
+                <p class="text-gray-600 mb-3">Cách khôi phục:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Sử dụng tính năng "Quên mật khẩu"</li>
+                    <li>• Kiểm tra email để đặt lại</li>
+                    <li>• Liên hệ admin nếu cần thiết</li>
+                    <li>• Đặt mật khẩu mới an toàn</li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center">
+                    <i class="fas fa-calendar-times text-gray-500 mr-2"></i>Hủy đặt chỗ
+                </h3>
+                <p class="text-gray-600 mb-3">Hướng dẫn hủy:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Vào trang "Lượt đặt của tôi"</li>
+                    <li>• Chọn lượt đặt cần hủy</li>
+                    <li>• Nhấn nút "Hủy đặt chỗ"</li>
+                    <li>• Xác nhận hủy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Support -->
+    <div id="contact" class="bg-white rounded-xl shadow-md p-8">
+        <h2 class="text-2xl font-bold text-dnuBlue mb-8 text-center">
+            <i class="fas fa-phone mr-2"></i>Liên hệ hỗ trợ
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Contact Form -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Gửi yêu cầu hỗ trợ</h3>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên</label>
+                        <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Loại vấn đề</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                            <option value="">Chọn loại vấn đề</option>
+                            <option value="booking">Vấn đề đặt chỗ</option>
+                            <option value="account">Vấn đề tài khoản</option>
+                            <option value="technical">Vấn đề kỹ thuật</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả vấn đề</label>
+                        <textarea rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Mô tả chi tiết vấn đề bạn gặp phải..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-dnuBlue text-white py-3 px-6 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                        <i class="fas fa-paper-plane mr-2"></i>Gửi yêu cầu
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Thông tin liên hệ</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-dnuBlue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-map-marker-alt text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Địa chỉ</p>
+                            <p class="text-sm text-gray-600">Số 56, Vũ Trọng Phụng, Thanh Xuân, Hà Nội</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-dnuBlue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-phone text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Điện thoại</p>
+                            <p class="text-sm text-gray-600">(024) 3557 7999</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-dnuBlue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-sm text-gray-600">booker@dainam.edu.vn</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-dnuBlue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-clock text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Giờ làm việc</p>
+                            <p class="text-sm text-gray-600">Thứ 2 - Thứ 6: 8:00 - 17:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-semibold text-blue-900 mb-2">Thời gian phản hồi</h4>
+                    <p class="text-sm text-blue-800">
+                        Chúng tôi cam kết phản hồi trong vòng 24 giờ làm việc. 
+                        Đối với các vấn đề khẩn cấp, vui lòng gọi điện trực tiếp.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Đang gửi...';
+        submitBtn.disabled = true;
+        
+        // Simulate form submission
+        setTimeout(() => {
+            submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Đã gửi';
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                this.reset();
+            }, 2000);
+        }, 1500);
+    });
+</script> 

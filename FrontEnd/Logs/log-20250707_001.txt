@@ -1,0 +1,609 @@
+2025-07-07 12:29:33.625 +07:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5001: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ ---> System.Net.Sockets.SocketException (10048): Only one usage of each socket address (protocol/network address/port) is normally permitted.
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2025-07-07 12:32:03.984 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-07 12:32:04.046 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:32:04.103 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:32:04.1024653+07:00"
+2025-07-07 12:32:04.135 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:32:08.231 +07:00 [ERR] [TaiNguyenService] Lỗi: No connection could be made because the target machine actively refused it. (localhost:5287)
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5287)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at LoggingHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in E:\DNU_Resource_Booker\FrontEnd\Services\LoggingHandler.cs:line 17
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at DNUResourceBooker.Web.Services.TaiNguyenService.LayTaiNguyenPhoBienAsync() in E:\DNU_Resource_Booker\FrontEnd\Services\TaiNguyenService.cs:line 187
+2025-07-07 12:32:08.241 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 0
+2025-07-07 12:32:17.393 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:32:22.539 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:18.389 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:18.396 +07:00 [INF] [AuthController] POST Logout
+2025-07-07 12:33:18.406 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:18.410 +07:00 [INF] [AuthController] GET Login
+2025-07-07 12:33:18.469 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:18.469 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:25.736 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:25.768 +07:00 [INF] [AuthController] POST Login với email: phucbang38@gmail.com
+2025-07-07 12:33:25.771 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: phucbang38@gmail.com
+2025-07-07 12:33:29.919 +07:00 [ERR] [AuthService] Lỗi khi đăng nhập: No connection could be made because the target machine actively refused it. (localhost:5287)
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5287)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at LoggingHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in E:\DNU_Resource_Booker\FrontEnd\Services\LoggingHandler.cs:line 17
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at DNUResourceBooker.Web.Services.AuthService.DangNhapAsync(LoginModel model) in E:\DNU_Resource_Booker\FrontEnd\Services\AuthService.cs:line 45
+2025-07-07 12:33:29.924 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thất bại
+2025-07-07 12:33:29.944 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:29.944 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:39.719 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:39.721 +07:00 [INF] [AuthController] POST Login với email: admin@dnu.edu.vn
+2025-07-07 12:33:39.722 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: admin@dnu.edu.vn
+2025-07-07 12:33:43.793 +07:00 [ERR] [AuthService] Lỗi khi đăng nhập: No connection could be made because the target machine actively refused it. (localhost:5287)
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:5287)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at LoggingHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in E:\DNU_Resource_Booker\FrontEnd\Services\LoggingHandler.cs:line 17
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at DNUResourceBooker.Web.Services.AuthService.DangNhapAsync(LoginModel model) in E:\DNU_Resource_Booker\FrontEnd\Services\AuthService.cs:line 45
+2025-07-07 12:33:43.798 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thất bại
+2025-07-07 12:33:43.817 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:33:43.817 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:35:42.692 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-07 12:35:42.751 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:35:42.802 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:35:42.8015254+07:00"
+2025-07-07 12:35:42.835 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:35:43.263 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:35:43.360 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:35:43.491 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: 'DNUResourceBooker.Web.Models.TaiNguyenModel' does not contain a definition for 'DonViSucChua'
+   at CallSite.Target(Closure, CallSite, Object)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute1[T0,TRet](CallSite site, T0 arg0)
+   at AspNetCoreGeneratedDocument.Views_Home_Index.ExecuteAsync() in E:\DNU_Resource_Booker\FrontEnd\Views\Home\Index.cshtml:line 119
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeResultAsync>g__Logged|22_0(ResourceInvoker invoker, IActionResult result)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-07-07 12:36:04.294 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-07 12:36:04.368 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:36:04.430 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:36:04.4284487+07:00"
+2025-07-07 12:36:04.463 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:36:04.926 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:36:05.015 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:36:05.127 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: 'DNUResourceBooker.Web.Models.TaiNguyenModel' does not contain a definition for 'DonViSucChua'
+   at CallSite.Target(Closure, CallSite, Object)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute1[T0,TRet](CallSite site, T0 arg0)
+   at AspNetCoreGeneratedDocument.Views_Home_Index.ExecuteAsync() in E:\DNU_Resource_Booker\FrontEnd\Views\Home\Index.cshtml:line 119
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeResultAsync>g__Logged|22_0(ResourceInvoker invoker, IActionResult result)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-07-07 12:40:17.401 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-07 12:40:17.467 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:40:17.517 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:40:17.5162392+07:00"
+2025-07-07 12:40:17.547 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:40:17.983 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:40:18.069 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:40:20.066 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:40:20.072 +07:00 [INF] [AuthController] GET Login
+2025-07-07 12:40:20.143 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:40:20.143 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:40:25.997 +07:00 [WRN] Error unprotecting the session cookie.
+System.Security.Cryptography.CryptographicException: The payload was invalid. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+   at Microsoft.AspNetCore.DataProtection.Cng.CbcAuthenticatedEncryptor.DecryptImpl(Byte* pbCiphertext, UInt32 cbCiphertext, Byte* pbAdditionalAuthenticatedData, UInt32 cbAdditionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.Cng.Internal.CngAuthenticatedEncryptorBase.Decrypt(ArraySegment`1 ciphertext, ArraySegment`1 additionalAuthenticatedData)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.UnprotectCore(Byte[] protectedData, Boolean allowOperationsOnRevokedKeys, UnprotectStatus& status)
+   at Microsoft.AspNetCore.DataProtection.KeyManagement.KeyRingBasedDataProtector.Unprotect(Byte[] protectedData)
+   at Microsoft.AspNetCore.Session.CookieProtection.Unprotect(IDataProtector protector, String protectedText, ILogger logger)
+2025-07-07 12:40:26.027 +07:00 [INF] [AuthController] POST Login với email: phucbang38@gmail.com
+2025-07-07 12:40:26.030 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: phucbang38@gmail.com
+2025-07-07 12:40:26.620 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-07 12:40:26.635 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-07 12:40:26.636 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-07 12:40:26.761 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:40:26.7615732+07:00"
+2025-07-07 12:40:26.777 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyễn Phúc Bằng
+2025-07-07 12:40:26.781 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:40:26.811 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:40:26.818 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:40:26.821 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:40:26.829 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:40:26.830 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:40:35.305 +07:00 [INF] [DatChoService] LayLichSuDatChoAsync
+2025-07-07 12:40:35.342 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:40:36.787 +07:00 [INF] [TaiNguyenController] GET Index, searchTerm=null, loaiTaiNguyenId=null, viTri=null, page=1
+2025-07-07 12:40:36.790 +07:00 [INF] [TaiNguyenService] TimKiemTaiNguyenAsync
+2025-07-07 12:40:36.814 +07:00 [INF] [TaiNguyenService] Response: "BadRequest"
+2025-07-07 12:40:36.816 +07:00 [INF] [TaiNguyenService] LayDanhSachLoaiTaiNguyenAsync
+2025-07-07 12:40:36.831 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:40:44.409 +07:00 [INF] [TaiNguyenController] GET ChiTiet (id=1)
+2025-07-07 12:40:44.411 +07:00 [INF] [TaiNguyenService] LayTaiNguyenChiTietAsync (id=1)
+2025-07-07 12:40:44.512 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:40:44.516 +07:00 [INF] [TaiNguyenService] LayLichSuDatChoAsync (taiNguyenId=1)
+2025-07-07 12:40:44.520 +07:00 [INF] [TaiNguyenService] Response: "NotFound"
+2025-07-07 12:40:44.522 +07:00 [INF] [TaiNguyenService] LayThongKeTaiNguyenAsync (taiNguyenId=1)
+2025-07-07 12:40:44.572 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:40:44.581 +07:00 [INF] [TaiNguyenService] LayLichDatCuaTaiNguyenAsync (taiNguyenId=1)
+2025-07-07 12:40:44.604 +07:00 [INF] [TaiNguyenService] Response: OK
+2025-07-07 12:40:44.608 +07:00 [ERR] [TaiNguyenService] Lỗi: Cannot deserialize the current JSON object (e.g. {"name":"value"}) into type 'System.Collections.Generic.List`1[System.Object]' because the type requires a JSON array (e.g. [1,2,3]) to deserialize correctly.
+To fix this error either change the JSON to a JSON array (e.g. [1,2,3]) or change the deserialized type so that it is a normal .NET type (e.g. not a primitive type like integer, not a collection type like an array or List<T>) that can be deserialized from a JSON object. JsonObjectAttribute can also be added to the type to force it to deserialize from a JSON object.
+Path 'thanhCong', line 1, position 13.
+Newtonsoft.Json.JsonSerializationException: Cannot deserialize the current JSON object (e.g. {"name":"value"}) into type 'System.Collections.Generic.List`1[System.Object]' because the type requires a JSON array (e.g. [1,2,3]) to deserialize correctly.
+To fix this error either change the JSON to a JSON array (e.g. [1,2,3]) or change the deserialized type so that it is a normal .NET type (e.g. not a primitive type like integer, not a collection type like an array or List<T>) that can be deserialized from a JSON object. JsonObjectAttribute can also be added to the type to force it to deserialize from a JSON object.
+Path 'thanhCong', line 1, position 13.
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateObject(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateValueInternal(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.Deserialize(JsonReader reader, Type objectType, Boolean checkAdditionalContent)
+   at Newtonsoft.Json.JsonSerializer.DeserializeInternal(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonSerializer.Deserialize(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject(String value, Type type, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value)
+   at DNUResourceBooker.Web.Services.TaiNguyenService.LayLichDatCuaTaiNguyenAsync(Int32 taiNguyenId) in E:\DNU_Resource_Booker\FrontEnd\Services\TaiNguyenService.cs:line 264
+2025-07-07 12:41:05.983 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'DNUResourceBooker.API.Services.ILichTaiNguyenService' while attempting to activate 'DNUResourceBooker.API.Controllers.DatChoController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method212(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-07-07 12:41:10.765 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:41:10.7654131+07:00"
+2025-07-07 12:41:10.772 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyễn Phúc Bằng
+2025-07-07 12:41:10.773 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:41:10.781 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:41:10.783 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:41:10.783 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:41:10.788 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:10.789 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:41:13.644 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-07 12:41:13.650 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-07 12:41:13.676 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:41:13.682 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 12:41:13.704 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:22.173 +07:00 [INF] [DatChoController] POST TaoDatCho, TaiNguyenId=2
+2025-07-07 12:41:22.183 +07:00 [INF] [DatChoService] TaoDatChoAsync
+2025-07-07 12:41:22.400 +07:00 [INF] [DatChoService] Response: "Created"
+2025-07-07 12:41:22.401 +07:00 [INF] [DatChoController] Kết quả đặt chỗ: Thành công
+2025-07-07 12:41:22.408 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-07 12:41:22.412 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-07 12:41:22.416 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:41:22.417 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 12:41:22.421 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:23.722 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:41:23.7223586+07:00"
+2025-07-07 12:41:23.726 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyễn Phúc Bằng
+2025-07-07 12:41:23.727 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:41:23.731 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:41:23.731 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 2
+2025-07-07 12:41:23.732 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:41:23.735 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:23.736 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:41:26.943 +07:00 [INF] [AuthController] POST Logout
+2025-07-07 12:41:26.948 +07:00 [INF] [AuthController] GET Login
+2025-07-07 12:41:34.919 +07:00 [INF] [AuthController] POST Login với email: admin@dnu.edu.vn
+2025-07-07 12:41:34.920 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: admin@dnu.edu.vn
+2025-07-07 12:41:35.172 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-07 12:41:35.173 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-07 12:41:35.173 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-07 12:41:35.184 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:41:35.1840950+07:00"
+2025-07-07 12:41:35.188 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 12:41:35.188 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:41:35.194 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:41:35.196 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:41:35.197 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:41:35.203 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:35.204 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:41:41.580 +07:00 [INF] [TaiNguyenController] GET ChiTiet (id=1)
+2025-07-07 12:41:41.581 +07:00 [INF] [TaiNguyenService] LayTaiNguyenChiTietAsync (id=1)
+2025-07-07 12:41:41.590 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:41.591 +07:00 [INF] [TaiNguyenService] LayLichSuDatChoAsync (taiNguyenId=1)
+2025-07-07 12:41:41.593 +07:00 [INF] [TaiNguyenService] Response: "NotFound"
+2025-07-07 12:41:41.593 +07:00 [INF] [TaiNguyenService] LayThongKeTaiNguyenAsync (taiNguyenId=1)
+2025-07-07 12:41:41.606 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:41.607 +07:00 [INF] [TaiNguyenService] LayLichDatCuaTaiNguyenAsync (taiNguyenId=1)
+2025-07-07 12:41:41.613 +07:00 [INF] [TaiNguyenService] Response: OK
+2025-07-07 12:41:41.614 +07:00 [ERR] [TaiNguyenService] Lỗi: Cannot deserialize the current JSON object (e.g. {"name":"value"}) into type 'System.Collections.Generic.List`1[System.Object]' because the type requires a JSON array (e.g. [1,2,3]) to deserialize correctly.
+To fix this error either change the JSON to a JSON array (e.g. [1,2,3]) or change the deserialized type so that it is a normal .NET type (e.g. not a primitive type like integer, not a collection type like an array or List<T>) that can be deserialized from a JSON object. JsonObjectAttribute can also be added to the type to force it to deserialize from a JSON object.
+Path 'thanhCong', line 1, position 13.
+Newtonsoft.Json.JsonSerializationException: Cannot deserialize the current JSON object (e.g. {"name":"value"}) into type 'System.Collections.Generic.List`1[System.Object]' because the type requires a JSON array (e.g. [1,2,3]) to deserialize correctly.
+To fix this error either change the JSON to a JSON array (e.g. [1,2,3]) or change the deserialized type so that it is a normal .NET type (e.g. not a primitive type like integer, not a collection type like an array or List<T>) that can be deserialized from a JSON object. JsonObjectAttribute can also be added to the type to force it to deserialize from a JSON object.
+Path 'thanhCong', line 1, position 13.
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateObject(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateValueInternal(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.Deserialize(JsonReader reader, Type objectType, Boolean checkAdditionalContent)
+   at Newtonsoft.Json.JsonSerializer.DeserializeInternal(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonSerializer.Deserialize(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject(String value, Type type, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value)
+   at DNUResourceBooker.Web.Services.TaiNguyenService.LayLichDatCuaTaiNguyenAsync(Int32 taiNguyenId) in E:\DNU_Resource_Booker\FrontEnd\Services\TaiNguyenService.cs:line 264
+2025-07-07 12:41:53.272 +07:00 [INF] [TaiNguyenService] LayTaiNguyenTheoIdAsync (id=1)
+2025-07-07 12:41:53.289 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:53.290 +07:00 [INF] [TaiNguyenService] LayDanhSachLoaiTaiNguyenAsync
+2025-07-07 12:41:53.294 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:41:53.299 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The model item passed into the ViewDataDictionary is of type 'DNUResourceBooker.Web.Models.TaiNguyenModel', but this ViewDataDictionary instance requires a model item of type 'DNUResourceBooker.Web.Models.TaiNguyenUpdateModel'.
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary.EnsureCompatible(Object value)
+   at lambda_method280(Closure, ViewDataDictionary)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorPagePropertyActivator.Activate(Object page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeResultAsync>g__Logged|22_0(ResourceInvoker invoker, IActionResult result)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-07-07 12:42:09.685 +07:00 [INF] [TaiNguyenController] GET Index, searchTerm=null, loaiTaiNguyenId=null, viTri=null, page=1
+2025-07-07 12:42:09.686 +07:00 [INF] [TaiNguyenService] TimKiemTaiNguyenAsync
+2025-07-07 12:42:09.688 +07:00 [INF] [TaiNguyenService] Response: "BadRequest"
+2025-07-07 12:42:09.689 +07:00 [INF] [TaiNguyenService] LayDanhSachLoaiTaiNguyenAsync
+2025-07-07 12:42:09.692 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:42:11.577 +07:00 [INF] [AdminController] Users - Page: 1, SearchTerm: null
+2025-07-07 12:42:11.579 +07:00 [INF] [NguoiDungService] LayDanhSachNguoiDungAsync
+2025-07-07 12:42:11.609 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 12:42:11.628 +07:00 [INF] [NguoiDungService] LayDanhSachVaiTroAsync
+2025-07-07 12:42:11.644 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 12:42:14.257 +07:00 [INF] [NguoiDungService] LayThongKeNguoiDungAsync
+2025-07-07 12:42:14.293 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 12:42:16.040 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 12:42:16.046 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:42:18.282 +07:00 [INF] [AdminController] Dashboard - Loading admin dashboard
+2025-07-07 12:42:18.283 +07:00 [INF] [NguoiDungService] LayThongKeNguoiDungAsync
+2025-07-07 12:42:18.289 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 12:42:20.607 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:42:20.6070417+07:00"
+2025-07-07 12:42:20.612 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 12:42:20.612 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:42:20.616 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:42:20.617 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:42:20.618 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:42:20.622 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:42:20.623 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:42:29.990 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:42:29.9900494+07:00"
+2025-07-07 12:42:29.993 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 12:42:29.994 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:42:29.997 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:42:29.997 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:42:29.998 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:42:30.001 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:42:30.002 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:42:30.692 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T12:42:30.6924905+07:00"
+2025-07-07 12:42:30.696 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 12:42:30.696 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 12:42:30.699 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 12:42:30.700 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 12:42:30.701 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 12:42:30.715 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 12:42:30.716 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 12:59:34.684 +07:00 [INF] [AuthController] POST Logout
+2025-07-07 12:59:34.690 +07:00 [INF] [AuthController] GET Login
+2025-07-07 13:00:02.218 +07:00 [INF] [AuthController] POST Login với email: admin@dnu.edu.vn
+2025-07-07 13:00:02.220 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: admin@dnu.edu.vn
+2025-07-07 13:00:02.423 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-07 13:00:02.426 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-07 13:00:02.427 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-07 13:00:02.443 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T13:00:02.4430609+07:00"
+2025-07-07 13:00:02.448 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 13:00:02.450 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 13:00:02.461 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:00:02.464 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 13:00:02.465 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 13:00:02.472 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:00:02.474 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 13:00:12.525 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-07 13:00:12.530 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-07 13:00:12.548 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:00:12.549 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 13:00:12.556 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:00:21.026 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T13:00:21.0260400+07:00"
+2025-07-07 13:00:21.040 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 13:00:21.041 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 13:00:21.053 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:00:21.055 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 13:00:21.056 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 13:00:21.062 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:00:21.064 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 13:02:08.693 +07:00 [INF] [AdminController] Dashboard - Loading admin dashboard
+2025-07-07 13:02:08.694 +07:00 [INF] [NguoiDungService] LayThongKeNguoiDungAsync
+2025-07-07 13:02:08.719 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 13:02:12.650 +07:00 [INF] [TaiNguyenService] LayDanhSachLoaiTaiNguyenAsync
+2025-07-07 13:02:12.658 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:02:16.134 +07:00 [INF] [NguoiDungService] LayThongKeNguoiDungAsync
+2025-07-07 13:02:16.146 +07:00 [INF] [NguoiDungService] Response: "OK"
+2025-07-07 13:02:19.895 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 13:02:19.901 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:02:23.195 +07:00 [INF] [DatChoController] GET Admin, page=1, trangThai=null
+2025-07-07 13:02:23.198 +07:00 [INF] [DatChoService] LayTatCaDatChoAsync (page=1, trangThai=null)
+2025-07-07 13:02:23.211 +07:00 [INF] [DatChoService] Response: "BadRequest"
+2025-07-07 13:02:32.102 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T13:02:32.1026301+07:00"
+2025-07-07 13:02:32.117 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Quan Tri Vien
+2025-07-07 13:02:32.119 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 13:02:32.129 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:02:32.131 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 1
+2025-07-07 13:02:32.132 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 13:02:32.139 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:02:32.140 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 13:02:33.951 +07:00 [INF] [AuthController] POST Logout
+2025-07-07 13:02:33.958 +07:00 [INF] [AuthController] GET Login
+2025-07-07 13:02:43.715 +07:00 [INF] [AuthController] POST Login với email: sinhvien@dnu.edu.vn
+2025-07-07 13:02:43.716 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: sinhvien@dnu.edu.vn
+2025-07-07 13:02:43.898 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-07 13:02:43.902 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-07 13:02:43.903 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-07 13:02:43.915 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T13:02:43.9155941+07:00"
+2025-07-07 13:02:43.919 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-07 13:02:43.920 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 13:02:43.932 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:02:43.933 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-07 13:02:43.936 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 13:02:43.940 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:02:43.941 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-07 13:02:48.943 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-07 13:02:48.948 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-07 13:02:48.962 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:02:48.964 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 13:02:48.970 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:03:03.548 +07:00 [INF] [DatChoController] POST TaoDatCho, TaiNguyenId=1
+2025-07-07 13:03:03.553 +07:00 [INF] [DatChoService] TaoDatChoAsync
+2025-07-07 13:03:03.580 +07:00 [INF] [DatChoService] Response: "Created"
+2025-07-07 13:03:03.582 +07:00 [INF] [DatChoController] Kết quả đặt chỗ: Thành công
+2025-07-07 13:03:03.589 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-07 13:03:03.593 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-07 13:03:03.599 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:03:03.600 +07:00 [INF] [TaiNguyenService] LayTatCaTaiNguyenAsync
+2025-07-07 13:03:03.604 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:03:07.719 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-07T13:03:07.7193596+07:00"
+2025-07-07 13:03:07.724 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-07 13:03:07.726 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-07 13:03:07.732 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-07 13:03:07.733 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 4
+2025-07-07 13:03:07.734 +07:00 [INF] [TaiNguyenService] LayTaiNguyenPhoBienAsync
+2025-07-07 13:03:07.740 +07:00 [INF] [TaiNguyenService] Response: "OK"
+2025-07-07 13:03:07.741 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5

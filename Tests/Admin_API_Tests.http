@@ -1,0 +1,403 @@
+### 🛡️ DNU Resource Booker - Admin API Tests
+### Backend: http://localhost:5287
+### Admin Account: admin@dnu.edu.vn / Admin@123
+
+### ========================================
+### 1. ADMIN AUTHENTICATION
+### ========================================
+
+### 1.1 Đăng nhập Admin
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "admin@dnu.edu.vn",
+  "matKhau": "Admin@123"
+}
+
+###
+
+### 1.2 Đăng nhập User thường (để so sánh)
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "sinhvien@dnu.edu.vn",
+  "matKhau": "SinhVien@123"
+}
+
+###
+
+### ========================================
+### 2. ADMIN RESOURCE MANAGEMENT
+### ========================================
+
+### 2.1 Tạo tài nguyên mới (Admin only)
+POST http://localhost:5287/api/TaiNguyen
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy
+
+{
+  "tenTaiNguyen": "Phòng A1.203 (Admin tạo)",
+  "moTa": "Phòng học lý thuyết mới được tạo bởi admin",
+  "viTri": "Tòa A1, Tầng 2",
+  "sucChua": 40,
+  "loaiTaiNguyenId": 1
+}
+
+###
+
+### 2.2 Cập nhật tài nguyên (Admin only)
+PUT http://localhost:5287/api/TaiNguyen/1
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenTaiNguyen": "Phòng A1.201 (Đã cập nhật bởi Admin)",
+  "moTa": "Phòng học lý thuyết - Đã cập nhật bởi admin",
+  "viTri": "Tòa A1, Tầng 2",
+  "sucChua": 55,
+  "loaiTaiNguyenId": 1
+}
+
+###
+
+### 2.3 Xóa tài nguyên (Admin only)
+DELETE http://localhost:5287/api/TaiNguyen/7
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 2.4 Test User thường không thể tạo tài nguyên (Expected: 403 Forbidden)
+POST http://localhost:5287/api/TaiNguyen
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "tenTaiNguyen": "Phòng Test",
+  "moTa": "Test",
+  "viTri": "Test",
+  "sucChua": 10,
+  "loaiTaiNguyenId": 1
+}
+
+###
+
+### ========================================
+### 3. ADMIN BOOKING MANAGEMENT
+### ========================================
+
+### 3.1 Lấy tất cả lịch đặt (Admin có thể xem tất cả)
+GET http://localhost:5287/api/DatCho
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 3.2 Duyệt lịch đặt (Admin only)
+POST http://localhost:5287/api/DatCho/2/duyet
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiDatCho": "Approved",
+  "ghiChu": "Đã duyệt - Phù hợp với mục đích sử dụng"
+}
+
+###
+
+### 3.3 Từ chối lịch đặt (Admin only)
+POST http://localhost:5287/api/DatCho/3/duyet
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiDatCho": "Rejected",
+  "ghiChu": "Từ chối - Lý do không phù hợp"
+}
+
+###
+
+### 3.4 Test User thường không thể duyệt (Expected: 403 Forbidden)
+POST http://localhost:5287/api/DatCho/1/duyet
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "trangThaiDatCho": "Approved",
+  "ghiChu": "Test"
+}
+
+###
+
+### ========================================
+### 4. ADMIN USER MANAGEMENT
+### ========================================
+
+### 4.1 Lấy danh sách tất cả người dùng (Admin only)
+GET http://localhost:5287/api/NguoiDung/danh-sach?trang=1&kichThuocTrang=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 4.2 Lấy thông tin người dùng theo ID (Admin only)
+GET http://localhost:5287/api/NguoiDung/2
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 4.3 Khóa tài khoản người dùng (Admin only)
+POST http://localhost:5287/api/NguoiDung/2/trang-thai
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiHoatDong": false,
+  "lyDo": "Vi phạm quy định sử dụng"
+}
+
+###
+
+### 4.4 Mở khóa tài khoản người dùng (Admin only)
+POST http://localhost:5287/api/NguoiDung/2/trang-thai
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiHoatDong": true,
+  "lyDo": "Đã khắc phục vi phạm"
+}
+
+###
+
+### 4.5 Test User thường không thể xem danh sách người dùng (Expected: 403 Forbidden)
+GET http://localhost:5287/api/NguoiDung/danh-sach
+Authorization: Bearer {{userToken}}
+
+###
+
+### ========================================
+### 5. ADMIN REPORTS & ANALYTICS
+### ========================================
+
+### 5.1 Báo cáo sử dụng tài nguyên (Admin only)
+GET http://localhost:5287/api/BaoCao/su-dung-tai-nguyen?tuNgay=2024-01-01&denNgay=2024-12-31
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 5.2 Báo cáo đặt chỗ theo thời gian (Admin only)
+GET http://localhost:5287/api/BaoCao/dat-cho-theo-thoi-gian?tuNgay=2024-01-01&denNgay=2024-12-31&trangThaiDatCho=Approved
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 5.3 Báo cáo người dùng tích cực (Admin only)
+GET http://localhost:5287/api/BaoCao/nguoi-dung-tich-cuc?tuNgay=2024-01-01&denNgay=2024-12-31&top=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 5.4 Xuất báo cáo Excel (Admin only)
+GET http://localhost:5287/api/BaoCao/xuat-excel?loaiBaoCao=SuDungTaiNguyen&tuNgay=2024-01-01&denNgay=2024-12-31
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 5.5 Test User thường không thể xem báo cáo (Expected: 403 Forbidden)
+GET http://localhost:5287/api/BaoCao/su-dung-tai-nguyen
+Authorization: Bearer {{userToken}}
+
+###
+
+### ========================================
+### 6. ADMIN NOTIFICATIONS
+### ========================================
+
+### 6.1 Tạo thông báo mới (Admin only)
+POST http://localhost:5287/api/ThongBao
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tieuDe": "Thông báo bảo trì hệ thống",
+  "noiDung": "Hệ thống sẽ bảo trì từ 22:00 - 06:00 ngày mai",
+  "loaiThongBao": "Maintenance",
+  "nguoiNhanIds": [1, 2]
+}
+
+###
+
+### 6.2 Lấy danh sách thông báo (Admin có thể xem tất cả)
+GET http://localhost:5287/api/ThongBao?trang=1&kichThuocTrang=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### ========================================
+### 7. ADMIN SYSTEM MANAGEMENT
+### ========================================
+
+### 7.1 Lấy thống kê hệ thống (Admin only)
+GET http://localhost:5287/api/Admin/thong-ke
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 7.2 Lấy logs hệ thống (Admin only)
+GET http://localhost:5287/api/Admin/logs?tuNgay=2024-01-01&denNgay=2024-12-31
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 7.3 Backup database (Admin only)
+POST http://localhost:5287/api/Admin/backup
+Authorization: Bearer {{adminToken}}
+
+###
+
+### ========================================
+### 8. ADMIN ACCESS CONTROL TESTS
+### ========================================
+
+### 8.1 Test Admin có thể truy cập tất cả endpoints
+GET http://localhost:5287/api/TaiNguyen
+Authorization: Bearer {{adminToken}}
+
+###
+
+GET http://localhost:5287/api/DatCho
+Authorization: Bearer {{adminToken}}
+
+###
+
+GET http://localhost:5287/api/NguoiDung/thong-tin
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 8.2 Test User thường bị hạn chế quyền
+GET http://localhost:5287/api/NguoiDung/danh-sach
+Authorization: Bearer {{userToken}}
+
+###
+
+POST http://localhost:5287/api/TaiNguyen
+Content-Type: application/json
+Authorization: Bearer {{userToken}}
+
+{
+  "tenTaiNguyen": "Test",
+  "moTa": "Test"
+}
+
+###
+
+### ========================================
+### 9. ADMIN ERROR HANDLING TESTS
+### ========================================
+
+### 9.1 Test Admin với token không hợp lệ (Expected: 401 Unauthorized)
+GET http://localhost:5287/api/NguoiDung/danh-sach
+Authorization: Bearer invalid_token
+
+###
+
+### 9.2 Test Admin với token hết hạn (Expected: 401 Unauthorized)
+GET http://localhost:5287/api/NguoiDung/danh-sach
+Authorization: Bearer expired_token
+
+###
+
+### 9.3 Test Admin truy cập endpoint không tồn tại (Expected: 404 Not Found)
+GET http://localhost:5287/api/Admin/non-existent
+Authorization: Bearer {{adminToken}}
+
+###
+
+### ========================================
+### 10. ADMIN PERFORMANCE TESTS
+### ========================================
+
+### 10.1 Load test - Lấy danh sách người dùng
+GET http://localhost:5287/api/NguoiDung/danh-sach?trang=1&kichThuocTrang=100
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 10.2 Load test - Lấy tất cả lịch đặt
+GET http://localhost:5287/api/DatCho?tuNgay=2024-01-01&denNgay=2024-12-31&trang=1&kichThuocTrang=100
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 10.3 Load test - Báo cáo phức tạp
+GET http://localhost:5287/api/BaoCao/su-dung-tai-nguyen?tuNgay=2024-01-01&denNgay=2024-12-31&taiNguyenId=1&nguoiDungId=1&trangThaiDatCho=Approved
+Authorization: Bearer {{adminToken}}
+
+###
+
+### ========================================
+### 11. ENVIRONMENT VARIABLES
+### ========================================
+
+### Admin Token (sau khi đăng nhập admin@dnu.edu.vn)
+@adminToken = your_admin_token_here
+
+### User Token (sau khi đăng nhập sinhvien@dnu.edu.vn)
+@userToken = your_user_token_here
+
+### ========================================
+### 12. ADMIN TEST SCENARIOS
+### ========================================
+
+### Scenario 1: Complete Admin Resource Management
+# 1. Login as admin
+# 2. Create new resource
+# 3. Update existing resource
+# 4. Delete resource
+# 5. View all resources
+
+### Scenario 2: Complete Admin Booking Management
+# 1. Login as admin
+# 2. View all bookings
+# 3. Approve booking
+# 4. Reject booking
+# 5. Generate booking report
+
+### Scenario 3: Complete Admin User Management
+# 1. Login as admin
+# 2. View all users
+# 3. Block user
+# 4. Unblock user
+# 5. Generate user report
+
+### Scenario 4: Admin vs User Permission Test
+# 1. Login as admin - test admin endpoints
+# 2. Login as user - test restricted endpoints
+# 3. Compare responses and permissions
+
+### ========================================
+### 13. USAGE INSTRUCTIONS
+### ========================================
+
+### How to use this file:
+### 1. First run the login requests to get tokens
+### 2. Copy the token from login response to environment variables
+### 3. Run admin-specific tests
+### 4. Compare with user permission tests
+
+### Expected Admin Responses:
+### - Success: {"thanhCong":true,"thongBao":"Success","duLieu":{...}}
+### - Forbidden: {"thanhCong":false,"thongBao":"Access denied","duLieu":null}
+
+### Admin Capabilities:
+### - Full CRUD operations on resources
+### - Approve/reject bookings
+### - Manage all users
+### - Access all reports
+### - System administration
+### - Create notifications
+
+### ========================================
+### END OF ADMIN API TESTS
+### ======================================== 

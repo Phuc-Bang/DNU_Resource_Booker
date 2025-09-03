@@ -1,0 +1,332 @@
+@{
+    ViewData["Title"] = "Quản lý đặt chỗ";
+}
+
+<div class="max-w-7xl mx-auto px-2 sm:px-4 py-8">
+    <!-- Header & Actions -->
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6 gap-4">
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue flex items-center">
+            <i class="fas fa-tasks mr-2"></i>Quản lý đặt chỗ
+        </h1>
+        <div class="flex gap-2">
+            <button id="exportBtn" class="inline-flex items-center bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                <i class="fas fa-download mr-2"></i>Xuất báo cáo
+            </button>
+            <button id="bulkActionBtn" class="inline-flex items-center bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                <i class="fas fa-check-double mr-2"></i>Duyệt hàng loạt
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow p-5 flex items-center">
+            <div class="p-3 bg-blue-100 rounded-lg"><i class="fas fa-clock text-blue-600 text-2xl"></i></div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Chờ duyệt</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.ChoDuyet ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5 flex items-center">
+            <div class="p-3 bg-green-100 rounded-lg"><i class="fas fa-check text-green-600 text-2xl"></i></div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Đã duyệt</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.DaDuyet ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5 flex items-center">
+            <div class="p-3 bg-red-100 rounded-lg"><i class="fas fa-times text-red-600 text-2xl"></i></div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Từ chối</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.TuChoi ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5 flex items-center">
+            <div class="p-3 bg-yellow-100 rounded-lg"><i class="fas fa-calendar-day text-yellow-600 text-2xl"></i></div>
+            <div class="ml-4">
+                <p class="text-sm text-gray-600">Hôm nay</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.HomNay ?? 0)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="bg-white rounded-xl shadow p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tìm kiếm</label>
+                <input type="text" id="searchInput" placeholder="Tên người đặt, tài nguyên..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Trạng thái</label>
+                <select id="statusFilter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent">
+                    <option value="">Tất cả</option>
+                    <option value="Chờ phê duyệt">Chờ phê duyệt</option>
+                    <option value="Đã xác nhận">Đã xác nhận</option>
+                    <option value="Từ chối">Từ chối</option>
+                    <option value="Đã hủy">Đã hủy</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Từ ngày</label>
+                <input type="date" id="fromDate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Đến ngày</label>
+                <input type="date" id="toDate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent" />
+            </div>
+            <div class="flex items-end">
+                <button id="filterBtn" class="w-full bg-dnuBlue text-white p-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-filter mr-2"></i>Lọc
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[900px]">
+                <thead class="bg-dnuGray">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">
+                            <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-dnuBlue focus:ring-dnuBlue" />
+                        </th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Người đặt</th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Tài nguyên</th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Thời gian</th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Mục đích</th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Trạng thái</th>
+                        <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Ngày tạo</th>
+                        <th class="px-6 py-4 text-center text-sm font-medium text-gray-700">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @if (ViewBag.DatChoList != null)
+                    {
+                        @foreach (var datCho in ViewBag.DatChoList)
+                        {
+                            var statusClass = datCho.TrangThai switch
+                            {
+                                "Approved" => "bg-green-100 text-green-800",
+                                "Pending" => "bg-yellow-100 text-yellow-800",
+                                "CancelledByAdmin" => "bg-red-100 text-red-800",
+                                "CancelledByUser" => "bg-gray-100 text-gray-800",
+                                _ => "bg-blue-100 text-blue-800"
+                            };
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <input type="checkbox" class="booking-checkbox rounded border-gray-300 text-dnuBlue focus:ring-dnuBlue" value="@datCho.Id" @(datCho.TrangThai != "Pending" ? "disabled" : "") />
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-user text-gray-500 text-sm"></i>
+                                        </div>
+                                        <div>
+                                                                                    <div class="font-medium text-gray-900">@datCho.HoTenNguoiDat</div>
+                                        <div class="text-sm text-gray-500">@datCho.EmailNguoiDat</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div>
+                                        <div class="font-medium text-gray-900">@datCho.TenTaiNguyen</div>
+                                        <div class="text-sm text-gray-500">@datCho.ViTriTaiNguyen</div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="text-sm">
+                                        <div class="font-medium">@datCho.ThoiGianBatDau.ToString("dd/MM/yyyy")</div>
+                                        <div class="text-gray-500">@datCho.ThoiGianBatDau.ToString(@"hh\:mm") - @datCho.ThoiGianKetThuc.ToString(@"hh\:mm")</div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="max-w-xs">
+                                        <p class="text-sm text-gray-900 truncate" title="@datCho.MucDichSuDung">@datCho.MucDichSuDung</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @statusClass">
+                                        @if (datCho.TrangThai == "Approved")
+                                        {
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                        }
+                                        else if (datCho.TrangThai == "Pending")
+                                        {
+                                            <i class="fas fa-clock mr-1"></i>
+                                        }
+                                        else if (datCho.TrangThai == "CancelledByAdmin")
+                                        {
+                                            <i class="fas fa-times-circle mr-1"></i>
+                                        }
+                                        else if (datCho.TrangThai == "CancelledByUser")
+                                        {
+                                            <i class="fas fa-ban mr-1"></i>
+                                        }
+                                        @(datCho.TrangThai switch
+                                        {
+                                            "Approved" => "Đã xác nhận",
+                                            "Pending" => "Chờ phê duyệt",
+                                            "CancelledByAdmin" => "Từ chối",
+                                            "CancelledByUser" => "Đã hủy",
+                                            _ => datCho.TrangThai
+                                        })
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    @datCho.NgayTao.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center gap-2">
+                                        <a asp-action="ChiTiet" asp-route-id="@datCho.Id" class="text-dnuLightBlue hover:text-dnuBlue" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        @if (datCho.TrangThai == "Pending")
+                                        {
+                                            <button onclick="approveBooking(@datCho.Id)" class="text-green-600 hover:text-green-800" title="Duyệt">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button onclick="rejectBooking(@datCho.Id)" class="text-red-600 hover:text-red-800" title="Từ chối">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="px-6 py-8 text-center text-gray-500">
+                                <i class="fas fa-inbox text-4xl mb-4"></i>
+                                <p>Không có lượt đặt nào</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="mt-6 flex justify-center">
+            <nav class="flex items-center gap-2">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <a asp-action="Admin" asp-route-page="@(ViewBag.CurrentPage - 1)" asp-route-trangThai="@ViewBag.TrangThai" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    if (i == ViewBag.CurrentPage)
+                    {
+                        <span class="px-3 py-2 bg-dnuBlue text-white rounded-lg">@i</span>
+                    }
+                    else
+                    {
+                        <a asp-action="Admin" asp-route-page="@i" asp-route-trangThai="@ViewBag.TrangThai" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">@i</a>
+                    }
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <a asp-action="Admin" asp-route-page="@(ViewBag.CurrentPage + 1)" asp-route-trangThai="@ViewBag.TrangThai" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                }
+            </nav>
+        </div>
+    }
+</div>
+
+<!-- Reject Modal -->
+<div id="rejectModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl w-full max-w-md p-8 mx-4">
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-times text-red-600 text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Từ chối lượt đặt</h3>
+            <p class="text-gray-600">Vui lòng cung cấp lý do từ chối</p>
+        </div>
+        <div class="mb-6">
+            <label for="rejectReason" class="block text-sm font-medium text-gray-700 mb-2">Lý do từ chối</label>
+            <textarea id="rejectReason" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent" placeholder="Nhập lý do từ chối..."></textarea>
+        </div>
+        <div class="flex gap-3">
+            <button id="cancelReject" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400">Hủy</button>
+            <button id="confirmReject" class="flex-1 bg-red-600 text-white py-3 rounded-lg hover:bg-red-700"><i class="fas fa-times mr-2"></i>Từ chối</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let bookingToReject = null;
+    document.getElementById('selectAll').addEventListener('change', function() {
+        const checkboxes = document.querySelectorAll('.booking-checkbox:not(:disabled)');
+        checkboxes.forEach(checkbox => { checkbox.checked = this.checked; });
+    });
+    document.getElementById('bulkActionBtn').addEventListener('click', function() {
+        const selectedBookings = document.querySelectorAll('.booking-checkbox:checked');
+        if (selectedBookings.length === 0) { alert('Vui lòng chọn ít nhất một lượt đặt để duyệt'); return; }
+        if (confirm(`Bạn có chắc muốn duyệt ${selectedBookings.length} lượt đặt đã chọn?`)) {
+            const bookingIds = Array.from(selectedBookings).map(cb => cb.value);
+            // Implement bulk approval logic
+            console.log('Bulk approve:', bookingIds);
+        }
+    });
+    function approveBooking(id) {
+        if (confirm('Bạn có chắc muốn duyệt lượt đặt này?')) {
+            window.location.href = `/DatCho/Duyet/${id}?trangThai=Đã xác nhận`;
+        }
+    }
+    function rejectBooking(id) {
+        bookingToReject = id;
+        document.getElementById('rejectModal').classList.remove('hidden');
+        document.getElementById('rejectModal').classList.add('flex');
+    }
+    document.getElementById('cancelReject').addEventListener('click', () => {
+        document.getElementById('rejectModal').classList.add('hidden');
+        document.getElementById('rejectModal').classList.remove('flex');
+        bookingToReject = null;
+        document.getElementById('rejectReason').value = '';
+    });
+    document.getElementById('confirmReject').addEventListener('click', () => {
+        const reason = document.getElementById('rejectReason').value.trim();
+        if (!reason) { alert('Vui lòng nhập lý do từ chối'); return; }
+        if (bookingToReject) {
+            window.location.href = `/DatCho/Duyet/${bookingToReject}?trangThai=Từ chối&lyDoTuChoi=${encodeURIComponent(reason)}`;
+        }
+    });
+    document.getElementById('filterBtn').addEventListener('click', () => {
+        const searchTerm = document.getElementById('searchInput').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+        const fromDate = document.getElementById('fromDate').value;
+        const toDate = document.getElementById('toDate').value;
+        let url = '/DatCho/Admin?';
+        if (searchTerm) url += `searchTerm=${encodeURIComponent(searchTerm)}&`;
+        if (statusFilter) url += `trangThai=${encodeURIComponent(statusFilter)}&`;
+        if (fromDate) url += `fromDate=${fromDate}&`;
+        if (toDate) url += `toDate=${toDate}&`;
+        window.location.href = url;
+    });
+    document.getElementById('exportBtn').addEventListener('click', function() {
+        const searchTerm = document.getElementById('searchInput').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+        const fromDate = document.getElementById('fromDate').value;
+        const toDate = document.getElementById('toDate').value;
+        let url = '/DatCho/Export?';
+        if (searchTerm) url += `searchTerm=${encodeURIComponent(searchTerm)}&`;
+        if (statusFilter) url += `trangThai=${encodeURIComponent(statusFilter)}&`;
+        if (fromDate) url += `fromDate=${fromDate}&`;
+        if (toDate) url += `toDate=${toDate}&`;
+        window.open(url, '_blank');
+    });
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') { document.getElementById('filterBtn').click(); }
+    });
+</script> 

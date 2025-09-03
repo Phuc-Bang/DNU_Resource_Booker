@@ -1,0 +1,40 @@
+@model NguoiDungUpdateModel
+@{
+    ViewData["Title"] = "Chỉnh sửa thông tin cá nhân";
+}
+<div class="container mx-auto px-4 py-8 flex justify-center min-h-[60vh]">
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-xl w-full">
+        <div class="flex items-center mb-6">
+            <a asp-action="Index" class="text-dnuLightBlue hover:text-dnuBlue mr-4">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue">
+                <i class="fas fa-user-edit mr-2"></i>Chỉnh sửa thông tin cá nhân
+            </h1>
+        </div>
+        <form asp-action="ChinhSua" method="post" class="space-y-6">
+            <div asp-validation-summary="ModelOnly" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label asp-for="HoTen" class="block text-sm font-medium text-gray-700 mb-2">Họ và tên <span class="text-red-500">*</span></label>
+                    <input asp-for="HoTen" type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Họ và tên">
+                    <span asp-validation-for="HoTen" class="text-red-500 text-sm"></span>
+                </div>
+                <div>
+                    <label asp-for="SoDienThoai" class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại</label>
+                    <input asp-for="SoDienThoai" type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Số điện thoại">
+                    <span asp-validation-for="SoDienThoai" class="text-red-500 text-sm"></span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
+                <button type="submit" class="flex-1 bg-dnuBlue text-white py-3 px-6 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-save mr-2"></i>Lưu thay đổi
+                </button>
+                <a asp-action="Index" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-400 text-center">
+                    <i class="fas fa-times mr-2"></i>Hủy
+                </a>
+            </div>
+        </form>
+    </div>
+</div> 

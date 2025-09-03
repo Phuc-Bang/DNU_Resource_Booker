@@ -1,0 +1,393 @@
+@{
+    ViewData["Title"] = "Thông báo hệ thống";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-dnuBlue mb-4">
+            <i class="fas fa-bullhorn mr-3"></i>Thông báo hệ thống
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Những thông báo quan trọng từ hệ thống đặt tài nguyên DNU
+        </p>
+    </div>
+
+    <!-- Priority Filters -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tìm kiếm</label>
+                <input type="text" id="searchInput" placeholder="Tìm thông báo..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Mức độ ưu tiên</label>
+                <select id="priorityFilter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="urgent">Khẩn cấp</option>
+                    <option value="important">Quan trọng</option>
+                    <option value="normal">Bình thường</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Trạng thái</label>
+                <select id="statusFilter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="unread">Chưa đọc</option>
+                    <option value="read">Đã đọc</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button id="applyFilters" class="w-full bg-dnuBlue text-white p-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-filter mr-2"></i>Lọc
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex justify-between items-center mb-6">
+        <div class="flex space-x-2">
+            <button id="markAllRead" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                <i class="fas fa-check-double mr-2"></i>Đánh dấu tất cả đã đọc
+            </button>
+            <button id="deleteRead" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                <i class="fas fa-trash mr-2"></i>Xóa đã đọc
+            </button>
+        </div>
+        <div class="text-sm text-gray-600">
+            <span id="unreadCount">5</span> thông báo chưa đọc
+        </div>
+    </div>
+
+    <!-- Announcements List -->
+    <div class="space-y-4">
+        <!-- Urgent Announcement -->
+        <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-6 announcement-item" data-priority="urgent" data-status="unread">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold text-red-900">Hệ thống bảo trì khẩn cấp</h3>
+                            <span class="ml-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium">Khẩn cấp</span>
+                            <span class="ml-2 bg-blue-500 text-white px-2 py-1 rounded-full text-xs">Chưa đọc</span>
+                        </div>
+                        <p class="text-red-800 mb-3">Hệ thống sẽ tạm ngừng hoạt động để bảo trì khẩn cấp từ 22:00 hôm nay đến 06:00 sáng mai. Vui lòng hoàn tất các thao tác quan trọng trước thời gian này.</p>
+                        <div class="flex items-center text-sm text-red-600">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>Đăng lúc: 15/12/2023 20:30</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi: Admin</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-red-600 hover:text-red-800" title="Đánh dấu đã đọc">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button class="text-red-600 hover:text-red-800" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Announcement -->
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-6 announcement-item" data-priority="important" data-status="unread">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-info-circle text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold text-yellow-900">Cập nhật chính sách đặt chỗ</h3>
+                            <span class="ml-2 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">Quan trọng</span>
+                            <span class="ml-2 bg-blue-500 text-white px-2 py-1 rounded-full text-xs">Chưa đọc</span>
+                        </div>
+                        <p class="text-yellow-800 mb-3">Từ ngày 01/01/2024, chính sách đặt chỗ sẽ có một số thay đổi. Sinh viên chỉ được đặt tối đa 3 lượt đồng thời và phải hủy trước 24 giờ.</p>
+                        <div class="flex items-center text-sm text-yellow-600">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>Đăng lúc: 14/12/2023 15:45</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi: Quản trị viên</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-yellow-600 hover:text-yellow-800" title="Đánh dấu đã đọc">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button class="text-yellow-600 hover:text-yellow-800" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Normal Announcement -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6 announcement-item" data-priority="normal" data-status="unread">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-bell text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold text-blue-900">Tính năng mới: Đặt chỗ nhanh</h3>
+                            <span class="ml-2 bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-medium">Bình thường</span>
+                            <span class="ml-2 bg-blue-500 text-white px-2 py-1 rounded-full text-xs">Chưa đọc</span>
+                        </div>
+                        <p class="text-blue-800 mb-3">Chúng tôi đã thêm tính năng đặt chỗ nhanh cho phép bạn đặt tài nguyên chỉ trong vài giây. Hãy thử ngay!</p>
+                        <div class="flex items-center text-sm text-blue-600">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>Đăng lúc: 13/12/2023 10:20</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi: Hệ thống</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-blue-600 hover:text-blue-800" title="Đánh dấu đã đọc">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button class="text-blue-600 hover:text-blue-800" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Read Announcement -->
+        <div class="bg-gray-50 border-l-4 border-gray-400 rounded-lg p-6 announcement-item" data-priority="normal" data-status="read">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold text-gray-700">Bảo trì định kỳ hoàn thành</h3>
+                            <span class="ml-2 bg-gray-500 text-white px-2 py-1 rounded-full text-xs font-medium">Bình thường</span>
+                            <span class="ml-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs">Đã đọc</span>
+                        </div>
+                        <p class="text-gray-600 mb-3">Hệ thống đã hoàn thành bảo trì định kỳ và hoạt động bình thường. Cảm ơn sự kiên nhẫn của bạn.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>Đăng lúc: 10/12/2023 08:00</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi: Hệ thống</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-gray-400 hover:text-gray-600" title="Đánh dấu chưa đọc">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Another Read Announcement -->
+        <div class="bg-gray-50 border-l-4 border-gray-400 rounded-lg p-6 announcement-item" data-priority="important" data-status="read">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold text-gray-700">Cập nhật giao diện người dùng</h3>
+                            <span class="ml-2 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-medium">Quan trọng</span>
+                            <span class="ml-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs">Đã đọc</span>
+                        </div>
+                        <p class="text-gray-600 mb-3">Giao diện người dùng đã được cập nhật với thiết kế mới, hiện đại và dễ sử dụng hơn.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>Đăng lúc: 08/12/2023 14:30</span>
+                            <span class="mx-2">•</span>
+                            <span>Bởi: Quản trị viên</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button class="text-gray-400 hover:text-gray-600" title="Đánh dấu chưa đọc">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-gray-600" title="Xóa">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-12 flex justify-center">
+        <nav class="flex items-center space-x-2">
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="px-3 py-2 bg-dnuBlue text-white rounded-lg">1</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Notification Settings -->
+    <div class="mt-16 bg-white rounded-xl shadow-md p-8">
+        <h3 class="text-xl font-bold text-dnuBlue mb-6 flex items-center">
+            <i class="fas fa-cog mr-2"></i>Cài đặt thông báo
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h4 class="font-semibold text-gray-900 mb-4">Loại thông báo</h4>
+                <div class="space-y-3">
+                    <label class="flex items-center">
+                        <input type="checkbox" checked class="mr-3">
+                        <span>Thông báo khẩn cấp</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" checked class="mr-3">
+                        <span>Thông báo quan trọng</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" checked class="mr-3">
+                        <span>Thông báo bình thường</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-3">
+                        <span>Thông báo quảng cáo</span>
+                    </label>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold text-gray-900 mb-4">Phương thức nhận</h4>
+                <div class="space-y-3">
+                    <label class="flex items-center">
+                        <input type="checkbox" checked class="mr-3">
+                        <span>Thông báo trong hệ thống</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" checked class="mr-3">
+                        <span>Email</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-3">
+                        <span>SMS</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 pt-6 border-t">
+            <button class="bg-dnuBlue text-white px-6 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                <i class="fas fa-save mr-2"></i>Lưu cài đặt
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const announcements = document.querySelectorAll('.announcement-item');
+        
+        announcements.forEach(item => {
+            const title = item.querySelector('h3').textContent.toLowerCase();
+            const content = item.querySelector('p').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Filter functionality
+    document.getElementById('applyFilters').addEventListener('click', function() {
+        const priority = document.getElementById('priorityFilter').value;
+        const status = document.getElementById('statusFilter').value;
+        
+        const announcements = document.querySelectorAll('.announcement-item');
+        
+        announcements.forEach(item => {
+            const itemPriority = item.dataset.priority;
+            const itemStatus = item.dataset.status;
+            
+            const priorityMatch = !priority || itemPriority === priority;
+            const statusMatch = !status || itemStatus === status;
+            
+            if (priorityMatch && statusMatch) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Mark all as read
+    document.getElementById('markAllRead').addEventListener('click', function() {
+        const unreadItems = document.querySelectorAll('[data-status="unread"]');
+        unreadItems.forEach(item => {
+            item.dataset.status = 'read';
+            item.classList.remove('bg-red-50', 'bg-yellow-50', 'bg-blue-50');
+            item.classList.add('bg-gray-50');
+            item.querySelector('.border-l-4').classList.remove('border-red-500', 'border-yellow-500', 'border-blue-500');
+            item.querySelector('.border-l-4').classList.add('border-gray-400');
+        });
+        
+        document.getElementById('unreadCount').textContent = '0';
+    });
+
+    // Delete read announcements
+    document.getElementById('deleteRead').addEventListener('click', function() {
+        if (confirm('Bạn có chắc muốn xóa tất cả thông báo đã đọc?')) {
+            const readItems = document.querySelectorAll('[data-status="read"]');
+            readItems.forEach(item => item.remove());
+        }
+    });
+
+    // Individual action buttons
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('button')) {
+            const button = e.target.closest('button');
+            const item = button.closest('.announcement-item');
+            
+            if (button.title === 'Đánh dấu đã đọc') {
+                item.dataset.status = 'read';
+                item.classList.remove('bg-red-50', 'bg-yellow-50', 'bg-blue-50');
+                item.classList.add('bg-gray-50');
+                item.querySelector('.border-l-4').classList.remove('border-red-500', 'border-yellow-500', 'border-blue-500');
+                item.querySelector('.border-l-4').classList.add('border-gray-400');
+                
+                const unreadCount = document.querySelectorAll('[data-status="unread"]').length;
+                document.getElementById('unreadCount').textContent = unreadCount;
+            } else if (button.title === 'Xóa') {
+                if (confirm('Bạn có chắc muốn xóa thông báo này?')) {
+                    item.remove();
+                }
+            }
+        }
+    });
+</script> 

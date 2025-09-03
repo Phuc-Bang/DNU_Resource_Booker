@@ -1,0 +1,203 @@
+@using System.Linq
+@{
+    ViewData["Title"] = "Dashboard Admin";
+    Layout = "_Layout";
+}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-dnuBlue flex items-center gap-3">
+                <i class="fas fa-tachometer-alt"></i> Dashboard Quản trị
+            </h1>
+            <p class="text-gray-600 mt-2">Tổng quan hệ thống đặt tài nguyên DNU</p>
+        </div>
+        <div class="flex gap-2">
+            <a asp-controller="Admin" asp-action="Settings" class="bg-dnuBlue text-white px-4 py-2 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2">
+                <i class="fas fa-cog"></i> Cài đặt
+            </a>
+            <button class="bg-dnuGold text-dnuBlue px-4 py-2 rounded-lg font-bold hover:bg-yellow-500 transition flex items-center gap-2">
+                <i class="fas fa-download"></i> Xuất báo cáo
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center gap-4">
+            <div class="p-3 bg-blue-100 rounded-lg">
+                <i class="fas fa-users text-blue-600 text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Tổng người dùng</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.TongNguoiDung ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center gap-4">
+            <div class="p-3 bg-green-100 rounded-lg">
+                <i class="fas fa-user-plus text-green-600 text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Người dùng mới</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.NguoiDungMoi ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center gap-4">
+            <div class="p-3 bg-yellow-100 rounded-lg">
+                <i class="fas fa-calendar-check text-yellow-600 text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Đặt chỗ chờ duyệt</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.DatChoChoDuyet ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center gap-4">
+            <div class="p-3 bg-purple-100 rounded-lg">
+                <i class="fas fa-cogs text-purple-600 text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Tài nguyên</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.TaiNguyenTong ?? 0)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <a asp-controller="Admin" asp-action="Users" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition flex items-center gap-4 group">
+            <div class="p-3 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition">
+                <i class="fas fa-users text-blue-600 text-xl"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">Quản lý người dùng</h3>
+                <p class="text-sm text-gray-600">Thêm, sửa, xóa người dùng</p>
+            </div>
+        </a>
+        <a asp-controller="TaiNguyen" asp-action="Admin" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition flex items-center gap-4 group">
+            <div class="p-3 bg-green-100 rounded-lg group-hover:bg-green-200 transition">
+                <i class="fas fa-cogs text-green-600 text-xl"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">Quản lý tài nguyên</h3>
+                <p class="text-sm text-gray-600">Thêm, sửa, xóa tài nguyên</p>
+            </div>
+        </a>
+        <a asp-controller="DatCho" asp-action="Admin" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition flex items-center gap-4 group">
+            <div class="p-3 bg-yellow-100 rounded-lg group-hover:bg-yellow-200 transition">
+                <i class="fas fa-tasks text-yellow-600 text-xl"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">Quản lý đặt chỗ</h3>
+                <p class="text-sm text-gray-600">Duyệt, từ chối đặt chỗ</p>
+            </div>
+        </a>
+        <a asp-controller="Admin" asp-action="UserStats" class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition flex items-center gap-4 group">
+            <div class="p-3 bg-purple-100 rounded-lg group-hover:bg-purple-200 transition">
+                <i class="fas fa-chart-bar text-purple-600 text-xl"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900">Thống kê</h3>
+                <p class="text-sm text-gray-600">Xem báo cáo chi tiết</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Recent Activities and System Status -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Recent Bookings -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-history"></i> Lượt đặt gần đây</h3>
+            <div class="space-y-4">
+                @if (ViewBag.DatChoGanDay != null && ((List<dynamic>)ViewBag.DatChoGanDay).Any())
+                {
+                    @foreach (var datCho in ((List<dynamic>)ViewBag.DatChoGanDay).Take(5))
+                    {
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                            <div class="w-10 h-10 bg-dnuLightBlue rounded-full flex items-center justify-center text-white mr-3">
+                                <i class="fas fa-calendar-day text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">@datCho.NguoiDung?.HoTen</p>
+                                <p class="text-xs text-gray-600">@datCho.TaiNguyen?.Ten - @datCho.NgaySuDung.ToString("dd/MM")</p>
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full @(datCho.TrangThaiDatCho == "Đã xác nhận" ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")">
+                                @datCho.TrangThaiDatCho
+                            </span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-inbox text-2xl mb-2"></i>
+                        <p>Chưa có lượt đặt nào</p>
+                    </div>
+                }
+            </div>
+            <div class="mt-4 pt-4 border-t">
+                <a href="@Url.Action("Admin", "DatCho")" class="text-dnuBlue hover:text-dnuLightBlue text-sm font-medium flex items-center gap-1">
+                    Xem tất cả <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-server"></i> Trạng thái hệ thống</h3>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                        <span class="font-medium">Hệ thống</span>
+                    </div>
+                    <span class="text-green-600 text-sm">Hoạt động</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                        <span class="font-medium">Database</span>
+                    </div>
+                    <span class="text-green-600 text-sm">Kết nối</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                        <span class="font-medium">Email Service</span>
+                    </div>
+                    <span class="text-green-600 text-sm">Sẵn sàng</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full mr-3"></div>
+                        <span class="font-medium">Backup</span>
+                    </div>
+                    <span class="text-yellow-600 text-sm">Cần cập nhật</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-bolt"></i> Thao tác nhanh</h3>
+            <div class="space-y-3">
+                <a href="@Url.Action("Them", "TaiNguyen")" class="flex items-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors gap-2">
+                    <i class="fas fa-plus text-blue-600"></i>
+                    <span class="font-medium">Thêm tài nguyên mới</span>
+                </a>
+                <a href="@Url.Action("Admin", "DatCho")" class="flex items-center p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors gap-2">
+                    <i class="fas fa-check-double text-green-600"></i>
+                    <span class="font-medium">Duyệt đặt chỗ</span>
+                </a>
+                <a href="@Url.Action("Admin", "TaiNguyen")" class="flex items-center p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors gap-2">
+                    <i class="fas fa-cogs text-purple-600"></i>
+                    <span class="font-medium">Quản lý tài nguyên</span>
+                </a>
+                <a href="@Url.Action("UserStats", "Admin")" class="flex items-center p-3 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors gap-2">
+                    <i class="fas fa-chart-bar text-orange-600"></i>
+                    <span class="font-medium">Xem báo cáo chi tiết</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div> 

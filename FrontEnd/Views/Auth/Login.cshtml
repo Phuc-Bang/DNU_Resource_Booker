@@ -1,0 +1,81 @@
+@model DNUResourceBooker.Web.Models.LoginModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+
+<div class="min-h-screen flex items-center justify-center bg-dnuGray py-12 px-4">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-xl shadow-md p-8">
+            <div class="text-center mb-6">
+                <i class="fas fa-sign-in-alt text-dnuBlue text-4xl mb-2"></i>
+                <h2 class="text-2xl font-bold text-dnuBlue">Đăng nhập</h2>
+                <p class="text-gray-500 mt-2">DNU Resource Booker</p>
+            </div>
+            
+            <form asp-action="Login" method="post" class="space-y-5">
+                <div asp-validation-summary="ModelOnly" class="text-red-500 text-sm"></div>
+                
+                <div>
+                    <label asp-for="Email" class="block font-medium mb-1">Email</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        <input asp-for="Email" class="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-dnuBlue" placeholder="Nhập email của bạn" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-red-500 text-xs"></span>
+                </div>
+                
+                <div>
+                    <label asp-for="MatKhau" class="block font-medium mb-1">Mật khẩu</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input asp-for="MatKhau" type="password" class="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-dnuBlue" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="MatKhau" class="text-red-500 text-xs"></span>
+                </div>
+                
+                <div class="flex items-center">
+                    <input asp-for="GhiNhoDangNhap" class="mr-2 rounded border-gray-300" />
+                    <label asp-for="GhiNhoDangNhap" class="text-sm">Ghi nhớ đăng nhập</label>
+                </div>
+                
+                <button type="submit" class="w-full bg-dnuBlue text-white py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition-colors flex items-center justify-center">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Đăng nhập
+                </button>
+            </form>
+            
+            <div class="flex justify-between mt-6 text-sm">
+                <a asp-action="ForgotPassword" class="text-dnuBlue hover:underline">Quên mật khẩu?</a>
+                <span class="text-gray-500">Chưa có tài khoản? <a asp-action="Register" class="text-dnuBlue hover:underline">Đăng ký ngay</a></span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-4 mt-6 text-center">
+            <h6 class="text-dnuBlue font-bold mb-1">DNU Resource Booker</h6>
+            <p class="text-gray-500 text-sm mb-3">Hệ thống đặt tài nguyên trực tuyến cho sinh viên và giảng viên Đại học Đại Nam</p>
+            <div class="flex justify-center gap-8">
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-building text-dnuBlue text-xl"></i>
+                    <span class="text-xs text-gray-500 mt-1">Phòng học</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-laptop text-green-500 text-xl"></i>
+                    <span class="text-xs text-gray-500 mt-1">Phòng lab</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-tv text-dnuLightBlue text-xl"></i>
+                    <span class="text-xs text-gray-500 mt-1">Thiết bị</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

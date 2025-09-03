@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Thống kê người dùng";
+    Layout = "_Layout";
+}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-8">
+        <a href="javascript:history.back()" class="text-dnuLightBlue hover:text-dnuBlue">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </a>
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue flex items-center gap-2">
+            <i class="fas fa-chart-bar"></i> Thống kê người dùng
+        </h1>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-users text-blue-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@ViewBag.Stats?.TongNguoiDung ?? 0</div>
+            <div class="text-sm text-gray-600">Tổng người dùng</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-check text-green-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@ViewBag.Stats?.NguoiDungHoatDong ?? 0</div>
+            <div class="text-sm text-gray-600">Đang hoạt động</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-lock text-yellow-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@ViewBag.Stats?.NguoiDungBiKhoa ?? 0</div>
+            <div class="text-sm text-gray-600">Bị khóa</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-plus text-purple-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@ViewBag.Stats?.NguoiDungMoi ?? 0</div>
+            <div class="text-sm text-gray-600">Mới trong tháng</div>
+        </div>
+    </div>
+
+    <!-- Chart Section (placeholder, có thể tích hợp chart JS sau) -->
+    <div class="bg-white rounded-xl shadow-md p-8 mb-8">
+        <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-chart-pie"></i> Biểu đồ thống kê (đang phát triển)</h2>
+        <div class="h-48 flex items-center justify-center text-gray-400">
+            <i class="fas fa-spinner fa-spin mr-2"></i> Đang cập nhật biểu đồ...
+        </div>
+    </div>
+
+    <!-- Table Section (nếu có dữ liệu chi tiết) -->
+    @if (ViewBag.Stats?.ChiTietTheoVaiTro != null)
+    {
+        <div class="bg-white rounded-xl shadow-md p-8">
+            <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-table"></i> Thống kê theo vai trò</h2>
+            <table class="min-w-full text-base">
+                <thead class="bg-dnuGray">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Vai trò</th>
+                        <th class="px-6 py-4 text-left font-semibold text-gray-700">Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ViewBag.Stats.ChiTietTheoVaiTro)
+                    {
+                        <tr class="border-b hover:bg-gray-50 transition">
+                            <td class="px-6 py-4">@item.TenVaiTro</td>
+                            <td class="px-6 py-4">@item.SoLuong</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div> 

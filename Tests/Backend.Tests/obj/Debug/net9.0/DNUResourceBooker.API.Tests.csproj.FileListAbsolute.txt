@@ -1,0 +1,7 @@
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\bin\Debug\net9.0\CoverletSourceRootsMapping_DNUResourceBooker.API.Tests
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\DNUResourceBooker.API.Tests.csproj.AssemblyReference.cache
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\MvcTestingAppManifest.json
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\DNUResourceBooker.API.Tests.GeneratedMSBuildEditorConfig.editorconfig
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\DNUResourceBooker.API.Tests.AssemblyInfoInputs.cache
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\DNUResourceBooker.API.Tests.AssemblyInfo.cs
+E:\BTL\DNU_Resource_Booker\Tests\Backend.Tests\obj\Debug\net9.0\DNUResourceBooker.API.Tests.csproj.CoreCompileInputs.cache

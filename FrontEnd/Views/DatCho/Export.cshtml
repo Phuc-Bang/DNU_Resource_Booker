@@ -1,0 +1,232 @@
+@{
+    ViewData["Title"] = "Xuất báo cáo đặt chỗ";
+}
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="flex items-center mb-10">
+        <a href="javascript:history.back()" class="text-dnuLightBlue hover:text-dnuBlue mr-4">
+            <i class="fas fa-arrow-left text-2xl"></i>
+        </a>
+        <h1 class="text-3xl font-bold text-dnuBlue flex items-center gap-2">
+            <i class="fas fa-file-export"></i>Xuất báo cáo đặt chỗ
+        </h1>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg p-10">
+        <form id="exportForm" class="space-y-10">
+            <!-- Report Type -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-list-alt text-dnuBlue"></i>Loại báo cáo
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="flex items-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="reportType" value="summary" class="mr-3" checked>
+                        <div>
+                            <div class="font-medium">Báo cáo tổng hợp</div>
+                            <div class="text-sm text-gray-600">Thống kê tổng quan đặt chỗ</div>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="reportType" value="detailed" class="mr-3">
+                        <div>
+                            <div class="font-medium">Báo cáo chi tiết</div>
+                            <div class="text-sm text-gray-600">Danh sách từng lượt đặt</div>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="reportType" value="resource" class="mr-3">
+                        <div>
+                            <div class="font-medium">Theo tài nguyên</div>
+                            <div class="text-sm text-gray-600">Thống kê theo từng tài nguyên</div>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-4 border border-gray-300 rounded-xl cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="reportType" value="user" class="mr-3">
+                        <div>
+                            <div class="font-medium">Theo người dùng</div>
+                            <div class="text-sm text-gray-600">Thống kê theo từng người dùng</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <!-- Date Range -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-dnuBlue"></i>Khoảng thời gian
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Từ ngày</label>
+                        <input type="date" id="fromDate" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Đến ngày</label>
+                        <input type="date" id="toDate" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                    </div>
+                </div>
+            </div>
+            <!-- Filters -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-filter text-dnuBlue"></i>Bộ lọc
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Trạng thái</label>
+                        <select id="status" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                            <option value="">Tất cả</option>
+                            <option value="Đã xác nhận">Đã xác nhận</option>
+                            <option value="Chờ phê duyệt">Chờ phê duyệt</option>
+                            <option value="Từ chối">Từ chối</option>
+                            <option value="Đã hủy">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Loại tài nguyên</label>
+                        <select id="resourceType" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                            <option value="">Tất cả</option>
+                            <option value="Phòng học">Phòng học</option>
+                            <option value="Phòng lab">Phòng lab</option>
+                            <option value="Máy chiếu">Máy chiếu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Định dạng</label>
+                        <select id="format" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                            <option value="excel">Excel (.xlsx)</option>
+                            <option value="pdf">PDF (.pdf)</option>
+                            <option value="csv">CSV (.csv)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!-- Export Options -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-cog text-dnuBlue"></i>Tùy chọn xuất
+                </h3>
+                <div class="space-y-4">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="includeHeaders" class="accent-dnuBlue" checked>
+                        <span>Bao gồm tiêu đề cột</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="includeSummary" class="accent-dnuBlue" checked>
+                        <span>Bao gồm bảng tổng hợp</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="includeCharts" class="accent-dnuBlue">
+                        <span>Bao gồm biểu đồ (PDF)</span>
+                    </label>
+                </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-200">
+                <button type="submit" class="flex-1 bg-dnuBlue text-white py-3 px-6 rounded-xl hover:bg-dnuLightBlue transition flex items-center justify-center gap-2">
+                    <i class="fas fa-download"></i>Xuất báo cáo
+                </button>
+                <button type="button" onclick="history.back()" class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-xl hover:bg-gray-400 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-times"></i>Hủy
+                </button>
+            </div>
+        </form>
+    </div>
+    <!-- Help Section -->
+    <div class="mt-10 bg-blue-50 rounded-2xl p-8">
+        <h3 class="text-xl font-semibold text-blue-900 mb-6 flex items-center gap-2">
+            <i class="fas fa-question-circle text-blue-600"></i>Hướng dẫn xuất báo cáo
+        </h3>
+        <div class="space-y-4 text-base text-blue-800">
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">1</span>
+                </div>
+                <p>Chọn loại báo cáo phù hợp với nhu cầu của bạn</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">2</span>
+                </div>
+                <p>Xác định khoảng thời gian cần thống kê</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">3</span>
+                </div>
+                <p>Áp dụng các bộ lọc để có dữ liệu chính xác</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">4</span>
+                </div>
+                <p>Chọn định dạng xuất phù hợp (Excel cho dữ liệu, PDF cho báo cáo)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default dates
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date();
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+        
+        document.getElementById('fromDate').value = thirtyDaysAgo.toISOString().split('T')[0];
+        document.getElementById('toDate').value = today.toISOString().split('T')[0];
+    });
+
+    // Form submission
+    document.getElementById('exportForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        formData.append('reportType', document.querySelector('input[name="reportType"]:checked').value);
+        formData.append('fromDate', document.getElementById('fromDate').value);
+        formData.append('toDate', document.getElementById('toDate').value);
+        formData.append('status', document.getElementById('status').value);
+        formData.append('resourceType', document.getElementById('resourceType').value);
+        formData.append('format', document.getElementById('format').value);
+        formData.append('includeHeaders', document.getElementById('includeHeaders').checked);
+        formData.append('includeSummary', document.getElementById('includeSummary').checked);
+        formData.append('includeCharts', document.getElementById('includeCharts').checked);
+        
+        // Show loading state
+        const submitBtn = document.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Đang xuất...';
+        submitBtn.disabled = true;
+        
+        // Submit form
+        fetch('/DatCho/Export', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.blob();
+            }
+            throw new Error('Export failed');
+        })
+        .then(blob => {
+            // Create download link
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `booking_report_${new Date().toISOString().split('T')[0]}.${document.getElementById('format').value}`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        })
+        .catch(error => {
+            console.error('Export error:', error);
+            alert('Có lỗi xảy ra khi xuất báo cáo. Vui lòng thử lại.');
+        })
+        .finally(() => {
+            // Restore button state
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+    });
+</script> 

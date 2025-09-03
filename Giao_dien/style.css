@@ -1,0 +1,63 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333333;
+}
+
+.card-hover {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.menu-link.active {
+  background-color: #0c4b75;
+  color: white !important;
+  border-radius: 4px;
+}
+
+.calendar-slot {
+  height: 40px;
+  cursor: pointer;
+}
+
+.slot-available {
+  background-color: #d1ecf1;
+  border: 1px solid #bee5eb;
+}
+
+.slot-booked {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+.slot-selected {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.slot-hover:hover {
+  filter: brightness(0.95);
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-approved {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.status-cancelled {
+  background-color: #e2e3e5;
+  color: #383d41;
+}

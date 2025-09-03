@@ -1,0 +1,456 @@
+### DNU Resource Booker - API Test Collection
+### Base URL: https://localhost:7285/api
+### Development URL: http://localhost:5287/api
+
+### ========================================
+### 1. AUTHENTICATION ENDPOINTS
+### ========================================
+
+### 1.1 Đăng ký tài khoản mới
+POST {{baseUrl}}/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "test@dnu.edu.vn",
+  "matKhau": "Test123!",
+  "xacNhanMatKhau": "Test123!",
+  "hoTen": "Nguyễn Văn Test",
+  "soDienThoai": "0123456789",
+  "maSinhVien": "SV2024001"
+}
+
+### 1.2 Đăng ký với email đã tồn tại (Expected: 400 Bad Request)
+POST {{baseUrl}}/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "existing@dnu.edu.vn",
+  "matKhau": "Test123!",
+  "xacNhanMatKhau": "Test123!",
+  "hoTen": "Nguyễn Văn Existing"
+}
+
+### 1.3 Đăng nhập
+POST {{baseUrl}}/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "test@dnu.edu.vn",
+  "matKhau": "Test123!"
+}
+
+### 1.4 Đăng nhập với thông tin sai (Expected: 400 Bad Request)
+POST {{baseUrl}}/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "wrong@dnu.edu.vn",
+  "matKhau": "WrongPassword"
+}
+
+### 1.5 Xác thực email
+POST {{baseUrl}}/Auth/xac-thuc-email?email=test@dnu.edu.vn&maXacThuc=123456
+
+### 1.6 Gửi lại mã xác thực
+POST {{baseUrl}}/Auth/gui-lai-xac-thuc?email=test@dnu.edu.vn
+
+### 1.7 Quên mật khẩu
+POST {{baseUrl}}/Auth/quen-mat-khau?email=test@dnu.edu.vn
+
+### 1.8 Đặt lại mật khẩu
+POST {{baseUrl}}/Auth/dat-lai-mat-khau?email=test@dnu.edu.vn&maXacThuc=123456&matKhauMoi=NewPassword123!
+
+### ========================================
+### 2. TÀI NGUYÊN ENDPOINTS
+### ========================================
+
+### 2.1 Lấy danh sách tài nguyên
+GET {{baseUrl}}/TaiNguyen
+Authorization: Bearer {{authToken}}
+
+### 2.2 Lấy danh sách tài nguyên với tìm kiếm
+GET {{baseUrl}}/TaiNguyen?tenTaiNguyen=Phong&khaDung=true&loaiTaiNguyenId=1
+Authorization: Bearer {{authToken}}
+
+### 2.3 Lấy chi tiết tài nguyên theo ID
+GET {{baseUrl}}/TaiNguyen/1
+Authorization: Bearer {{authToken}}
+
+### 2.4 Lấy tài nguyên không tồn tại (Expected: 404 Not Found)
+GET {{baseUrl}}/TaiNguyen/999
+Authorization: Bearer {{authToken}}
+
+### 2.5 Thêm tài nguyên mới (Admin only)
+POST {{baseUrl}}/TaiNguyen
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenTaiNguyen": "Phòng A1.201",
+  "moTa": "Phòng học lý thuyết tầng 1",
+  "viTri": "Tòa A1, Tầng 1",
+  "sucChua": 50,
+  "loaiTaiNguyenId": 1
+}
+
+### 2.6 Cập nhật tài nguyên (Admin only)
+PUT {{baseUrl}}/TaiNguyen/1
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenTaiNguyen": "Phòng A1.201 (Đã cập nhật)",
+  "moTa": "Phòng học lý thuyết tầng 1 - Đã cập nhật",
+  "viTri": "Tòa A1, Tầng 1",
+  "sucChua": 60,
+  "loaiTaiNguyenId": 1
+}
+
+### 2.7 Xóa tài nguyên (Admin only)
+DELETE {{baseUrl}}/TaiNguyen/1
+Authorization: Bearer {{adminToken}}
+
+### 2.8 Lấy danh sách loại tài nguyên
+GET {{baseUrl}}/TaiNguyen/loai
+Authorization: Bearer {{authToken}}
+
+### ========================================
+### 3. ĐẶT CHỖ ENDPOINTS
+### ========================================
+
+### 3.1 Lấy danh sách lịch đặt
+GET {{baseUrl}}/DatCho
+Authorization: Bearer {{authToken}}
+
+### 3.2 Lấy danh sách lịch đặt với filter
+GET {{baseUrl}}/DatCho?nguoiDungId=1&trangThaiDatCho=Pending&tuNgay=2024-01-01&denNgay=2024-12-31
+Authorization: Bearer {{authToken}}
+
+### 3.3 Lấy chi tiết lịch đặt theo ID
+GET {{baseUrl}}/DatCho/1
+Authorization: Bearer {{authToken}}
+
+### 3.4 Lấy lịch đặt không tồn tại (Expected: 404 Not Found)
+GET {{baseUrl}}/DatCho/999
+Authorization: Bearer {{authToken}}
+
+### 3.5 Đặt chỗ tài nguyên
+POST {{baseUrl}}/DatCho
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "taiNguyenId": 1,
+  "thoiGianBatDau": "2024-01-15T09:00:00",
+  "thoiGianKetThuc": "2024-01-15T11:00:00",
+  "mucDichSuDung": "Học nhóm môn Lập trình Web",
+  "ghiChu": "Cần máy chiếu và bảng trắng"
+}
+
+### 3.6 Đặt chỗ với thời gian xung đột (Expected: 400 Bad Request)
+POST {{baseUrl}}/DatCho
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "taiNguyenId": 1,
+  "thoiGianBatDau": "2024-01-15T10:00:00",
+  "thoiGianKetThuc": "2024-01-15T12:00:00",
+  "mucDichSuDung": "Học nhóm khác"
+}
+
+### 3.7 Cập nhật lịch đặt
+PUT {{baseUrl}}/DatCho/1
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "thoiGianBatDau": "2024-01-15T14:00:00",
+  "thoiGianKetThuc": "2024-01-15T16:00:00",
+  "mucDichSuDung": "Học nhóm môn Lập trình Web (Đã thay đổi giờ)",
+  "ghiChu": "Cần máy chiếu và bảng trắng"
+}
+
+### 3.8 Hủy lịch đặt
+DELETE {{baseUrl}}/DatCho/1
+Authorization: Bearer {{authToken}}
+
+### 3.9 Duyệt lịch đặt (Admin only)
+POST {{baseUrl}}/DatCho/1/duyet
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiDatCho": "Approved",
+  "ghiChu": "Đã duyệt - Phù hợp với mục đích sử dụng"
+}
+
+### 3.10 Từ chối lịch đặt (Admin only)
+POST {{baseUrl}}/DatCho/1/duyet
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiDatCho": "Rejected",
+  "ghiChu": "Từ chối - Lý do không phù hợp"
+}
+
+### 3.11 Lấy lịch khả dụng của tài nguyên
+POST {{baseUrl}}/DatCho/lich-kha-dung
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "taiNguyenId": 1,
+  "ngay": "2024-01-15"
+}
+
+### ========================================
+### 4. NGƯỜI DÙNG ENDPOINTS
+### ========================================
+
+### 4.1 Lấy thông tin người dùng hiện tại
+GET {{baseUrl}}/NguoiDung/thong-tin
+Authorization: Bearer {{authToken}}
+
+### 4.2 Lấy thông tin người dùng theo ID (Admin only)
+GET {{baseUrl}}/NguoiDung/1
+Authorization: Bearer {{adminToken}}
+
+### 4.3 Cập nhật thông tin người dùng
+PUT {{baseUrl}}/NguoiDung/cap-nhat
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "hoTen": "Nguyễn Văn Test (Đã cập nhật)",
+  "soDienThoai": "0987654321",
+  "maSinhVien": "SV2024001"
+}
+
+### 4.4 Đổi mật khẩu
+POST {{baseUrl}}/NguoiDung/doi-mat-khau
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "matKhauCu": "Test123!",
+  "matKhauMoi": "NewPassword123!",
+  "xacNhanMatKhauMoi": "NewPassword123!"
+}
+
+### 4.5 Lấy danh sách người dùng (Admin only)
+GET {{baseUrl}}/NguoiDung/danh-sach?trang=1&kichThuocTrang=10&timKiem=test
+Authorization: Bearer {{adminToken}}
+
+### 4.6 Khóa/Mở khóa tài khoản (Admin only)
+POST {{baseUrl}}/NguoiDung/1/trang-thai
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "trangThaiHoatDong": false,
+  "lyDo": "Vi phạm quy định sử dụng"
+}
+
+### ========================================
+### 5. BÁO CÁO ENDPOINTS (Admin only)
+### ========================================
+
+### 5.1 Báo cáo sử dụng tài nguyên
+GET {{baseUrl}}/BaoCao/su-dung-tai-nguyen?tuNgay=2024-01-01&denNgay=2024-01-31&taiNguyenId=1
+Authorization: Bearer {{adminToken}}
+
+### 5.2 Báo cáo đặt chỗ theo thời gian
+GET {{baseUrl}}/BaoCao/dat-cho-theo-thoi-gian?tuNgay=2024-01-01&denNgay=2024-01-31&trangThaiDatCho=Approved
+Authorization: Bearer {{adminToken}}
+
+### 5.3 Báo cáo người dùng tích cực
+GET {{baseUrl}}/BaoCao/nguoi-dung-tich-cuc?tuNgay=2024-01-01&denNgay=2024-01-31&top=10
+Authorization: Bearer {{adminToken}}
+
+### 5.4 Xuất báo cáo Excel
+GET {{baseUrl}}/BaoCao/xuat-excel?loaiBaoCao=SuDungTaiNguyen&tuNgay=2024-01-01&denNgay=2024-01-31
+Authorization: Bearer {{adminToken}}
+
+### ========================================
+### 6. THÔNG BÁO ENDPOINTS
+### ========================================
+
+### 6.1 Lấy danh sách thông báo
+GET {{baseUrl}}/ThongBao?trang=1&kichThuocTrang=10
+Authorization: Bearer {{authToken}}
+
+### 6.2 Đánh dấu thông báo đã đọc
+POST {{baseUrl}}/ThongBao/1/da-doc
+Authorization: Bearer {{authToken}}
+
+### 6.3 Tạo thông báo mới (Admin only)
+POST {{baseUrl}}/ThongBao
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tieuDe": "Thông báo bảo trì hệ thống",
+  "noiDung": "Hệ thống sẽ bảo trì từ 22:00 - 06:00 ngày mai",
+  "loaiThongBao": "Maintenance",
+  "nguoiNhanIds": [1, 2, 3]
+}
+
+### ========================================
+### 7. ERROR HANDLING TESTS
+### ========================================
+
+### 7.1 Test endpoint không tồn tại (Expected: 404 Not Found)
+GET {{baseUrl}}/NonExistentEndpoint
+
+### 7.2 Test không có authorization (Expected: 401 Unauthorized)
+GET {{baseUrl}}/TaiNguyen
+
+### 7.3 Test invalid JSON (Expected: 400 Bad Request)
+POST {{baseUrl}}/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "matKhau": "123"
+}
+
+### 7.4 Test server error (Expected: 500 Internal Server Error)
+GET {{baseUrl}}/Test/ServerError
+
+### ========================================
+### 8. PERFORMANCE TESTS
+### ========================================
+
+### 8.1 Load test - Lấy danh sách tài nguyên
+GET {{baseUrl}}/TaiNguyen
+Authorization: Bearer {{authToken}}
+
+### 8.2 Load test - Tìm kiếm tài nguyên
+GET {{baseUrl}}/TaiNguyen?tenTaiNguyen=Phong&khaDung=true&loaiTaiNguyenId=1&trang=1&kichThuocTrang=50
+Authorization: Bearer {{authToken}}
+
+### 8.3 Load test - Lấy lịch đặt
+GET {{baseUrl}}/DatCho?tuNgay=2024-01-01&denNgay=2024-12-31&trang=1&kichThuocTrang=100
+Authorization: Bearer {{authToken}}
+
+### ========================================
+### 9. ENVIRONMENT VARIABLES
+### ========================================
+
+### Development Environment
+@baseUrl = http://localhost:5287/api
+@authToken = your_auth_token_here
+@adminToken = your_admin_token_here
+
+### Production Environment
+# @baseUrl = https://api.dnuresourcebooker.com/api
+# @authToken = your_production_auth_token_here
+# @adminToken = your_production_admin_token_here
+
+### ========================================
+### 10. TEST SCENARIOS
+### ========================================
+
+### Scenario 1: Complete User Registration Flow
+# 1. Register new user
+# 2. Verify email
+# 3. Login
+# 4. Get user info
+# 5. Update profile
+
+### Scenario 2: Complete Booking Flow
+# 1. Login
+# 2. Get available resources
+# 3. Check available time slots
+# 4. Create booking
+# 5. Admin approves booking
+# 6. User cancels booking
+
+### Scenario 3: Admin Management Flow
+# 1. Admin login
+# 2. Create new resource
+# 3. View all bookings
+# 4. Approve/reject bookings
+# 5. Generate reports
+# 6. Manage users
+
+### ========================================
+### 11. USAGE INSTRUCTIONS
+### ========================================
+
+### How to use this file:
+### 1. Install REST Client extension in VS Code
+### 2. Set your tokens in the environment variables section
+### 3. Click "Send Request" above any request
+### 4. Use Ctrl+Alt+R to run all requests in a scenario
+### 5. Use Ctrl+Alt+S to save response to a file
+
+### Tips:
+### - Comment out requests you don't want to run
+### - Use environment variables for different environments
+### - Save responses for comparison
+### - Use the scenarios for end-to-end testing
+
+### ========================================
+### 12. RESPONSE VALIDATION
+### ========================================
+
+### Expected Response Format:
+### {
+###   "thanhCong": true,
+###   "thongBao": "Success message",
+###   "duLieu": { ... },
+###   "tongSo": 0,
+###   "trang": 1,
+###   "kichThuocTrang": 10
+### }
+
+### Error Response Format:
+### {
+###   "thanhCong": false,
+###   "thongBao": "Error message",
+###   "duLieu": null,
+###   "maLoi": "ERROR_CODE"
+### }
+
+### ========================================
+### END OF TEST COLLECTION
+### ========================================
+
+### Hướng dẫn sử dụng
+# Sử dụng với REST Client extension (VS Code) hoặc bất kỳ HTTP client nào.
+# Thay đổi {{baseUrl}} thành địa chỉ API thực tế (ví dụ: http://localhost:5000)
+
+@baseUrl = http://localhost:5000
+
+### Đăng nhập
+POST {{baseUrl}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@dnu.edu.vn",
+  "password": "admin123"
+}
+
+### Lấy danh sách người dùng (yêu cầu token)
+GET {{baseUrl}}/api/NguoiDung
+Authorization: Bearer {{token}}
+
+### Đặt chỗ mới
+POST {{baseUrl}}/api/DatCho
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "taiNguyenId": 1,
+  "thoiGianBatDau": "2024-07-01T08:00:00",
+  "thoiGianKetThuc": "2024-07-01T10:00:00"
+}
+
+### Lấy danh sách tài nguyên
+GET {{baseUrl}}/api/TaiNguyen
+
+### Health check
+GET {{baseUrl}}/health 

@@ -1,0 +1,138 @@
+### DNU Resource Booker - Quick API Tests
+### Base URL: http://localhost:5287/api
+
+### ========================================
+### QUICK AUTHENTICATION TESTS
+### ========================================
+
+### 1. Đăng ký tài khoản
+POST http://localhost:5287/api/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "quicktest@dnu.edu.vn",
+  "matKhau": "Test123!",
+  "xacNhanMatKhau": "Test123!",
+  "hoTen": "Quick Test User",
+  "soDienThoai": "0123456789"
+}
+
+###
+
+### 2. Đăng nhập
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "quicktest@dnu.edu.vn",
+  "matKhau": "Test123!"
+}
+
+###
+
+### 3. Quên mật khẩu
+POST http://localhost:5287/api/Auth/quen-mat-khau?email=quicktest@dnu.edu.vn
+
+###
+
+### ========================================
+### QUICK RESOURCE TESTS
+### ========================================
+
+### 4. Lấy danh sách tài nguyên (không cần auth)
+GET http://localhost:5287/api/TaiNguyen
+
+###
+
+### 5. Lấy loại tài nguyên (không cần auth)
+GET http://localhost:5287/api/TaiNguyen/loai
+
+###
+
+### 6. Lấy chi tiết tài nguyên
+GET http://localhost:5287/api/TaiNguyen/1
+
+###
+
+### ========================================
+### QUICK BOOKING TESTS
+### ========================================
+
+### 7. Lấy danh sách lịch đặt (cần auth)
+GET http://localhost:5287/api/DatCho
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### 8. Lấy lịch khả dụng
+POST http://localhost:5287/api/DatCho/lich-kha-dung
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "taiNguyenId": 1,
+  "ngay": "2024-01-15"
+}
+
+###
+
+### ========================================
+### QUICK USER TESTS
+### ========================================
+
+### 9. Lấy thông tin người dùng (cần auth)
+GET http://localhost:5287/api/NguoiDung/thong-tin
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### ========================================
+### QUICK ERROR TESTS
+### ========================================
+
+### 10. Test endpoint không tồn tại
+GET http://localhost:5287/api/NonExistent
+
+###
+
+### 11. Test invalid JSON
+POST http://localhost:5287/api/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "invalid-email"
+}
+
+###
+
+### ========================================
+### QUICK HEALTH CHECK
+### ========================================
+
+### 12. Health check
+GET http://localhost:5287/health
+
+###
+
+### 13. API info
+GET http://localhost:5287/api
+
+###
+
+### ========================================
+### USAGE NOTES
+### ========================================
+
+### 1. Replace YOUR_TOKEN_HERE with actual JWT token
+### 2. Make sure API server is running on localhost:5000
+### 3. Use VS Code REST Client extension to run these tests
+### 4. Check response status codes and body
+### 5. Save successful responses for reference
+
+### Expected Status Codes:
+### - 200: Success
+### - 201: Created
+### - 400: Bad Request
+### - 401: Unauthorized
+### - 404: Not Found
+### - 500: Internal Server Error 

@@ -1,0 +1,113 @@
+2025-07-05 00:54:50.080 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-05 00:54:50.290 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T00:54:50.2882518+07:00"
+2025-07-05 00:54:51.327 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 00:55:22.310 +07:00 [INF] [AuthController] GET Login
+2025-07-05 00:55:32.188 +07:00 [INF] [AuthController] POST Login với email: sinhvien@dnu.edu.vn
+2025-07-05 00:55:32.191 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: sinhvien@dnu.edu.vn
+2025-07-05 00:55:32.797 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-05 00:55:32.816 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-05 00:55:32.818 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-05 00:55:32.908 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T00:55:32.9084038+07:00"
+2025-07-05 00:55:32.922 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 00:55:32.925 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 00:55:32.964 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 00:55:32.971 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 00:55:32.994 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 00:55:37.796 +07:00 [INF] [AuthController] POST Logout
+2025-07-05 00:55:37.804 +07:00 [INF] [AuthController] GET Login
+2025-07-05 00:55:44.289 +07:00 [INF] [AuthController] GET Register
+2025-07-05 00:55:46.927 +07:00 [INF] [AuthController] GET Login
+2025-07-05 00:55:51.888 +07:00 [INF] [AuthController] POST Login với email: sinhvien@dnu.edu.vn
+2025-07-05 00:55:51.889 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: sinhvien@dnu.edu.vn
+2025-07-05 00:55:52.170 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-05 00:55:52.171 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-05 00:55:52.172 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-05 00:55:52.187 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T00:55:52.1873371+07:00"
+2025-07-05 00:55:52.196 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 00:55:52.197 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 00:55:52.210 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 00:55:52.212 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 00:55:52.223 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 00:56:00.172 +07:00 [INF] [TaiNguyenController] GET Index, searchTerm=null, loaiTaiNguyenId=null, viTri=null, page=1
+2025-07-05 00:56:05.375 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-05 00:56:05.384 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-05 00:56:05.427 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 00:56:07.500 +07:00 [INF] [ProfileController] GET Index
+2025-07-05 00:56:10.538 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-05 00:56:10.547 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-05 00:56:10.566 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 00:56:34.983 +07:00 [INF] [ProfileController] GET Index
+2025-07-05 00:56:48.474 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T00:56:48.4740528+07:00"
+2025-07-05 00:56:48.479 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 00:56:48.480 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 00:56:48.490 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 00:56:48.491 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 00:56:48.502 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 16:00:01.330 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-05 16:00:01.616 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T16:00:01.6141904+07:00"
+2025-07-05 16:00:05.883 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 0
+2025-07-05 16:03:04.543 +07:00 [INF] [AuthController] GET Login
+2025-07-05 16:03:10.062 +07:00 [INF] [AuthController] POST Login với email: sinhvien@dnu.edu.vn
+2025-07-05 16:03:10.069 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: sinhvien@dnu.edu.vn
+2025-07-05 16:03:11.294 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-05 16:03:11.332 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-05 16:03:11.333 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-05 16:03:11.578 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T16:03:11.5785449+07:00"
+2025-07-05 16:03:11.606 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 16:03:11.612 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 16:03:11.715 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:03:11.731 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 16:03:11.841 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 16:03:16.003 +07:00 [INF] [TaiNguyenController] GET Index, searchTerm=null, loaiTaiNguyenId=null, viTri=null, page=1
+2025-07-05 16:03:17.016 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-05 16:03:17.033 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-05 16:03:17.108 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:03:18.320 +07:00 [INF] [ProfileController] GET Index
+2025-07-05 16:03:20.410 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T16:03:20.4102835+07:00"
+2025-07-05 16:03:20.424 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 16:03:20.425 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 16:03:20.441 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:03:20.444 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 16:03:20.458 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 16:04:06.617 +07:00 [INF] [DatChoController] GET Index, page=1
+2025-07-05 16:04:06.629 +07:00 [INF] [DatChoService] LayDanhSachDatChoAsync
+2025-07-05 16:04:06.641 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:04:18.037 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Unable to resolve service for type 'DNUResourceBooker.API.Services.ILichTaiNguyenService' while attempting to activate 'DNUResourceBooker.API.Controllers.DatChoController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method213(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-07-05 16:44:04.683 +07:00 [INF] [AuthController] GET Login
+2025-07-05 16:44:13.400 +07:00 [INF] [AuthController] POST Login với email: sinhvien@dnu.edu.vn
+2025-07-05 16:44:13.403 +07:00 [INF] [AuthService] Đang gửi request đăng nhập với email: sinhvien@dnu.edu.vn
+2025-07-05 16:44:13.715 +07:00 [INF] [AuthService] Nhận response: StatusCode="OK"
+2025-07-05 16:44:13.717 +07:00 [INF] [AuthService] Đăng nhập thành công, token đã lưu vào session.
+2025-07-05 16:44:13.719 +07:00 [INF] [AuthController] Kết quả đăng nhập: Thành công
+2025-07-05 16:44:13.740 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T16:44:13.7399492+07:00"
+2025-07-05 16:44:13.746 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 16:44:13.748 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 16:44:13.762 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:44:13.763 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 16:44:13.777 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-05 16:44:15.825 +07:00 [INF] [ProfileController] GET Index
+2025-07-05 16:44:18.174 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-05T16:44:18.1748842+07:00"
+2025-07-05 16:44:18.181 +07:00 [INF] [HomeController] Lấy thông tin người dùng thành công: Nguyen Van A
+2025-07-05 16:44:18.182 +07:00 [INF] [DatChoService] LayDatChoGanDayAsync
+2025-07-05 16:44:18.190 +07:00 [INF] [DatChoService] Response: "OK"
+2025-07-05 16:44:18.192 +07:00 [INF] [HomeController] Lấy danh sách đặt chỗ gần đây thành công. Số lượng: 3
+2025-07-05 16:44:18.201 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5

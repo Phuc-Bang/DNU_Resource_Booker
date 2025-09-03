@@ -1,0 +1,43 @@
+@model DoiMatKhauModel
+@{
+    ViewData["Title"] = "Đổi mật khẩu";
+}
+<div class="container mx-auto px-4 py-16 flex justify-center min-h-[60vh]">
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-md w-full">
+        <div class="flex items-center mb-6">
+            <a asp-action="Index" class="text-dnuLightBlue hover:text-dnuBlue mr-4">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue">
+                <i class="fas fa-key mr-2"></i>Đổi mật khẩu
+            </h1>
+        </div>
+        <form asp-action="DoiMatKhau" method="post" class="space-y-6">
+            <div asp-validation-summary="ModelOnly" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700"></div>
+            <div>
+                <label asp-for="MatKhauCu" class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu hiện tại <span class="text-red-500">*</span></label>
+                <input asp-for="MatKhauCu" type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Nhập mật khẩu hiện tại" autocomplete="current-password">
+                <span asp-validation-for="MatKhauCu" class="text-red-500 text-sm"></span>
+            </div>
+            <div>
+                <label asp-for="MatKhauMoi" class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu mới <span class="text-red-500">*</span></label>
+                <input asp-for="MatKhauMoi" type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Nhập mật khẩu mới" autocomplete="new-password">
+                <span asp-validation-for="MatKhauMoi" class="text-red-500 text-sm"></span>
+                <p class="text-xs text-gray-500 mt-1">Mật khẩu ít nhất 8 ký tự, gồm chữ và số</p>
+            </div>
+            <div>
+                <label asp-for="XacNhanMatKhau" class="block text-sm font-medium text-gray-700 mb-2">Xác nhận mật khẩu mới <span class="text-red-500">*</span></label>
+                <input asp-for="XacNhanMatKhau" type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" placeholder="Xác nhận mật khẩu mới" autocomplete="new-password">
+                <span asp-validation-for="XacNhanMatKhau" class="text-red-500 text-sm"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
+                <button type="submit" class="flex-1 bg-dnuBlue text-white py-3 px-6 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-save mr-2"></i>Cập nhật mật khẩu
+                </button>
+                <a asp-action="Index" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-400 text-center">
+                    <i class="fas fa-times mr-2"></i>Hủy
+                </a>
+            </div>
+        </form>
+    </div>
+</div> 

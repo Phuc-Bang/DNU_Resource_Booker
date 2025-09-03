@@ -1,0 +1,286 @@
+@{
+    ViewData["Title"] = "Tin tức và thông báo";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-dnuBlue mb-4">
+            <i class="fas fa-newspaper mr-3"></i>Tin tức và thông báo
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Cập nhật những tin tức mới nhất về hệ thống đặt tài nguyên và thông báo quan trọng
+        </p>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tìm kiếm</label>
+                <input type="text" id="searchInput" placeholder="Tìm tin tức..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Danh mục</label>
+                <select id="categoryFilter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="system">Hệ thống</option>
+                    <option value="announcement">Thông báo</option>
+                    <option value="update">Cập nhật</option>
+                    <option value="maintenance">Bảo trì</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian</label>
+                <select id="timeFilter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="today">Hôm nay</option>
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button id="applyFilters" class="w-full bg-dnuBlue text-white p-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-filter mr-2"></i>Lọc
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured News -->
+    <div class="mb-12">
+        <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+            <i class="fas fa-star text-yellow-500 mr-2"></i>Tin tức nổi bật
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                <div class="relative">
+                    <img src="https://via.placeholder.com/600x300/0c4b75/ffffff?text=Hệ+thống+mới" alt="Hệ thống mới" class="w-full h-48 object-cover">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">Mới</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>15/12/2023</span>
+                        <span class="mx-2">•</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Hệ thống</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Ra mắt hệ thống đặt tài nguyên phiên bản 2.0</h3>
+                    <p class="text-gray-600 mb-4">Hệ thống đặt tài nguyên DNU đã được nâng cấp lên phiên bản 2.0 với nhiều tính năng mới và giao diện hiện đại hơn...</p>
+                    <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                        Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                <div class="relative">
+                    <img src="https://via.placeholder.com/600x300/1177b8/ffffff?text=Thông+báo" alt="Thông báo" class="w-full h-48 object-cover">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-medium">Quan trọng</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>12/12/2023</span>
+                        <span class="mx-2">•</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Thông báo</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Lịch bảo trì hệ thống tháng 12/2023</h3>
+                    <p class="text-gray-600 mb-4">Hệ thống sẽ được bảo trì định kỳ vào ngày 20/12/2023 từ 22:00 đến 02:00 ngày hôm sau...</p>
+                    <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                        Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News List -->
+    <div>
+        <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+            <i class="fas fa-list mr-2"></i>Tất cả tin tức
+        </h2>
+        
+        <div class="space-y-6">
+            <!-- News Item 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex flex-col lg:flex-row lg:items-center">
+                    <div class="lg:w-1/4 mb-4 lg:mb-0">
+                        <img src="https://via.placeholder.com/300x200/d4af37/ffffff?text=Tin+tức" alt="Tin tức" class="w-full h-32 object-cover rounded-lg">
+                    </div>
+                    <div class="lg:w-3/4 lg:pl-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>10/12/2023</span>
+                            <span class="mx-2">•</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Cập nhật</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Cập nhật tính năng đặt chỗ nhanh</h3>
+                        <p class="text-gray-600 mb-3">Chúng tôi đã thêm tính năng đặt chỗ nhanh cho phép người dùng đặt tài nguyên chỉ trong vài giây...</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                                Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-eye mr-1"></i>
+                                <span>1,234 lượt xem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Item 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex flex-col lg:flex-row lg:items-center">
+                    <div class="lg:w-1/4 mb-4 lg:mb-0">
+                        <img src="https://via.placeholder.com/300x200/28a745/ffffff?text=Hướng+dẫn" alt="Hướng dẫn" class="w-full h-32 object-cover rounded-lg">
+                    </div>
+                    <div class="lg:w-3/4 lg:pl-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>08/12/2023</span>
+                            <span class="mx-2">•</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">Hướng dẫn</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Hướng dẫn sử dụng hệ thống cho sinh viên mới</h3>
+                        <p class="text-gray-600 mb-3">Dành cho các sinh viên mới, chúng tôi đã tạo hướng dẫn chi tiết về cách sử dụng hệ thống đặt tài nguyên...</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                                Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-eye mr-1"></i>
+                                <span>856 lượt xem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Item 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex flex-col lg:flex-row lg:items-center">
+                    <div class="lg:w-1/4 mb-4 lg:mb-0">
+                        <img src="https://via.placeholder.com/300x200/dc3545/ffffff?text=Bảo+trì" alt="Bảo trì" class="w-full h-32 object-cover rounded-lg">
+                    </div>
+                    <div class="lg:w-3/4 lg:pl-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>05/12/2023</span>
+                            <span class="mx-2">•</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Bảo trì</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Thông báo bảo trì máy chủ</h3>
+                        <p class="text-gray-600 mb-3">Hệ thống sẽ tạm ngừng hoạt động để bảo trì máy chủ vào ngày 15/12/2023 từ 02:00 đến 06:00...</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                                Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-eye mr-1"></i>
+                                <span>2,156 lượt xem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Item 4 -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                <div class="flex flex-col lg:flex-row lg:items-center">
+                    <div class="lg:w-1/4 mb-4 lg:mb-0">
+                        <img src="https://via.placeholder.com/300x200/6f42c1/ffffff?text=Thống+kê" alt="Thống kê" class="w-full h-32 object-cover rounded-lg">
+                    </div>
+                    <div class="lg:w-3/4 lg:pl-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>01/12/2023</span>
+                            <span class="mx-2">•</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">Thống kê</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Báo cáo sử dụng hệ thống tháng 11/2023</h3>
+                        <p class="text-gray-600 mb-3">Thống kê chi tiết về việc sử dụng hệ thống đặt tài nguyên trong tháng 11/2023 với những con số ấn tượng...</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#" class="text-dnuBlue hover:text-dnuLightBlue font-medium">
+                                Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-eye mr-1"></i>
+                                <span>1,789 lượt xem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-12 flex justify-center">
+        <nav class="flex items-center space-x-2">
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="px-3 py-2 bg-dnuBlue text-white rounded-lg">1</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+            <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Newsletter Subscription -->
+    <div class="mt-16 bg-gradient-to-r from-dnuBlue to-dnuLightBlue rounded-xl p-8 text-center text-white">
+        <h3 class="text-2xl font-bold mb-4">Đăng ký nhận tin tức</h3>
+        <p class="text-lg mb-6 opacity-90">Nhận thông báo về tin tức mới nhất và cập nhật hệ thống</p>
+        <div class="max-w-md mx-auto flex">
+            <input type="email" placeholder="Nhập email của bạn" class="flex-1 p-3 rounded-l-lg text-gray-900 focus:outline-none">
+            <button class="bg-dnuGold text-dnuBlue px-6 py-3 rounded-r-lg font-bold hover:bg-yellow-500 transition-colors">
+                <i class="fas fa-paper-plane mr-2"></i>Đăng ký
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const newsItems = document.querySelectorAll('.card-hover');
+        
+        newsItems.forEach(item => {
+            const title = item.querySelector('h3').textContent.toLowerCase();
+            const content = item.querySelector('p').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // Filter functionality
+    document.getElementById('applyFilters').addEventListener('click', function() {
+        const category = document.getElementById('categoryFilter').value;
+        const timeFilter = document.getElementById('timeFilter').value;
+        
+        // Apply filters logic here
+        console.log('Applying filters:', { category, timeFilter });
+    });
+
+    // Newsletter subscription
+    document.querySelector('button').addEventListener('click', function() {
+        const email = document.querySelector('input[type="email"]').value;
+        if (email) {
+            alert('Cảm ơn bạn đã đăng ký nhận tin tức!');
+            document.querySelector('input[type="email"]').value = '';
+        }
+    });
+</script> 

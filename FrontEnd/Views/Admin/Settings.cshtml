@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Cài đặt hệ thống";
+    var isAdmin = ViewBag.NguoiDung != null && ViewBag.NguoiDung.VaiTro == "Admin";
+    Layout = "_Layout";
+}
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-8">
+        <a href="javascript:history.back()" class="text-dnuLightBlue hover:text-dnuBlue">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </a>
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue flex items-center gap-2">
+            <i class="fas fa-cog"></i> Cài đặt hệ thống
+        </h1>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <!-- Tabs -->
+        <div class="border-b border-gray-200 mb-6">
+            <nav class="flex space-x-8" aria-label="Tabs">
+                <button id="generalTab" class="tab-button active py-4 px-1 border-b-2 border-dnuBlue text-dnuBlue font-medium flex items-center gap-2">
+                    <i class="fas fa-cog"></i> Cài đặt chung
+                </button>
+                <button id="emailTab" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium flex items-center gap-2">
+                    <i class="fas fa-envelope"></i> Cài đặt email
+                </button>
+                <button id="bookingTab" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium flex items-center gap-2">
+                    <i class="fas fa-calendar-check"></i> Cài đặt đặt chỗ
+                </button>
+                <button id="securityTab" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium flex items-center gap-2">
+                    <i class="fas fa-shield-alt"></i> Bảo mật
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="generalTabContent">
+            <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-cog"></i> Cài đặt chung</h2>
+            <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Múi giờ</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                            <option value="Asia/Ho_Chi_Minh" selected>Asia/Ho_Chi_Minh (GMT+7)</option>
+                            <option value="UTC">UTC (GMT+0)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ngôn ngữ</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                            <option value="vi" selected>Tiếng Việt</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center mb-6">
+                    <input type="checkbox" id="maintenanceMode" class="mr-3" @(isAdmin ? "" : "disabled")>
+                    <label for="maintenanceMode" class="text-sm font-medium text-gray-700">Chế độ bảo trì</label>
+                </div>
+                <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+            </form>
+        </div>
+        <div id="emailTabContent" class="hidden">
+            <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-envelope"></i> Cài đặt email</h2>
+            <form>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Server</label>
+                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email gửi đi</label>
+                    <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu email</label>
+                    <input type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+            </form>
+        </div>
+        <div id="bookingTabContent" class="hidden">
+            <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-calendar-check"></i> Cài đặt đặt chỗ</h2>
+            <form>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian tối đa đặt trước (ngày)</label>
+                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Số lượt đặt tối đa/ngày</label>
+                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+            </form>
+        </div>
+        <div id="securityTabContent" class="hidden">
+            <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-shield-alt"></i> Bảo mật</h2>
+            <form>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Yêu cầu xác thực 2 lớp</label>
+                    <input type="checkbox" class="mr-3" @(isAdmin ? "" : "disabled") />
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Đổi mật khẩu định kỳ (ngày)</label>
+                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                </div>
+                <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function sendAdminLog(msg, data) {
+            let logMsg = `[${new Date().toLocaleString()}] ${msg}` + (data !== undefined ? (': ' + JSON.stringify(data)) : '');
+            fetch('/api/admin/log', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: logMsg })
+            });
+            console.log(msg, data);
+        }
+        sendAdminLog('[Admin] Settings loaded', {
+            NguoiDung: '@(ViewBag.NguoiDung != null ? Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.NguoiDung) : "null")'
+        });
+        // Tab functionality
+        const tabs = ['general', 'email', 'booking', 'security'];
+        tabs.forEach(tab => {
+            document.getElementById(tab + 'Tab').addEventListener('click', function () {
+                tabs.forEach(t => {
+                    document.getElementById(t + 'Tab').classList.remove('active', 'border-dnuBlue', 'text-dnuBlue');
+                    document.getElementById(t + 'Tab').classList.add('border-transparent', 'text-gray-500');
+                    document.getElementById(t + 'Tab' + 'Content').classList.add('hidden');
+                });
+                this.classList.add('active', 'border-dnuBlue', 'text-dnuBlue');
+                this.classList.remove('border-transparent', 'text-gray-500');
+                document.getElementById(tab + 'TabContent').classList.remove('hidden');
+                sendAdminLog('[Admin] Settings tab switched', tab);
+            });
+        });
+        // Debug log khi submit form ở mỗi tab
+        document.querySelectorAll('#generalTabContent form, #emailTabContent form, #bookingTabContent form, #securityTabContent form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                sendAdminLog('[Admin] Settings form submitted', { tab: this.closest('div[id$="TabContent"]').id, formData: Object.fromEntries(new FormData(this)) });
+            });
+        });
+    </script>
+} 

@@ -1,0 +1,244 @@
+@model List<DNUResourceBooker.Web.Models.DatChoModel>
+@{
+    ViewData["Title"] = "Lịch sử đặt chỗ";
+}
+
+<div class="max-w-7xl mx-auto fade-in">
+    <div class="mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue mb-2 flex items-center gap-2">
+            <i class="fas fa-history mr-2"></i> Lịch sử đặt chỗ
+        </h1>
+        <p class="text-gray-600">Xem và quản lý các lượt đặt chỗ của bạn</p>
+    </div>
+
+    <!-- Filter và Search -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block mb-1 font-medium text-gray-700">Trạng thái</label>
+                <select id="statusFilter" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="Chờ phê duyệt">Chờ phê duyệt</option>
+                    <option value="Đã xác nhận">Đã xác nhận</option>
+                    <option value="Từ chối">Từ chối</option>
+                    <option value="Đã hủy">Đã hủy</option>
+                </select>
+            </div>
+            <div>
+                <label class="block mb-1 font-medium text-gray-700">Từ ngày</label>
+                <input type="date" id="fromDate" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-dnuBlue">
+            </div>
+            <div>
+                <label class="block mb-1 font-medium text-gray-700">Đến ngày</label>
+                <input type="date" id="toDate" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-dnuBlue">
+            </div>
+            <div>
+                <label class="block mb-1 font-medium text-gray-700">Tìm kiếm</label>
+                <input type="text" id="searchInput" placeholder="Tên tài nguyên..." class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-dnuBlue">
+            </div>
+        </div>
+    </div>
+
+    <!-- Thống kê -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-xl shadow-md p-4">
+            <div class="flex items-center">
+                <div class="bg-yellow-100 p-3 rounded-lg">
+                    <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-600">Chờ phê duyệt</p>
+                    <p class="text-2xl font-bold text-yellow-600">@(Model?.Count(x => x.TrangThai == "Pending") ?? 0)</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-4">
+            <div class="flex items-center">
+                <div class="bg-green-100 p-3 rounded-lg">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-600">Đã xác nhận</p>
+                    <p class="text-2xl font-bold text-green-600">@(Model?.Count(x => x.TrangThai == "Approved") ?? 0)</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-4">
+            <div class="flex items-center">
+                <div class="bg-red-100 p-3 rounded-lg">
+                    <i class="fas fa-times text-red-600 text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-600">Từ chối</p>
+                    <p class="text-2xl font-bold text-red-600">@(Model?.Count(x => x.TrangThai == "CancelledByAdmin") ?? 0)</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-4">
+            <div class="flex items-center">
+                <div class="bg-gray-100 p-3 rounded-lg">
+                    <i class="fas fa-calendar text-gray-600 text-xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-600">Tổng cộng</p>
+                    <p class="text-2xl font-bold text-gray-600">@(Model?.Count ?? 0)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách đặt chỗ -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="p-6 border-b">
+            <h3 class="text-lg font-semibold text-dnuBlue">Danh sách lượt đặt</h3>
+        </div>
+        
+        @if (Model == null || !Model.Any())
+        {
+            <div class="p-8 text-center">
+                <i class="fas fa-calendar-times text-gray-400 text-4xl mb-4"></i>
+                <h4 class="text-lg font-semibold text-gray-600 mb-2">Chưa có lượt đặt nào</h4>
+                <p class="text-gray-500">Bạn chưa có lượt đặt tài nguyên nào. Hãy bắt đầu đặt chỗ ngay!</p>
+                <a asp-controller="DatCho" asp-action="Index" class="inline-block mt-4 bg-dnuBlue text-white px-6 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-calendar-plus mr-2"></i>Đặt chỗ ngay
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[800px]">
+                    <thead>
+                        <tr class="bg-dnuGray">
+                            <th class="p-4 text-left">Tài nguyên</th>
+                            <th class="p-4 text-left">Thời gian</th>
+                            <th class="p-4 text-left">Mục đích</th>
+                            <th class="p-4 text-left">Trạng thái</th>
+                            <th class="p-4 text-left">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var datCho in Model)
+                        {
+                            var statusClass = datCho.TrangThai switch
+                            {
+                                "Approved" => "status-approved px-2 py-1 rounded-full",
+                                "Pending" => "status-pending px-2 py-1 rounded-full",
+                                "CancelledByAdmin" => "status-rejected px-2 py-1 rounded-full",
+                                "CancelledByUser" => "status-cancelled px-2 py-1 rounded-full",
+                                _ => "bg-dnuBlue text-white border border-dnuBlue px-3 py-1 rounded-full text-sm font-medium"
+                            };
+                            var statusText = datCho.TrangThai switch
+                            {
+                                "Approved" => "Đã xác nhận",
+                                "Pending" => "Chờ phê duyệt",
+                                "CancelledByAdmin" => "Từ chối",
+                                "CancelledByUser" => "Đã hủy",
+                                _ => datCho.TrangThai
+                            };
+                            
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div>
+                                        <p class="font-medium">@datCho.TenTaiNguyen</p>
+                                        <p class="text-sm text-gray-600">@datCho.TenLoaiTaiNguyen</p>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <div>
+                                        <p class="font-medium">@datCho.ThoiGianBatDau.ToString("dd/MM/yyyy")</p>
+                                        <p class="text-sm text-gray-600">@datCho.ThoiGianBatDau.ToString(@"hh\:mm") - @datCho.ThoiGianKetThuc.ToString(@"hh\:mm")</p>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <p class="text-sm">@datCho.MucDichSuDung</p>
+                                </td>
+                                <td class="p-4">
+                                    <span class="@statusClass">@statusText</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex gap-2">
+                                        <a asp-action="ChiTiet" asp-route-id="@datCho.Id" 
+                                           class="text-dnuLightBlue hover:text-dnuBlue" title="Chi tiết">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        @if (datCho.TrangThai == "Pending")
+                                        {
+                                            <a asp-action="HuyDatCho" asp-route-id="@datCho.Id" 
+                                               class="text-red-500 hover:text-red-700" title="Hủy đặt chỗ"
+                                               onclick="return confirm('Bạn có chắc muốn hủy lượt đặt này?')">
+                                                <i class="fas fa-times-circle"></i>
+                                            </a>
+                                        }
+                                        @if (datCho.TrangThai == "Approved")
+                                        {
+                                            <a href="#" class="text-green-500 hover:text-green-700" title="Tải vé">
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Filter functionality
+    document.getElementById('statusFilter').addEventListener('change', filterBookings);
+    document.getElementById('fromDate').addEventListener('change', filterBookings);
+    document.getElementById('toDate').addEventListener('change', filterBookings);
+    document.getElementById('searchInput').addEventListener('input', filterBookings);
+
+    function filterBookings() {
+        const status = document.getElementById('statusFilter').value;
+        const fromDate = document.getElementById('fromDate').value;
+        const toDate = document.getElementById('toDate').value;
+        const search = document.getElementById('searchInput').value.toLowerCase();
+
+        const rows = document.querySelectorAll('tbody tr');
+        
+        rows.forEach(row => {
+            const statusCell = row.querySelector('td:nth-child(4) span');
+            const resourceCell = row.querySelector('td:nth-child(1)');
+            const dateCell = row.querySelector('td:nth-child(2)');
+            
+            const rowStatus = statusCell ? statusCell.textContent.trim() : '';
+            const rowResource = resourceCell ? resourceCell.textContent.toLowerCase() : '';
+            const rowDate = dateCell ? dateCell.textContent.trim() : '';
+            
+            let showRow = true;
+            
+            // Filter by status
+            if (status && rowStatus !== status) {
+                showRow = false;
+            }
+            
+            // Filter by search
+            if (search && !rowResource.includes(search)) {
+                showRow = false;
+            }
+            
+            // Filter by date range
+            if (fromDate || toDate) {
+                const dateMatch = rowDate.match(/(\d{2}\/\d{2}\/\d{4})/);
+                if (dateMatch) {
+                    const rowDateObj = new Date(dateMatch[1].split('/').reverse().join('-'));
+                    
+                    if (fromDate && rowDateObj < new Date(fromDate)) {
+                        showRow = false;
+                    }
+                    if (toDate && rowDateObj > new Date(toDate)) {
+                        showRow = false;
+                    }
+                }
+            }
+            
+            row.style.display = showRow ? '' : 'none';
+        });
+    }
+</script> 

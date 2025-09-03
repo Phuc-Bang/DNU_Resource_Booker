@@ -1,0 +1,308 @@
+@{
+    ViewData["Title"] = "Thống kê chi tiết";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-dnuBlue">
+                <i class="fas fa-chart-bar mr-3"></i>Thống kê chi tiết
+            </h1>
+            <p class="text-gray-600 mt-2">Báo cáo và phân tích dữ liệu hệ thống</p>
+        </div>
+        <div class="flex space-x-3">
+            <button id="exportBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                <i class="fas fa-download mr-2"></i>Xuất Excel
+            </button>
+            <button id="printBtn" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                <i class="fas fa-print mr-2"></i>In báo cáo
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Bộ lọc thống kê</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Khoảng thời gian</label>
+                <select id="timeRange" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="7">7 ngày qua</option>
+                    <option value="30" selected>30 ngày qua</option>
+                    <option value="90">3 tháng qua</option>
+                    <option value="365">1 năm qua</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Loại tài nguyên</label>
+                <select id="resourceType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="Phòng học">Phòng học</option>
+                    <option value="Phòng lab">Phòng lab</option>
+                    <option value="Máy chiếu">Máy chiếu</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Trạng thái</label>
+                <select id="status" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="Đã xác nhận">Đã xác nhận</option>
+                    <option value="Từ chối">Từ chối</option>
+                    <option value="Đã hủy">Đã hủy</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button id="applyFilters" class="w-full bg-dnuBlue text-white p-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-filter mr-2"></i>Áp dụng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center">
+                <div class="p-3 bg-blue-100 rounded-lg">
+                    <i class="fas fa-calendar-check text-blue-600 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Tổng lượt đặt</p>
+                    <p class="text-2xl font-bold text-gray-900">@(ViewBag.TongLuotDat ?? 0)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center">
+                <div class="p-3 bg-green-100 rounded-lg">
+                    <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Đã xác nhận</p>
+                    <p class="text-2xl font-bold text-gray-900">@(ViewBag.DaXacNhan ?? 0)</p>
+                    <p class="text-xs text-green-600">@(ViewBag.TyLeXacNhan ?? 0)%</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center">
+                <div class="p-3 bg-red-100 rounded-lg">
+                    <i class="fas fa-times-circle text-red-600 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Từ chối</p>
+                    <p class="text-2xl font-bold text-gray-900">@(ViewBag.TuChoi ?? 0)</p>
+                    <p class="text-xs text-red-600">@(ViewBag.TyLeTuChoi ?? 0)%</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center">
+                <div class="p-3 bg-purple-100 rounded-lg">
+                    <i class="fas fa-users text-purple-600 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-600">Người dùng hoạt động</p>
+                    <p class="text-2xl font-bold text-gray-900">@(ViewBag.NguoiDungHoatDong ?? 0)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Booking Trends -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Xu hướng đặt chỗ theo thời gian</h3>
+            <div class="h-80 bg-gray-50 rounded-lg flex items-center justify-center">
+                <div class="text-center text-gray-500">
+                    <i class="fas fa-chart-line text-4xl mb-2"></i>
+                    <p>Biểu đồ xu hướng</p>
+                    <p class="text-sm">Dữ liệu sẽ được hiển thị ở đây</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resource Usage -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Sử dụng tài nguyên theo loại</h3>
+            <div class="h-80 bg-gray-50 rounded-lg flex items-center justify-center">
+                <div class="text-center text-gray-500">
+                    <i class="fas fa-chart-pie text-4xl mb-2"></i>
+                    <p>Biểu đồ tròn</p>
+                    <p class="text-sm">Dữ liệu sẽ được hiển thị ở đây</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Statistics Tables -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Top Resources -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Tài nguyên được đặt nhiều nhất</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="p-3 text-left">Tài nguyên</th>
+                            <th class="p-3 text-left">Lượt đặt</th>
+                            <th class="p-3 text-left">Tỷ lệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.TopTaiNguyen != null)
+                        {
+                            @foreach (var item in ViewBag.TopTaiNguyen)
+                            {
+                                <tr class="border-b">
+                                    <td class="p-3">@item.Ten</td>
+                                    <td class="p-3">@item.SoLuotDat</td>
+                                    <td class="p-3">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-dnuBlue h-2 rounded-full" style="width: @(item.TyLe)%"></div>
+                                            </div>
+                                            <span class="text-xs">@(item.TyLe)%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="p-3 text-center text-gray-500">Không có dữ liệu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Top Users -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Người dùng đặt chỗ nhiều nhất</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="p-3 text-left">Người dùng</th>
+                            <th class="p-3 text-left">Lượt đặt</th>
+                            <th class="p-3 text-left">Tỷ lệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.TopNguoiDung != null)
+                        {
+                            @foreach (var item in ViewBag.TopNguoiDung)
+                            {
+                                <tr class="border-b">
+                                    <td class="p-3">@item.HoTen</td>
+                                    <td class="p-3">@item.SoLuotDat</td>
+                                    <td class="p-3">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: @(item.TyLe)%"></div>
+                                            </div>
+                                            <span class="text-xs">@(item.TyLe)%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="p-3 text-center text-gray-500">Không có dữ liệu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Report -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Báo cáo theo tháng</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-50">
+                        <th class="p-3 text-left">Tháng</th>
+                        <th class="p-3 text-left">Tổng lượt đặt</th>
+                        <th class="p-3 text-left">Đã xác nhận</th>
+                        <th class="p-3 text-left">Từ chối</th>
+                        <th class="p-3 text-left">Tỷ lệ thành công</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.BaoCaoTheoThang != null)
+                    {
+                        @foreach (var item in ViewBag.BaoCaoTheoThang)
+                        {
+                            <tr class="border-b">
+                                <td class="p-3">@item.Thang</td>
+                                <td class="p-3">@item.TongLuotDat</td>
+                                <td class="p-3">@item.DaXacNhan</td>
+                                <td class="p-3">@item.TuChoi</td>
+                                <td class="p-3">
+                                    <span class="px-2 py-1 rounded-full text-xs @(item.TyLeThanhCong >= 80 ? "bg-green-100 text-green-800" : item.TyLeThanhCong >= 60 ? "bg-yellow-100 text-yellow-800" : "bg-red-100 text-red-800")">
+                                        @(item.TyLeThanhCong)%
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="p-3 text-center text-gray-500">Không có dữ liệu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Filter functionality
+    document.getElementById('applyFilters').addEventListener('click', function() {
+        const timeRange = document.getElementById('timeRange').value;
+        const resourceType = document.getElementById('resourceType').value;
+        const status = document.getElementById('status').value;
+        
+        // Reload page with filters
+        let url = '/Home/Statistics?';
+        if (timeRange) url += `timeRange=${timeRange}&`;
+        if (resourceType) url += `resourceType=${encodeURIComponent(resourceType)}&`;
+        if (status) url += `status=${encodeURIComponent(status)}&`;
+        
+        window.location.href = url;
+    });
+
+    // Export functionality
+    document.getElementById('exportBtn').addEventListener('click', function() {
+        const timeRange = document.getElementById('timeRange').value;
+        const resourceType = document.getElementById('resourceType').value;
+        const status = document.getElementById('status').value;
+        
+        let url = '/Home/ExportStatistics?';
+        if (timeRange) url += `timeRange=${timeRange}&`;
+        if (resourceType) url += `resourceType=${encodeURIComponent(resourceType)}&`;
+        if (status) url += `status=${encodeURIComponent(status)}&`;
+        
+        window.open(url, '_blank');
+    });
+
+    // Print functionality
+    document.getElementById('printBtn').addEventListener('click', function() {
+        window.print();
+    });
+</script> 

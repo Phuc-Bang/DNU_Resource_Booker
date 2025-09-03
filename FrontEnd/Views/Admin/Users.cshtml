@@ -1,0 +1,240 @@
+@{
+    ViewData["Title"] = "Quản lý Người dùng";
+    Layout = "_Layout";
+}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-dnuBlue flex items-center gap-3">
+                <i class="fas fa-users"></i> Quản lý Người dùng
+            </h1>
+            <p class="text-gray-600 mt-2">Danh sách tài khoản hệ thống</p>
+        </div>
+        <a asp-action="CreateUser" class="bg-dnuBlue text-white px-4 py-2 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2">
+            <i class="fas fa-user-plus"></i> Thêm người dùng
+        </a>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-users text-blue-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@ViewBag.TotalUsers</div>
+            <div class="text-sm text-gray-600">Tổng người dùng</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-check text-green-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@((ViewBag.Users as IEnumerable<dynamic>)?.Count(u => u.trangThaiHoatDong == true) ?? 0)</div>
+            <div class="text-sm text-gray-600">Đang hoạt động</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-lock text-yellow-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@((ViewBag.Users as IEnumerable<dynamic>)?.Count(u => u.trangThaiHoatDong == false) ?? 0)</div>
+            <div class="text-sm text-gray-600">Bị khóa</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 flex flex-col items-center">
+            <i class="fas fa-user-shield text-purple-600 text-2xl mb-2"></i>
+            <div class="text-2xl font-bold">@((ViewBag.Users as IEnumerable<dynamic>)?.Count(u => u.vaiTroId == 1) ?? 0)</div>
+            <div class="text-sm text-gray-600">Quản trị viên</div>
+        </div>
+    </div>
+
+    <!-- Table Filter/Search -->
+    <form method="get" class="mb-6 flex flex-col md:flex-row gap-4 items-end">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Tìm kiếm</label>
+            <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" placeholder="Tên, email..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent" />
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Vai trò</label>
+            <select name="vaiTroId" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent">
+                <option value="">Tất cả</option>
+                @foreach (var vt in ViewBag.VaiTros ?? new List<dynamic>())
+                {
+                    <option value="@vt.vaiTroId" selected="@(ViewBag.VaiTroId == vt.vaiTroId)">@vt.tenVaiTro</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+            <select name="trangThaiHoatDong" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue focus:border-transparent">
+                <option value="">Tất cả</option>
+                <option value="true" selected="@(ViewBag.TrangThaiHoatDong == true)">Đang hoạt động</option>
+                <option value="false" selected="@(ViewBag.TrangThaiHoatDong == false)">Bị khóa</option>
+            </select>
+        </div>
+        <button type="submit" class="bg-dnuBlue text-white px-4 py-2 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2">
+            <i class="fas fa-search"></i> Lọc
+        </button>
+    </form>
+
+    <!-- User Table -->
+    <div class="bg-white rounded-xl shadow overflow-x-auto">
+        <table class="min-w-full text-base">
+            <thead class="bg-dnuGray">
+                <tr>
+                    <th class="px-6 py-4 text-left font-semibold text-gray-700">Họ tên</th>
+                    <th class="px-6 py-4 text-left font-semibold text-gray-700">Email</th>
+                    <th class="px-6 py-4 text-left font-semibold text-gray-700">SĐT</th>
+                    <th class="px-6 py-4 text-left font-semibold text-gray-700">Vai trò</th>
+                    <th class="px-6 py-4 text-left font-semibold text-gray-700">Trạng thái</th>
+                    <th class="px-6 py-4 text-center font-semibold text-gray-700">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.Users != null && ((IEnumerable<dynamic>)ViewBag.Users).Any())
+                {
+                    foreach (var user in (IEnumerable<dynamic>)ViewBag.Users)
+                    {
+                        <tr class="border-b hover:bg-gray-50 transition">
+                            <td class="px-6 py-4">@user.hoTen</td>
+                            <td class="px-6 py-4">@user.email</td>
+                            <td class="px-6 py-4">@user.soDienThoai</td>
+                            <td class="px-6 py-4">
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold @(user.vaiTroId == 1 ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700")">
+                                    @user.tenVaiTro
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                @if (user.trangThaiHoatDong == true)
+                                {
+                                    <span class="inline-block px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="inline-block px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs font-semibold">Bị khóa</span>
+                                }
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <a asp-action="EditUser" asp-route-id="@user.nguoiDungId" class="inline-flex items-center px-3 py-1 bg-dnuBlue text-white rounded-lg text-sm font-bold hover:bg-dnuLightBlue transition mr-2">
+                                    <i class="fas fa-edit mr-1"></i> Sửa
+                                </a>
+                                @if (user.trangThaiHoatDong == true)
+                                {
+                                    <form asp-action="LockUser" asp-route-id="@user.nguoiDungId" method="post" class="inline">
+                                        <button type="submit" class="inline-flex items-center px-3 py-1 bg-yellow-500 text-white rounded-lg text-sm font-bold hover:bg-yellow-600 transition mr-2">
+                                            <i class="fas fa-lock mr-1"></i> Khóa
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="UnlockUser" asp-route-id="@user.nguoiDungId" method="post" class="inline">
+                                        <button type="submit" class="inline-flex items-center px-3 py-1 bg-green-500 text-white rounded-lg text-sm font-bold hover:bg-green-600 transition mr-2">
+                                            <i class="fas fa-unlock mr-1"></i> Mở khóa
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteUser" asp-route-id="@user.nguoiDungId" method="post" class="inline" onsubmit="return confirm('Bạn có chắc muốn xóa người dùng này?');">
+                                    <button type="submit" class="inline-flex items-center px-3 py-1 bg-red-500 text-white rounded-lg text-sm font-bold hover:bg-red-600 transition">
+                                        <i class="fas fa-trash mr-1"></i> Xóa
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-gray-500">
+                            <i class="fas fa-users fa-2x mb-2"></i><br />Không có người dùng nào.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="flex justify-center mt-8">
+            <ul class="inline-flex items-center -space-x-px">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li>
+                        <a href="/Admin/Users?page=@(ViewBag.CurrentPage - 1)&pageSize=@ViewBag.PageSize&searchTerm=@ViewBag.SearchTerm&vaiTroId=@ViewBag.VaiTroId&trangThaiHoatDong=@ViewBag.TrangThaiHoatDong" class="px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li>
+                        <a href="/Admin/Users?page=@i&pageSize=@ViewBag.PageSize&searchTerm=@ViewBag.SearchTerm&vaiTroId=@ViewBag.VaiTroId&trangThaiHoatDong=@ViewBag.TrangThaiHoatDong" class="px-3 py-2 leading-tight @(i == ViewBag.CurrentPage ? "bg-dnuBlue text-white" : "bg-white text-gray-500") border border-gray-300 hover:bg-gray-100 hover:text-gray-700">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li>
+                        <a href="/Admin/Users?page=@(ViewBag.CurrentPage + 1)&pageSize=@ViewBag.PageSize&searchTerm=@ViewBag.SearchTerm&vaiTroId=@ViewBag.VaiTroId&trangThaiHoatDong=@ViewBag.TrangThaiHoatDong" class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function sendAdminLog(msg, data) {
+            let logMsg = `[${new Date().toLocaleString()}] ${msg}` + (data !== undefined ? (': ' + JSON.stringify(data)) : '');
+            fetch('/api/admin/log', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: logMsg })
+            });
+            console.log(msg, data);
+        }
+        sendAdminLog("[Admin] Users loaded");
+        sendAdminLog("Tổng người dùng:", "@(ViewBag.TotalUsers ?? 0)");
+        sendAdminLog("Trang hiện tại:", "@(ViewBag.CurrentPage ?? 1)");
+        sendAdminLog("Số trang:", "@(ViewBag.TotalPages ?? 1)");
+        sendAdminLog("Vai trò:", @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.VaiTros ?? new List<object>())));
+        sendAdminLog("Danh sách người dùng:", @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Users ?? new List<object>())));
+        function showResetPasswordModal(userId, userName) {
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('resetPasswordForm').action = `/Admin/ResetPassword/${userId}`;
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('resetPasswordBtn').disabled = true;
+            document.getElementById('passwordMatch').textContent = '';
+            
+            var modal = new bootstrap.Modal(document.getElementById('resetPasswordModal'));
+            modal.show();
+        }
+
+        // Kiểm tra mật khẩu khớp
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            var password = document.getElementById('newPassword').value;
+            var confirmPassword = this.value;
+            var matchDiv = document.getElementById('passwordMatch');
+            var submitBtn = document.getElementById('resetPasswordBtn');
+
+            if (confirmPassword === '') {
+                matchDiv.textContent = '';
+                submitBtn.disabled = true;
+            } else if (password === confirmPassword) {
+                matchDiv.textContent = 'Mật khẩu khớp';
+                matchDiv.className = 'form-text text-success';
+                submitBtn.disabled = false;
+            } else {
+                matchDiv.textContent = 'Mật khẩu không khớp';
+                matchDiv.className = 'form-text text-danger';
+                submitBtn.disabled = true;
+            }
+        });
+
+        document.getElementById('newPassword').addEventListener('input', function() {
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            if (confirmPassword !== '') {
+                document.getElementById('confirmPassword').dispatchEvent(new Event('input'));
+            }
+        });
+    </script>
+} 

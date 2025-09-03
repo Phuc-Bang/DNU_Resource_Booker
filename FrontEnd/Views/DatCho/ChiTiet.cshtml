@@ -1,0 +1,169 @@
+@model DNUResourceBooker.Web.Models.DatChoModel
+@{
+    ViewData["Title"] = "Chi tiết đặt chỗ";
+}
+
+<div class="max-w-5xl mx-auto px-2 sm:px-4 py-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
+        <h2 class="text-2xl font-bold text-dnuBlue">Chi tiết đặt chỗ</h2>
+        <a asp-action="LichSu" class="inline-flex items-center bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Thông tin chính -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl shadow p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-dnuBlue">Thông tin đặt chỗ</h3>
+                    @{
+                        var statusClass = Model.TrangThai switch
+                        {
+                            "Approved" => "bg-green-100 text-green-800 border border-green-200",
+                            "Pending" => "bg-yellow-100 text-yellow-800 border border-yellow-200",
+                            "CancelledByAdmin" => "bg-red-100 text-red-800 border border-red-200",
+                            "CancelledByUser" => "bg-gray-100 text-gray-800 border border-gray-200",
+                            _ => "bg-dnuBlue text-white border border-dnuBlue"
+                        };
+                        var statusText = Model.TrangThai switch
+                        {
+                            "Approved" => "Đã xác nhận",
+                            "Pending" => "Chờ phê duyệt",
+                            "CancelledByAdmin" => "Từ chối",
+                            "CancelledByUser" => "Đã hủy",
+                            _ => Model.TrangThai
+                        };
+                    }
+                    <span class="inline-block px-3 py-1 rounded-full text-sm font-medium @statusClass">@statusText</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Mã đặt chỗ</h4>
+                        <p class="text-lg font-bold text-dnuBlue">#@Model.Id.ToString("D6")</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Ngày đặt</h4>
+                        <p class="text-gray-600">@Model.NgayTao.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Ngày sử dụng</h4>
+                        <p class="text-gray-600">@Model.ThoiGianBatDau.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Thời gian</h4>
+                        <p class="text-gray-600">@Model.ThoiGianBatDau.ToString(@"hh\:mm") - @Model.ThoiGianKetThuc.ToString(@"hh\:mm")</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <h4 class="font-medium text-gray-700 mb-2">Mục đích sử dụng</h4>
+                        <p class="text-gray-600">@Model.MucDichSuDung</p>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.GhiChu))
+                    {
+                        <div class="md:col-span-2">
+                            <h4 class="font-medium text-gray-700 mb-2">Ghi chú</h4>
+                            <p class="text-gray-600">@Model.GhiChu</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Thông tin tài nguyên -->
+            <div class="bg-white rounded-xl shadow p-6">
+                <h3 class="text-lg font-semibold text-dnuBlue mb-4">Thông tin tài nguyên</h3>
+                <div class="flex items-start">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl w-20 h-20 flex items-center justify-center mr-4">
+                        <i class="fas fa-building text-gray-400 text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-bold mb-2">@Model.TenTaiNguyen</h4>
+                        <p class="text-gray-600 mb-2">Loại: @Model.TenLoaiTaiNguyen</p>
+                        @if (!string.IsNullOrEmpty(Model.ViTriTaiNguyen))
+                        {
+                            <p class="text-gray-600 mb-2">
+                                <i class="fas fa-map-marker-alt text-dnuLightBlue mr-1"></i>@Model.ViTriTaiNguyen
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <!-- QR Code -->
+            @if (Model.TrangThai == "Approved")
+            {
+                <div class="bg-white rounded-xl shadow p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-dnuBlue mb-4">Mã QR</h3>
+                    <div class="text-center">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 mx-auto flex items-center justify-center mb-4">
+                            <i class="fas fa-qrcode text-gray-400 text-6xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">Quét mã QR này khi đến sử dụng tài nguyên</p>
+                        <button class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                            <i class="fas fa-download mr-2"></i>Tải QR Code
+                        </button>
+                    </div>
+                </div>
+            }
+
+            <!-- Hành động -->
+            <div class="bg-white rounded-xl shadow p-6 mb-6">
+                <h3 class="text-lg font-semibold text-dnuBlue mb-4">Hành động</h3>
+                <div class="space-y-3">
+                    @if (Model.TrangThai == "Pending")
+                    {
+                        <a asp-action="HuyDatCho" asp-route-id="@Model.Id" 
+                           class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition-colors flex items-center justify-center"
+                           onclick="return confirm('Bạn có chắc muốn hủy lượt đặt này?')">
+                            <i class="fas fa-times mr-2"></i>Hủy đặt chỗ
+                        </a>
+                    }
+                    @if (Model.TrangThai == "Approved")
+                    {
+                        <button class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                            <i class="fas fa-download mr-2"></i>Tải vé
+                        </button>
+                        <button class="w-full bg-dnuBlue text-white py-2 rounded-lg hover:bg-dnuLightBlue transition-colors flex items-center justify-center">
+                            <i class="fas fa-calendar-plus mr-2"></i>Đặt lại
+                        </button>
+                    }
+                    <a asp-controller="TaiNguyen" asp-action="ChiTiet" asp-route-id="@Model.TaiNguyenId" 
+                       class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors flex items-center justify-center">
+                        <i class="fas fa-info-circle mr-2"></i>Xem tài nguyên
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thông tin liên hệ -->
+            <div class="bg-white rounded-xl shadow p-6">
+                <h3 class="text-lg font-semibold text-dnuBlue mb-4">Hỗ trợ</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-dnuLightBlue mr-3"></i>
+                        <div>
+                            <p class="font-medium">Hotline</p>
+                            <p class="text-sm text-gray-600">(024) 3557 7999</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-dnuLightBlue mr-3"></i>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-sm text-gray-600">booker@dainam.edu.vn</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-dnuLightBlue mr-3"></i>
+                        <div>
+                            <p class="font-medium">Giờ làm việc</p>
+                            <p class="text-sm text-gray-600">7:00 - 17:00 (T2-T6)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

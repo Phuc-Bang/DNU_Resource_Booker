@@ -1,0 +1,7 @@
+2025-07-03 00:05:59.675 +07:00 [WRN] Failed to determine the https port for redirect.
+2025-07-03 00:05:59.793 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-03T00:05:59.7919106+07:00"
+2025-07-03 00:06:00.417 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-03 01:27:34.831 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-03T01:27:34.8308291+07:00"
+2025-07-03 01:27:35.044 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5
+2025-07-03 01:27:42.829 +07:00 [INF] [HomeController] Truy cập Index lúc "2025-07-03T01:27:42.8293671+07:00"
+2025-07-03 01:27:42.845 +07:00 [INF] [HomeController] Lấy tài nguyên phổ biến thành công. Số lượng: 5

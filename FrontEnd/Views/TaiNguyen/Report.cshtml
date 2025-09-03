@@ -1,0 +1,248 @@
+@{
+    ViewData["Title"] = "Báo cáo sử dụng tài nguyên";
+}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-dnuBlue flex items-center gap-3">
+                <i class="fas fa-chart-pie"></i>Báo cáo sử dụng tài nguyên
+            </h1>
+            <p class="text-gray-600 mt-2">Phân tích hiệu quả sử dụng tài nguyên</p>
+        </div>
+        <div class="flex gap-3">
+            <button id="exportBtn" class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 transition flex items-center gap-2">
+                <i class="fas fa-download"></i>Xuất báo cáo
+            </button>
+            <button id="printBtn" class="bg-dnuBlue text-white px-5 py-3 rounded-xl hover:bg-dnuLightBlue transition flex items-center gap-2">
+                <i class="fas fa-print"></i>In báo cáo
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-10">
+        <h3 class="text-xl font-semibold text-gray-900 mb-6">Bộ lọc báo cáo</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Khoảng thời gian</label>
+                <select id="timeRange" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                    <option value="7">7 ngày qua</option>
+                    <option value="30" selected>30 ngày qua</option>
+                    <option value="90">3 tháng qua</option>
+                    <option value="365">1 năm qua</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Loại tài nguyên</label>
+                <select id="resourceType" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="Phòng học">Phòng học</option>
+                    <option value="Phòng lab">Phòng lab</option>
+                    <option value="Máy chiếu">Máy chiếu</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Trạng thái</label>
+                <select id="status" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue">
+                    <option value="">Tất cả</option>
+                    <option value="Đã xác nhận">Đã xác nhận</option>
+                    <option value="Từ chối">Từ chối</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button id="applyFilters" class="w-full bg-dnuBlue text-white p-3 rounded-xl hover:bg-dnuLightBlue transition flex items-center justify-center gap-2">
+                    <i class="fas fa-filter"></i>Áp dụng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex items-center gap-4">
+            <div class="p-4 bg-blue-100 rounded-xl flex items-center justify-center">
+                <i class="fas fa-building text-blue-600 text-3xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Tổng tài nguyên</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.TongTaiNguyen ?? 0)</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex items-center gap-4">
+            <div class="p-4 bg-green-100 rounded-xl flex items-center justify-center">
+                <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Tài nguyên được sử dụng</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.TaiNguyenDuocSuDung ?? 0)</p>
+                <p class="text-xs text-green-600">@(ViewBag.TyLeSuDung ?? 0)%</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex items-center gap-4">
+            <div class="p-4 bg-yellow-100 rounded-xl flex items-center justify-center">
+                <i class="fas fa-clock text-yellow-600 text-3xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Giờ sử dụng trung bình</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.GioSuDungTB ?? 0)h</p>
+                <p class="text-xs text-blue-600">/ngày</p>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex items-center gap-4">
+            <div class="p-4 bg-purple-100 rounded-xl flex items-center justify-center">
+                <i class="fas fa-star text-purple-600 text-3xl"></i>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-600">Hiệu quả sử dụng</p>
+                <p class="text-2xl font-bold text-gray-900">@(ViewBag.HieuQuaSuDung ?? 0)%</p>
+                <p class="text-xs text-green-600">+8% so với tháng trước</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+        <!-- Resource Usage by Type -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Sử dụng theo loại tài nguyên</h3>
+            <div class="h-80 bg-gray-50 rounded-xl flex items-center justify-center">
+                <div class="text-center text-gray-500">
+                    <i class="fas fa-chart-pie text-5xl mb-2"></i>
+                    <p>Biểu đồ tròn</p>
+                    <p class="text-base">Dữ liệu sẽ được hiển thị ở đây</p>
+                </div>
+            </div>
+        </div>
+        <!-- Usage Trends -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Xu hướng sử dụng theo thời gian</h3>
+            <div class="h-80 bg-gray-50 rounded-xl flex items-center justify-center">
+                <div class="text-center text-gray-500">
+                    <i class="fas fa-chart-line text-5xl mb-2"></i>
+                    <p>Biểu đồ đường</p>
+                    <p class="text-base">Dữ liệu sẽ được hiển thị ở đây</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Performance Table -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-10">
+        <h3 class="text-xl font-semibold text-gray-900 mb-6">Hiệu suất tài nguyên</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-base">
+                <thead>
+                    <tr class="bg-gray-50">
+                        <th class="p-4 text-left">Tài nguyên</th>
+                        <th class="p-4 text-left">Loại</th>
+                        <th class="p-4 text-left">Lượt đặt</th>
+                        <th class="p-4 text-left">Giờ sử dụng</th>
+                        <th class="p-4 text-left">Tỷ lệ sử dụng</th>
+                        <th class="p-4 text-left">Hiệu quả</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.HieuSuatTaiNguyen != null)
+                    {
+                        @foreach (var item in ViewBag.HieuSuatTaiNguyen)
+                        {
+                            <tr class="border-b">
+                                <td class="p-4 font-medium">@item.Ten</td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
+                                        @item.LoaiTaiNguyen
+                                    </span>
+                                </td>
+                                <td class="p-4">@item.SoLuotDat</td>
+                                <td class="p-4">@item.GioSuDung h</td>
+                                <td class="p-4">
+                                    <div class="flex items-center">
+                                        <div class="w-20 bg-gray-200 rounded-full h-2 mr-2">
+                                            <div class="bg-dnuBlue h-2 rounded-full" style="width: @(item.TyLeSuDung)%"></div>
+                                        </div>
+                                        <span class="text-sm">@(item.TyLeSuDung)%</span>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-sm @(item.HieuQua >= 80 ? "bg-green-100 text-green-800" : item.HieuQua >= 60 ? "bg-yellow-100 text-yellow-800" : "bg-red-100 text-red-800")">
+                                        @(item.HieuQua)%
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="p-4 text-center text-gray-500">Không có dữ liệu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+            <i class="fas fa-lightbulb text-yellow-500"></i>Khuyến nghị cải thiện
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="p-6 bg-blue-50 rounded-xl">
+                <h4 class="font-semibold text-blue-900 mb-2">Tài nguyên ít sử dụng</h4>
+                <ul class="text-base text-blue-800 space-y-1">
+                    <li>• Phòng Lab CNTT: 15% sử dụng</li>
+                    <li>• Máy chiếu 102: 8% sử dụng</li>
+                    <li>• Phòng A1.203: 12% sử dụng</li>
+                </ul>
+                <p class="text-sm text-blue-600 mt-2">Khuyến nghị: Xem xét quảng bá hoặc cải thiện</p>
+            </div>
+            <div class="p-6 bg-green-50 rounded-xl">
+                <h4 class="font-semibold text-green-900 mb-2">Tài nguyên hiệu quả cao</h4>
+                <ul class="text-base text-green-800 space-y-1">
+                    <li>• Phòng A1.201: 95% hiệu quả</li>
+                    <li>• Máy chiếu 103: 88% hiệu quả</li>
+                    <li>• Phòng Lab 101: 92% hiệu quả</li>
+                </ul>
+                <p class="text-sm text-green-600 mt-2">Khuyến nghị: Duy trì và nhân rộng mô hình</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Filter functionality
+    document.getElementById('applyFilters').addEventListener('click', function() {
+        const timeRange = document.getElementById('timeRange').value;
+        const resourceType = document.getElementById('resourceType').value;
+        const status = document.getElementById('status').value;
+        
+        let url = '/TaiNguyen/Report?';
+        if (timeRange) url += `timeRange=${timeRange}&`;
+        if (resourceType) url += `resourceType=${encodeURIComponent(resourceType)}&`;
+        if (status) url += `status=${encodeURIComponent(status)}&`;
+        
+        window.location.href = url;
+    });
+
+    // Export functionality
+    document.getElementById('exportBtn').addEventListener('click', function() {
+        const timeRange = document.getElementById('timeRange').value;
+        const resourceType = document.getElementById('resourceType').value;
+        const status = document.getElementById('status').value;
+        
+        let url = '/TaiNguyen/ExportReport?';
+        if (timeRange) url += `timeRange=${timeRange}&`;
+        if (resourceType) url += `resourceType=${encodeURIComponent(resourceType)}&`;
+        if (status) url += `status=${encodeURIComponent(status)}&`;
+        
+        window.open(url, '_blank');
+    });
+
+    // Print functionality
+    document.getElementById('printBtn').addEventListener('click', function() {
+        window.print();
+    });
+</script> 

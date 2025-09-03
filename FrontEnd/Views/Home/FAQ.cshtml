@@ -1,0 +1,329 @@
+@{
+    ViewData["Title"] = "Câu hỏi thường gặp";
+}
+
+<div class="max-w-7xl mx-auto fade-in">
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue mb-2 flex items-center justify-center gap-2">
+            <i class="fas fa-question-circle mr-2"></i>Câu hỏi thường gặp
+        </h1>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+            Tìm câu trả lời cho những thắc mắc phổ biến về hệ thống đặt tài nguyên
+        </p>
+    </div>
+
+    <!-- Search FAQ -->
+    <div class="max-w-2xl mx-auto mb-12">
+        <div class="relative">
+            <input type="text" id="faqSearch" placeholder="Tìm kiếm câu hỏi..." 
+                   class="w-full p-4 pl-12 border rounded-xl focus:ring-2 focus:ring-dnuBlue">
+            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        </div>
+    </div>
+
+    <!-- FAQ Categories -->
+    <div class="mb-8">
+        <div class="flex flex-wrap justify-center gap-4">
+            <button class="faq-category active px-6 py-3 bg-dnuBlue text-white rounded-lg hover:bg-dnuLightBlue transition-colors" data-category="all">
+                Tất cả
+            </button>
+            <button class="faq-category px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="booking">
+                Đặt chỗ
+            </button>
+            <button class="faq-category px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="account">
+                Tài khoản
+            </button>
+            <button class="faq-category px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="technical">
+                Kỹ thuật
+            </button>
+            <button class="faq-category px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors" data-category="policy">
+                Chính sách
+            </button>
+        </div>
+    </div>
+
+    <!-- FAQ Content -->
+    <div class="max-w-4xl mx-auto">
+        <!-- Booking FAQs -->
+        <div class="faq-section" data-category="booking">
+            <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+                <i class="fas fa-calendar-check mr-2"></i>Câu hỏi về đặt chỗ
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Làm thế nào để đặt chỗ tài nguyên?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Để đặt chỗ tài nguyên, bạn cần:</p>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-1">
+                            <li>Đăng nhập vào hệ thống</li>
+                            <li>Vào trang "Tìm kiếm" để tìm tài nguyên phù hợp</li>
+                            <li>Chọn tài nguyên và kiểm tra lịch trống</li>
+                            <li>Điền thông tin đặt chỗ và gửi yêu cầu</li>
+                            <li>Chờ xác nhận từ phía nhà trường</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Tôi có thể đặt chỗ trước bao lâu?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600">Bạn có thể đặt chỗ trước tối đa 30 ngày và tối thiểu 2 giờ trước khi sử dụng. Điều này giúp đảm bảo quản lý hiệu quả và cho phép người khác có cơ hội đặt chỗ.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Làm sao để hủy đặt chỗ?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Để hủy đặt chỗ:</p>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-1">
+                            <li>Vào trang "Lượt đặt của tôi"</li>
+                            <li>Tìm lượt đặt cần hủy</li>
+                            <li>Nhấn nút "Hủy đặt chỗ"</li>
+                            <li>Xác nhận hủy</li>
+                        </ol>
+                        <p class="text-gray-600 mt-3"><strong>Lưu ý:</strong> Bạn chỉ có thể hủy đặt chỗ trước 24 giờ so với thời gian sử dụng.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Tại sao không thể đặt chỗ được?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Có thể do các nguyên nhân sau:</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Thời gian đã được đặt bởi người khác</li>
+                            <li>Tài nguyên đang bảo trì</li>
+                            <li>Vượt quá thời gian đặt trước cho phép</li>
+                            <li>Tài khoản của bạn bị khóa</li>
+                            <li>Hệ thống đang bảo trì</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account FAQs -->
+        <div class="faq-section" data-category="account">
+            <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+                <i class="fas fa-user-cog mr-2"></i>Câu hỏi về tài khoản
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Làm sao để đăng ký tài khoản?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600">Hiện tại, tài khoản được tạo tự động cho sinh viên và giảng viên của trường. Nếu bạn chưa có tài khoản, vui lòng liên hệ phòng Công nghệ thông tin để được hỗ trợ.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Quên mật khẩu thì làm sao?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Nếu quên mật khẩu:</p>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-1">
+                            <li>Nhấn "Quên mật khẩu" trên trang đăng nhập</li>
+                            <li>Nhập email đã đăng ký</li>
+                            <li>Kiểm tra email để nhận link đặt lại mật khẩu</li>
+                            <li>Đặt mật khẩu mới</li>
+                        </ol>
+                        <p class="text-gray-600 mt-3">Nếu không nhận được email, vui lòng liên hệ hỗ trợ.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Có thể thay đổi thông tin cá nhân không?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600">Có, bạn có thể thay đổi một số thông tin cá nhân trong phần "Tài khoản" > "Chỉnh sửa thông tin". Tuy nhiên, một số thông tin như MSSV, email chính sẽ cần liên hệ admin để thay đổi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical FAQs -->
+        <div class="faq-section" data-category="technical">
+            <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+                <i class="fas fa-tools mr-2"></i>Câu hỏi kỹ thuật
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Hệ thống hỗ trợ trình duyệt nào?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Hệ thống hỗ trợ các trình duyệt sau:</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Google Chrome (khuyến nghị)</li>
+                            <li>Mozilla Firefox</li>
+                            <li>Microsoft Edge</li>
+                            <li>Safari</li>
+                        </ul>
+                        <p class="text-gray-600 mt-3">Vui lòng cập nhật trình duyệt lên phiên bản mới nhất để có trải nghiệm tốt nhất.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Không nhận được email xác nhận?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Hãy kiểm tra:</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Thư mục spam/junk mail</li>
+                            <li>Email đã đăng ký có chính xác không</li>
+                            <li>Bộ lọc email của bạn</li>
+                        </ul>
+                        <p class="text-gray-600 mt-3">Nếu vẫn không nhận được, vui lòng liên hệ hỗ trợ.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Hệ thống có hoạt động 24/7 không?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600">Hệ thống hoạt động 24/7, tuy nhiên có thể có thời gian bảo trì định kỳ vào cuối tuần. Thông báo sẽ được gửi trước khi bảo trì.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Policy FAQs -->
+        <div class="faq-section" data-category="policy">
+            <h2 class="text-2xl font-bold text-dnuBlue mb-6 flex items-center">
+                <i class="fas fa-gavel mr-2"></i>Câu hỏi về chính sách
+            </h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Chính sách sử dụng tài nguyên như thế nào?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 mb-3">Chính sách sử dụng tài nguyên:</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Chỉ sử dụng cho mục đích học tập và nghiên cứu</li>
+                            <li>Không được sử dụng cho mục đích thương mại</li>
+                            <li>Phải bảo quản tài nguyên cẩn thận</li>
+                            <li>Báo cáo ngay khi có sự cố</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-medium text-gray-900">Có bị phạt khi không sử dụng đặt chỗ không?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600">Có thể bị hạn chế đặt chỗ nếu vi phạm nhiều lần. Vui lòng hủy đặt chỗ trước 24 giờ nếu không thể sử dụng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Support -->
+    <div class="bg-white rounded-xl shadow-md p-8 mt-12 text-center">
+        <h3 class="text-xl font-bold text-dnuBlue mb-4">Vẫn chưa tìm thấy câu trả lời?</h3>
+        <p class="text-gray-600 mb-6">Liên hệ với chúng tôi để được hỗ trợ trực tiếp</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mailto:booker@dainam.edu.vn" class="bg-dnuBlue text-white px-6 py-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                <i class="fas fa-envelope mr-2"></i>Gửi email
+            </a>
+            <a href="tel:+842435577999" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors">
+                <i class="fas fa-phone mr-2"></i>Gọi điện
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // FAQ functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // FAQ accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Toggle answer
+                answer.classList.toggle('hidden');
+                
+                // Rotate icon
+                icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+
+        // FAQ search
+        const searchInput = document.getElementById('faqSearch');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // FAQ category filter
+        const categoryButtons = document.querySelectorAll('.faq-category');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-dnuBlue', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                this.classList.add('active', 'bg-dnuBlue', 'text-white');
+                this.classList.remove('bg-gray-200', 'text-gray-700');
+                
+                // Show/hide sections
+                const sections = document.querySelectorAll('.faq-section');
+                sections.forEach(section => {
+                    if (category === 'all' || section.dataset.category === category) {
+                        section.style.display = '';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script> 

@@ -1,0 +1,221 @@
+@model TaiNguyenCreateModel
+@{
+    ViewData["Title"] = "Thêm tài nguyên mới";
+}
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="flex items-center mb-8">
+        <a asp-action="Admin" class="text-dnuLightBlue hover:text-dnuBlue mr-4">
+            <i class="fas fa-arrow-left text-2xl"></i>
+        </a>
+        <h1 class="text-3xl font-bold text-dnuBlue flex items-center gap-2">
+            <i class="fas fa-plus"></i>Thêm tài nguyên mới
+        </h1>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg p-10">
+        <form asp-action="Them" method="post" class="space-y-8">
+            <div asp-validation-summary="ModelOnly" class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700"></div>
+
+            <!-- Basic Information -->
+            <div class="border-b border-gray-200 pb-8">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-info-circle text-dnuBlue"></i>Thông tin cơ bản
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label asp-for="TenTaiNguyen" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Tên tài nguyên <span class="text-red-500">*</span>
+                        </label>
+                        <input asp-for="TenTaiNguyen" type="text" 
+                               class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                               placeholder="Ví dụ: Phòng A1.201">
+                        <span asp-validation-for="TenTaiNguyen" class="text-red-500 text-sm"></span>
+                    </div>
+                    <div>
+                        <label asp-for="LoaiTaiNguyenId" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Loại tài nguyên <span class="text-red-500">*</span>
+                        </label>
+                        <select asp-for="LoaiTaiNguyenId" 
+                                class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent">
+                            <option value="">-- Chọn loại tài nguyên --</option>
+                            @if (ViewBag.LoaiTaiNguyen != null)
+                            {
+                                @foreach (var loai in (List<object>)ViewBag.LoaiTaiNguyen)
+                                {
+                                    var loaiId = loai.GetType().GetProperty("LoaiTaiNguyenId")?.GetValue(loai);
+                                    var tenLoai = loai.GetType().GetProperty("TenLoai")?.GetValue(loai);
+                                    <option value="@loaiId">@tenLoai</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="LoaiTaiNguyenId" class="text-red-500 text-sm"></span>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <label asp-for="ViTri" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Vị trí <span class="text-red-500">*</span>
+                    </label>
+                    <input asp-for="ViTri" type="text" 
+                           class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                           placeholder="Ví dụ: Tầng 2, Tòa A1">
+                    <span asp-validation-for="ViTri" class="text-red-500 text-sm"></span>
+                </div>
+            </div>
+
+            <!-- Capacity and Status -->
+            <div class="border-b border-gray-200 pb-8">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-cogs text-dnuBlue"></i>Sức chứa và trạng thái
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label asp-for="SucChua" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Sức chứa <span class="text-red-500">*</span>
+                        </label>
+                        <input asp-for="SucChua" type="number" min="1" 
+                               class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                               placeholder="Ví dụ: 50">
+                        <p class="text-sm text-gray-500 mt-1">Số người hoặc số máy tối đa</p>
+                        <span asp-validation-for="SucChua" class="text-red-500 text-sm"></span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Trạng thái</label>
+                        <div class="flex items-center gap-4">
+                            <label class="flex items-center">
+                                <input asp-for="KhaDung" type="checkbox" class="mr-2 h-4 w-4 accent-dnuBlue border-gray-300 rounded">
+                                <span class="text-sm text-gray-700">Khả dụng</span>
+                            </label>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">Tài nguyên có sẵn để đặt chỗ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="border-b border-gray-200 pb-8">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-align-left text-dnuBlue"></i>Mô tả
+                </h3>
+                <div>
+                    <label asp-for="MoTa" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Mô tả chi tiết
+                    </label>
+                    <textarea asp-for="MoTa" rows="4" 
+                              class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                              placeholder="Mô tả chi tiết về tài nguyên, thiết bị có sẵn, quy định sử dụng..."></textarea>
+                    <span asp-validation-for="MoTa" class="text-red-500 text-sm"></span>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <i class="fas fa-plus-circle text-dnuBlue"></i>Thông tin bổ sung
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label asp-for="GhiChuBaoTri" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Ghi chú bảo trì
+                        </label>
+                        <textarea asp-for="GhiChuBaoTri" rows="3" 
+                                  class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                                  placeholder="Ghi chú bổ sung nếu cần..."></textarea>
+                        <span asp-validation-for="GhiChuBaoTri" class="text-red-500 text-sm"></span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Quy định sử dụng
+                        </label>
+                        <textarea rows="3" 
+                                  class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue focus:border-transparent"
+                                  placeholder="Các quy định khi sử dụng tài nguyên..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-200">
+                <button type="submit" class="flex-1 bg-dnuBlue text-white py-3 px-6 rounded-xl hover:bg-dnuLightBlue transition flex items-center justify-center gap-2">
+                    <i class="fas fa-save"></i>Lưu tài nguyên
+                </button>
+                <a asp-action="Admin" class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-xl hover:bg-gray-400 transition text-center flex items-center justify-center gap-2">
+                    <i class="fas fa-times"></i>Hủy
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Help Section -->
+    <div class="mt-10 bg-blue-50 rounded-2xl p-8">
+        <h3 class="text-xl font-semibold text-blue-900 mb-6 flex items-center gap-2">
+            <i class="fas fa-question-circle text-blue-600"></i>Hướng dẫn thêm tài nguyên
+        </h3>
+        <div class="space-y-4 text-base text-blue-800">
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">1</span>
+                </div>
+                <p>Điền đầy đủ thông tin cơ bản: tên, loại, vị trí và sức chứa của tài nguyên</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">2</span>
+                </div>
+                <p>Mô tả chi tiết giúp người dùng hiểu rõ về tài nguyên và cách sử dụng</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">3</span>
+                </div>
+                <p>Thiết lập trạng thái khả dụng để người dùng có thể đặt chỗ</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <div class="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0">
+                    <span class="text-sm">4</span>
+                </div>
+                <p>Thêm quy định sử dụng để đảm bảo tài nguyên được sử dụng đúng cách</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Auto-capacity unit based on resource type
+        document.getElementById('LoaiTaiNguyenId').addEventListener('change', function() {
+            const capacityInput = document.getElementById('SucChua');
+            const capacityLabel = capacityInput.nextElementSibling;
+            
+            if (this.value === 'Phòng học') {
+                capacityLabel.textContent = 'Số người hoặc số máy tối đa (người)';
+            } else if (this.value === 'Phòng lab') {
+                capacityLabel.textContent = 'Số người hoặc số máy tối đa (máy)';
+            } else {
+                capacityLabel.textContent = 'Số người hoặc số máy tối đa';
+            }
+        });
+
+        // Form validation enhancement
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc');
+            }
+        });
+    </script>
+} 

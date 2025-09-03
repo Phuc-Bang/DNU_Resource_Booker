@@ -1,0 +1,51 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DNUResourceBooker.Web", "FrontEnd\DNUResourceBooker.Web.csproj", "{36F8BB02-A8D1-AB5E-EFB9-3310AF14E33C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BackEnd", "BackEnd", "{1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DNUResourceBooker.API", "BackEnd\DNUResourceBooker.API\DNUResourceBooker.API.csproj", "{5384022E-05B7-BDF7-677F-48C899E44183}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DNUResourceBooker.API.Tests", "Tests\Backend.Tests\DNUResourceBooker.API.Tests.csproj", "{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DNUResourceBooker.Web.Tests", "Tests\Frontend.Tests\DNUResourceBooker.Web.Tests.csproj", "{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36F8BB02-A8D1-AB5E-EFB9-3310AF14E33C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36F8BB02-A8D1-AB5E-EFB9-3310AF14E33C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36F8BB02-A8D1-AB5E-EFB9-3310AF14E33C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36F8BB02-A8D1-AB5E-EFB9-3310AF14E33C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5384022E-05B7-BDF7-677F-48C899E44183}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5384022E-05B7-BDF7-677F-48C899E44183}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5384022E-05B7-BDF7-677F-48C899E44183}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5384022E-05B7-BDF7-677F-48C899E44183}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5384022E-05B7-BDF7-677F-48C899E44183} = {1AE8ACA6-933B-BF2A-3671-3E2EAC007D16}
+		{D0C01FAC-F3A3-59A8-09B1-AAE048A6ED9C} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{2DF38E5B-C5D3-366B-D817-BF9E3D64E81E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6AC09AF5-D1EF-4B8C-8255-A4676A23CA6A}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,178 @@
+### AUTH CONTROLLER
+
+# Đăng ký
+POST http://localhost:5287/api/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "tenDangNhap": "testuser",
+  "email": "testuser@example.com",
+  "matKhau": "Test@1234",
+  "xacNhanMatKhau": "Test@1234",
+  "hoTen": "Nguyen Van A"
+}
+
+### Đăng nhập
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "matKhau": "Test@1234"
+}
+
+### Xác thực email
+POST http://localhost:5287/api/Auth/xac-thuc-email?email=testuser@example.com&maXacThuc=123456
+
+### Gửi lại xác thực
+POST http://localhost:5287/api/Auth/gui-lai-xac-thuc?email=testuser@example.com
+
+### Quên mật khẩu
+POST http://localhost:5287/api/Auth/quen-mat-khau?email=testuser@example.com
+
+### Đặt lại mật khẩu
+POST http://localhost:5287/api/Auth/dat-lai-mat-khau?email=testuser@example.com&maXacThuc=123456&matKhauMoi=NewPass@123
+
+### Lấy profile (cần Bearer Token)
+GET http://localhost:5287/api/Auth/profile
+Authorization: Bearer {eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJ0ZXN0dXNlckBleGFtcGxlLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJOZ3V5ZW4gVmFuIEEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiVmFpVHJvSWQiOiIyIiwiZXhwIjoxNzUxNDU0NTU4LCJpc3MiOiJETlVSZXNvdXJjZUJvb2tlciIsImF1ZCI6IkROVVJlc291cmNlQm9va2VyVXNlcnMifQ.CmUrz60g57Cns-Vuc06S1ylbL0a5eVdzli31tdc01HY}
+
+
+### NGUOIDUNG CONTROLLER
+
+### Lấy thông tin cá nhân
+GET http://localhost:5287/api/NguoiDung/thong-tin
+Authorization: Bearer {eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJ0ZXN0dXNlckBleGFtcGxlLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJOZ3V5ZW4gVmFuIEEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiVmFpVHJvSWQiOiIyIiwiZXhwIjoxNzUxNDU0NTU4LCJpc3MiOiJETlVSZXNvdXJjZUJvb2tlciIsImF1ZCI6IkROVVJlc291cmNlQm9va2VyVXNlcnMifQ.CmUrz60g57Cns-Vuc06S1ylbL0a5eVdzli31tdc01HY}
+
+### Cập nhật thông tin cá nhân
+PUT http://localhost:5287/api/NguoiDung/cap-nhat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "hoTen": "Test User",
+  "soDienThoai": "0123456789",
+  "email": "testuser@example.com"
+}
+
+### Đổi mật khẩu
+POST http://localhost:5287/api/NguoiDung/doi-mat-khau
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matKhauCu": "Test@1234",
+  "matKhauMoi": "NewPass@123",
+  "xacNhanMatKhauMoi": "NewPass@123"
+}
+
+### Lấy profile (frontend)
+GET http://localhost:5287/api/NguoiDung/profile
+Authorization: Bearer {{token}}
+
+
+### TAINGUYEN CONTROLLER
+
+### Lấy danh sách tài nguyên
+GET http://localhost:5287/api/TaiNguyen
+
+### Lấy chi tiết tài nguyên
+GET http://localhost:5287/api/TaiNguyen/1
+
+### Lấy danh sách loại tài nguyên
+GET http://localhost:5287/api/TaiNguyen/loai
+
+### Thêm mới tài nguyên (Admin)
+POST http://localhost:5287/api/TaiNguyen
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "tenTaiNguyen": "Phòng họp A",
+  "loaiTaiNguyenId": 1,
+  "moTa": "Phòng họp lớn, sức chứa 20 người"
+}
+
+### Cập nhật tài nguyên (Admin)
+PUT http://localhost:5287/api/TaiNguyen/1
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "tenTaiNguyen": "Phòng họp A - Đã cập nhật",
+  "loaiTaiNguyenId": 1,
+  "moTa": "Phòng họp lớn, sức chứa 25 người"
+}
+
+### Xóa tài nguyên (Admin)
+DELETE http://localhost:5287/api/TaiNguyen/1
+Authorization: Bearer {{admin_token}}
+
+### Lấy tài nguyên phổ biến
+GET http://localhost:5287/api/TaiNguyen/phobien
+
+
+### DATCHO CONTROLLER
+
+### Lấy danh sách lịch đặt
+GET http://localhost:5287/api/DatCho
+Authorization: Bearer {{token}}
+
+### Lấy chi tiết lịch đặt
+GET http://localhost:5287/api/DatCho/1
+Authorization: Bearer {{token}}
+
+### Đặt chỗ
+POST http://localhost:5287/api/DatCho/dat-cho
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "taiNguyenId": 1,
+  "thoiGianBatDau": "2025-07-01T09:00:00",
+  "thoiGianKetThuc": "2025-07-01T10:00:00",
+  "moTa": "Đặt phòng họp cho cuộc họp nhóm"
+}
+
+### Cập nhật lịch đặt
+PUT http://localhost:5287/api/DatCho/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "thoiGianBatDau": "2025-07-01T10:00:00",
+  "thoiGianKetThuc": "2025-07-01T11:00:00",
+  "moTa": "Cập nhật thời gian đặt phòng"
+}
+
+### Hủy lịch đặt
+POST http://localhost:5287/api/DatCho/1/huy
+Authorization: Bearer {{token}}
+
+### Duyệt lịch đặt (Admin)
+POST http://localhost:5287/api/DatCho/1/duyet
+Authorization: Bearer {{admin_token}}
+Content-Type: application/json
+
+{
+  "trangThai": "DaDuyet",
+  "ghiChu": "Đã kiểm tra và duyệt."
+}
+
+### Lấy lịch khả dụng của tài nguyên
+GET http://localhost:5287/api/DatCho/lich-kha-dung?taiNguyenId=1&ngay=2025-07-01
+Authorization: Bearer {{token}}
+
+### Lấy lịch của tôi
+GET http://localhost:5287/api/DatCho/lich-cua-toi?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Lấy các đặt chỗ gần đây
+GET http://localhost:5287/api/DatCho/gan-day
+Authorization: Bearer {{token}}
+
+
+### Ghi chú:
+# - Thay {{token}} bằng JWT của user, {{admin_token}} bằng JWT của admin.
+# - Điều chỉnh id, dữ liệu mẫu cho phù hợp với dữ liệu thực tế.
+# - Có thể dùng VS Code REST Client hoặc bất kỳ công cụ nào hỗ trợ file .http để test. 

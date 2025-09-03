@@ -1,0 +1,205 @@
+@using System.Linq
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="max-w-7xl mx-auto fade-in">
+    <div class="mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue mb-2 flex items-center gap-2">
+            <i class="fas fa-home mr-2"></i> Bảng điều khiển
+        </h1>
+        <p class="text-gray-600">Quản lý và đặt chỗ tài nguyên một cách dễ dàng và hiệu quả</p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+            <div>
+                <h3 class="font-bold text-lg mb-2">Tìm kiếm tài nguyên</h3>
+                <p class="text-gray-600 mb-4">Tìm và đặt chỗ tài nguyên sẵn có</p>
+                <a asp-controller="TaiNguyen" asp-action="Index" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-search mr-2"></i>Tìm kiếm
+                </a>
+            </div>
+            <div class="text-dnuLightBlue text-4xl">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+            <div>
+                <h3 class="font-bold text-lg mb-2">Lượt đặt của bạn</h3>
+                <p class="text-gray-600 mb-4">Quản lý các lượt đặt đang chờ và đã đặt</p>
+                <a asp-controller="DatCho" asp-action="LichSu" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-calendar-alt mr-2"></i>Xem lịch
+                </a>
+            </div>
+            <div class="text-dnuLightBlue text-4xl">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+            <div>
+                <h3 class="font-bold text-lg mb-2">Hỗ trợ & FAQ</h3>
+                <p class="text-gray-600 mb-4">Hướng dẫn sử dụng hệ thống</p>
+                <a asp-controller="Home" asp-action="FAQ" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                    <i class="fas fa-question-circle mr-2"></i>Truy cập
+                </a>
+            </div>
+            <div class="text-dnuLightBlue text-4xl">
+                <i class="fas fa-question-circle"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h3 class="font-bold text-lg mb-4 text-dnuBlue">Lượt đặt gần đây</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-dnuGray">
+                        <th class="p-3 text-left">Tài nguyên</th>
+                        <th class="p-3 text-left">Thời gian</th>
+                        <th class="p-3 text-left">Mục đích</th>
+                        <th class="p-3 text-left">Trạng thái</th>
+                        <th class="p-3 text-left">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.DatChoGanDay != null && ((IEnumerable<dynamic>)ViewBag.DatChoGanDay).Any())
+                    {
+                        @foreach (var datCho in (IEnumerable<dynamic>)ViewBag.DatChoGanDay)
+                        {
+                            var statusClass = datCho.TrangThaiDatCho switch
+                            {
+                                "Đã xác nhận" => "status-approved px-2 py-1 rounded-full",
+                                "Chờ phê duyệt" => "status-pending px-2 py-1 rounded-full",
+                                "Đã hủy" => "status-cancelled px-2 py-1 rounded-full",
+                                _ => "status-default px-2 py-1 rounded-full"
+                            };
+                            <tr class="border-b">
+                                <td class="p-3">@datCho.TenTaiNguyen</td>
+                                <td class="p-3">@datCho.ThoiGianBatDau.ToString("dd/MM/yyyy")<br>@datCho.ThoiGianBatDau.ToString("HH:mm") - @datCho.ThoiGianKetThuc.ToString("HH:mm")</td>
+                                <td class="p-3">@datCho.MucDichSuDung</td>
+                                <td class="p-3"><span class="@statusClass">@datCho.TrangThaiDatCho</span></td>
+                                <td class="p-3">
+                                    <a asp-controller="DatCho" asp-action="ChiTiet" asp-route-id="@datCho.LichTaiNguyenId" class="text-dnuLightBlue hover:text-dnuBlue mr-2">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
+                                    @if (datCho.TrangThaiDatCho == "Chờ phê duyệt")
+                                    {
+                                        <a asp-controller="DatCho" asp-action="HuyDatCho" asp-route-id="@datCho.LichTaiNguyenId" class="text-red-500 hover:text-red-700" onclick="return confirm('Bạn có chắc muốn hủy lượt đặt này?')">
+                                            <i class="fas fa-times-circle"></i>
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr class="border-b">
+                            <td class="p-3" colspan="5" class="text-center text-gray-500">Chưa có lượt đặt nào</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Available Resources -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="font-bold text-lg mb-4 text-dnuBlue">Tài nguyên phổ biến</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @if (ViewBag.TaiNguyenPhoBien != null && ((IEnumerable<dynamic>)ViewBag.TaiNguyenPhoBien).Any())
+            {
+                @foreach (var taiNguyen in ((IEnumerable<dynamic>)ViewBag.TaiNguyenPhoBien).Take(3))
+                {
+                    <div class="border rounded-lg p-4 flex items-start card-hover">
+                        <div class="mr-4">
+                            <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">@taiNguyen.TenTaiNguyen</h4>
+                            <p class="text-gray-600 text-sm">Sức chứa: @taiNguyen.SucChua @(taiNguyen.TenLoaiTaiNguyen?.Contains("Phòng") == true ? "người" : "máy")</p>
+                            <p class="@(taiNguyen.TrangThai == "Khả dụng" ? "text-green-600" : "text-red-600")">@taiNguyen.TrangThai</p>
+                            <a asp-controller="TaiNguyen" asp-action="ChiTiet" asp-route-id="@taiNguyen.TaiNguyenId" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
+                                <i class="fas fa-calendar-day mr-1"></i>Xem lịch
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="border rounded-lg p-4 flex items-start card-hover">
+                    <div class="mr-4">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Phòng A1.201</h4>
+                        <p class="text-gray-600 text-sm">Sức chứa: 50 người</p>
+                        <p class="text-green-600">Khả dụng</p>
+                        <a href="#" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
+                            <i class="fas fa-calendar-day mr-1"></i>Xem lịch
+                        </a>
+                    </div>
+                </div>
+                <div class="border rounded-lg p-4 flex items-start card-hover">
+                    <div class="mr-4">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Phòng Lab CNTT</h4>
+                        <p class="text-gray-600 text-sm">Sức chứa: 30 máy</p>
+                        <p class="text-green-600">Khả dụng</p>
+                        <a href="#" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
+                            <i class="fas fa-calendar-day mr-1"></i>Xem lịch
+                        </a>
+                    </div>
+                </div>
+                <div class="border rounded-lg p-4 flex items-start card-hover">
+                    <div class="mr-4">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Máy chiếu 103</h4>
+                        <p class="text-gray-600 text-sm">Loại: Máy chiếu HD</p>
+                        <p class="text-red-600">Đang bảo trì</p>
+                        <button class="mt-2 text-blue-500 hover:text-blue-700 text-sm" disabled>
+                            <i class="fas fa-calendar-day mr-1"></i>Không khả dụng
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-hover {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    .status-approved {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    .status-rejected {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    .status-cancelled {
+        background-color: #e2e3e5;
+        color: #383d41;
+    }
+</style> 

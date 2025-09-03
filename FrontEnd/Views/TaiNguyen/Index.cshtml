@@ -1,0 +1,179 @@
+@model List<DNUResourceBooker.Web.Models.TaiNguyenModel>
+@{
+    ViewData["Title"] = "Tìm kiếm tài nguyên";
+    var currentPage = Context.Request.Query["page"].ToString();
+    var currentPageNumber = string.IsNullOrEmpty(currentPage) ? 1 : int.Parse(currentPage);
+    var pageSize = 12;
+}
+
+<div class="max-w-7xl mx-auto fade-in">
+    <div class="mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue mb-2 flex items-center gap-2">
+            <i class="fas fa-search mr-2"></i> Tìm kiếm tài nguyên
+        </h1>
+        <p class="text-gray-600">Tìm kiếm và đặt chỗ các tài nguyên phù hợp với nhu cầu của bạn</p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+        <form method="get" asp-action="Index" class="space-y-6">
+            <div class="mb-4">
+                <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                    <div class="flex-1">
+                        <input type="text" name="searchTerm" placeholder="Tìm tên hoặc vị trí tài nguyên..." class="w-full p-3 border rounded-lg" value="@Context.Request.Query["searchTerm"]">
+                    </div>
+                    <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg hover:bg-dnuLightBlue transition-colors">
+                        <i class="fas fa-search mr-2"></i>Tìm kiếm
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <div>
+                        <label class="block mb-1 font-medium">Loại tài nguyên</label>
+                        <select name="loaiTaiNguyenId" class="w-full p-2 border rounded-lg">
+                            <option value="">Tất cả</option>
+                            @if (ViewBag.LoaiTaiNguyen != null)
+                            {
+                                @foreach (var loai in (List<object>)ViewBag.LoaiTaiNguyen)
+                                {
+                                    var loaiId = loai.GetType().GetProperty("LoaiTaiNguyenId")?.GetValue(loai);
+                                    var tenLoai = loai.GetType().GetProperty("TenLoai")?.GetValue(loai);
+                                    var isSelected = Context.Request.Query["loaiTaiNguyenId"].ToString() == loaiId?.ToString();
+                                    <option value="@loaiId" selected="@isSelected">@tenLoai</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-medium">Sức chứa</label>
+                        <div class="flex items-center">
+                            <input type="number" name="sucChuaMin" placeholder="Từ" min="1" class="p-2 border rounded-lg w-20" value="@Context.Request.Query["sucChuaMin"]">
+                            <span class="mx-2">-</span>
+                            <input type="number" name="sucChuaMax" placeholder="Đến" min="1" class="p-2 border rounded-lg w-20" value="@Context.Request.Query["sucChuaMax"]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-medium">Tình trạng</label>
+                        <div class="flex items-center space-x-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chiKhaDung" class="mr-2" @(Context.Request.Query["chiKhaDung"].ToString() != "false" ? "checked" : "")>
+                                <span>Khả dụng</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="dangBaoTri" class="mr-2" @(Context.Request.Query["dangBaoTri"].ToString() == "true" ? "checked" : "")>
+                                <span>Bảo trì</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="bg-white rounded-xl shadow-md p-8 text-center">
+            <i class="fas fa-search text-gray-300 text-6xl mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">Không tìm thấy tài nguyên nào</h3>
+            <p class="text-gray-500 mb-4">Thử thay đổi tiêu chí tìm kiếm hoặc xóa bộ lọc</p>
+            <a asp-action="Index" class="bg-dnuBlue text-white px-6 py-2 rounded-lg hover:bg-dnuLightBlue">
+                <i class="fas fa-undo mr-2"></i>Xem tất cả tài nguyên
+            </a>
+        </div>
+    }
+    else
+    {
+        <h3 class="text-xl font-semibold mb-4">Kết quả tìm kiếm (@Model.Count tài nguyên)</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach (var item in Model)
+            {
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="bg-gray-200 border-2 border-dashed w-full h-48 flex items-center justify-center">
+                        @if (!string.IsNullOrEmpty(item.AnhMinhHoa))
+                        {
+                            <img src="@item.AnhMinhHoa" alt="@item.TenTaiNguyen" class="w-full h-48 object-cover object-center">
+                        }
+                        else
+                        {
+                            <i class="@(item.IconLoai ?? "fas fa-building") text-gray-300 text-6xl"></i>
+                        }
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bold text-lg">@item.TenTaiNguyen</h4>
+                            @if (item.KhaDung && !item.DangBaoTri)
+                            {
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Khả dụng</span>
+                            }
+                            else if (item.DangBaoTri)
+                            {
+                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Bảo trì</span>
+                            }
+                            else
+                            {
+                                <span class="bg-gray-200 text-gray-500 px-2 py-1 rounded text-sm">Không khả dụng</span>
+                            }
+                        </div>
+                        <p class="text-gray-600 mb-2">Loại: @item.TenLoaiTaiNguyen</p>
+                        <p class="text-gray-600 mb-3">Vị trí: @item.ViTri</p>
+                        @if (item.SucChua > 0)
+                        {
+                            <p class="font-semibold">Sức chứa: <span class="font-normal">@item.SucChua @(item.TenLoaiTaiNguyen?.Contains("Phòng") == true ? "người" : "máy")</span></p>
+                        }
+                        @if (!string.IsNullOrEmpty(item.Model))
+                        {
+                            <p class="font-semibold">Model: <span class="font-normal">@item.Model</span></p>
+                        }
+                        <div class="flex justify-between items-center mt-4">
+                            <a asp-action="ChiTiet" asp-route-id="@item.TaiNguyenId" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-info-circle mr-1"></i>Chi tiết
+                            </a>
+                            @if (item.KhaDung && !item.DangBaoTri)
+                            {
+                                <a asp-controller="DatCho" asp-action="DatCho" asp-route-taiNguyenId="@item.TaiNguyenId" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue">
+                                    <i class="fas fa-calendar-day mr-1"></i>Xem lịch
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="bg-gray-300 text-gray-500 px-4 py-2 rounded-lg cursor-not-allowed" disabled>
+                                    <i class="fas fa-calendar-day mr-1"></i>Không khả dụng
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.Count == pageSize)
+        {
+            <div class="mt-8 flex justify-center">
+                <a asp-action="Index" asp-route-page="@(currentPageNumber + 1)"
+                   asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
+                   asp-route-loaiTaiNguyenId="@Context.Request.Query["loaiTaiNguyenId"]"
+                   asp-route-viTri="@Context.Request.Query["viTri"]"
+                   asp-route-sucChuaMin="@Context.Request.Query["sucChuaMin"]"
+                   asp-route-sucChuaMax="@Context.Request.Query["sucChuaMax"]"
+                   asp-route-chiKhaDung="@Context.Request.Query["chiKhaDung"]"
+                   asp-route-dangBaoTri="@Context.Request.Query["dangBaoTri"]"
+                   class="bg-white text-dnuBlue border border-dnuBlue px-6 py-2 rounded-lg hover:bg-dnuBlue hover:text-white">
+                    Xem thêm <i class="fas fa-angle-down"></i>
+                </a>
+            </div>
+        }
+    }
+</div>
+
+<style>
+    .card-hover {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+</style> 

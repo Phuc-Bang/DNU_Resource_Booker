@@ -1,0 +1,560 @@
+@using System.Linq
+@model DNUResourceBooker.Web.Models.TaiNguyenModel
+@{
+    ViewData["Title"] = "Chi tiết tài nguyên";
+}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-4">
+            @if (!string.IsNullOrEmpty(Model.IconLoai))
+            {
+                <i class="@Model.IconLoai text-4xl text-dnuBlue"></i>
+            }
+            <h2 class="text-3xl font-bold text-dnuBlue">Chi tiết tài nguyên</h2>
+        </div>
+        <div class="flex items-center gap-3">
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Sua" asp-route-id="@Model.TaiNguyenId" class="flex items-center gap-2 bg-yellow-500 text-white px-4 py-2 rounded-xl hover:bg-yellow-600 transition">
+                    <i class="fas fa-edit"></i>Chỉnh sửa
+                </a>
+            }
+            <a asp-action="Index" class="flex items-center gap-2 bg-gray-400 text-white px-5 py-2 rounded-xl hover:bg-gray-600 transition">
+                <i class="fas fa-arrow-left"></i>Quay lại
+            </a>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+        <div class="flex flex-col lg:flex-row items-start gap-8">
+            @if (!string.IsNullOrEmpty(Model.AnhMinhHoa))
+            {
+                <div class="relative">
+                    <img src="@Model.AnhMinhHoa" alt="@Model.TenTaiNguyen" class="w-48 h-48 object-cover rounded-xl shadow-lg">
+                    <div class="absolute top-2 right-2">
+                        @if (Model.KhaDung && !Model.DangBaoTri)
+                        {
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-check-circle mr-1"></i>Khả dụng
+                            </span>
+                        }
+                        else if (Model.DangBaoTri)
+                        {
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-tools mr-1"></i>Bảo trì
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-times-circle mr-1"></i>Không khả dụng
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-dashed border-gray-300 rounded-xl w-48 h-48 flex items-center justify-center shadow-lg">
+                        <i class="@(Model.IconLoai ?? "fas fa-building") text-gray-400 text-6xl"></i>
+                    </div>
+                    <div class="absolute top-2 right-2">
+                        @if (Model.KhaDung && !Model.DangBaoTri)
+                        {
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-check-circle mr-1"></i>Khả dụng
+                            </span>
+                        }
+                        else if (Model.DangBaoTri)
+                        {
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-tools mr-1"></i>Bảo trì
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold shadow-sm">
+                                <i class="fas fa-times-circle mr-1"></i>Không khả dụng
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+            <div class="flex-1 space-y-4">
+                <div>
+                    <h3 class="text-3xl font-bold text-dnuBlue mb-2">@Model.TenTaiNguyen</h3>
+                    @if (!string.IsNullOrEmpty(Model.TenLoaiTaiNguyen))
+                    {
+                        <p class="text-gray-600 text-lg flex items-center gap-2">
+                            <i class="fas fa-tag text-dnuLightBlue"></i>
+                            <span class="font-medium">@Model.TenLoaiTaiNguyen</span>
+                        </p>
+                    }
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @if (!string.IsNullOrEmpty(Model.ViTri))
+                    {
+                        <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                            <i class="fas fa-map-marker-alt text-dnuBlue text-lg"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Vị trí</p>
+                                <p class="font-medium">@Model.ViTri</p>
+                            </div>
+                        </div>
+                    }
+                    @if (Model.SucChua > 0)
+                    {
+                        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                            <i class="fas fa-users text-green-600 text-lg"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Sức chứa</p>
+                                <p class="font-medium">@Model.SucChua @(Model.TenLoaiTaiNguyen?.Contains("Phòng") == true ? "người" : "máy")</p>
+                            </div>
+                        </div>
+                    }
+                    <div class="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <i class="fas fa-calendar-plus text-purple-600 text-lg"></i>
+                        <div>
+                            <p class="text-sm text-gray-600">Ngày tạo</p>
+                            <p class="font-medium">@Model.NgayTao.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                    @if (Model.NgayCapNhat.HasValue)
+                    {
+                        <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                            <i class="fas fa-edit text-orange-600 text-lg"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Cập nhật lần cuối</p>
+                                <p class="font-medium">@Model.NgayCapNhat.Value.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (!string.IsNullOrEmpty(Model.MoTa))
+                {
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-gray-700 mb-2">Mô tả</h4>
+                        <p class="text-gray-600 leading-relaxed">@Model.MoTa</p>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.GhiChuBaoTri))
+                {
+                    <div class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h4 class="font-semibold text-red-700 mb-2">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>Ghi chú bảo trì
+                        </h4>
+                        <p class="text-red-600">@Model.GhiChuBaoTri</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <!-- Tabs -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="border-b border-gray-200">
+            <nav class="flex space-x-8 px-8" aria-label="Tabs">
+                <button class="tab-button active py-4 px-1 border-b-2 border-dnuBlue text-dnuBlue font-medium" data-tab="schedule">
+                    <i class="fas fa-calendar-alt mr-2"></i>Lịch sử dụng
+                </button>
+                <button class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" data-tab="history">
+                    <i class="fas fa-history mr-2"></i>Lịch sử đặt chỗ
+                </button>
+                <button class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" data-tab="stats">
+                    <i class="fas fa-chart-bar mr-2"></i>Thống kê
+                </button>
+                @if (User.IsInRole("Admin"))
+                {
+                    <button class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" data-tab="admin">
+                        <i class="fas fa-cog mr-2"></i>Quản lý
+                    </button>
+                }
+            </nav>
+        </div>
+
+        <!-- Tab content -->
+        <div class="p-8">
+            <!-- Tab 1: Lịch sử dụng -->
+            <div id="schedule-tab" class="tab-content active">
+                <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex gap-4 items-center">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-blue-200 border border-blue-300 rounded"></div>
+                            <span class="text-sm">Trống</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-red-200 border border-red-300 rounded"></div>
+                            <span class="text-sm">Đã đặt</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-yellow-200 border border-yellow-300 rounded"></div>
+                            <span class="text-sm">Đang sử dụng</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-sm font-medium">Chọn ngày:</label>
+                        <input type="date" id="scheduleDate" class="p-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue outline-none" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                    </div>
+                </div>
+                <div class="border rounded-xl overflow-hidden">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-dnuGray">
+                                <th class="p-3 text-left">Khung giờ</th>
+                                <th class="p-3 text-left">Trạng thái</th>
+                                <th class="p-3 text-left">Thông tin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTable">
+                            <tr>
+                                <td colspan="3" class="p-6 text-center text-gray-500">
+                                    <i class="fas fa-spinner fa-spin mr-2"></i>Đang tải lịch sử dụng...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: Lịch sử đặt chỗ -->
+            <div id="history-tab" class="tab-content hidden">
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold text-dnuBlue mb-4">Lịch sử đặt chỗ gần đây</h3>
+                    @if (Model.LichSuDatCho.Any())
+                    {
+                        <div class="space-y-4">
+                            @foreach (var lich in Model.LichSuDatCho.Take(10))
+                            {
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-3 h-3 rounded-full @(lich.TrangThaiDatCho == "Approved" ? "bg-green-500" : lich.TrangThaiDatCho == "Pending" ? "bg-yellow-500" : "bg-red-500")"></div>
+                                            <span class="font-medium">@lich.HoTenNguoiDat</span>
+                                            <span class="text-sm text-gray-500">(@lich.EmailNguoiDat)</span>
+                                        </div>
+                                        <span class="text-sm text-gray-500">@lich.NgayTao.ToString("dd/MM/yyyy HH:mm")</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-600">Thời gian:</span>
+                                            <span class="font-medium">@lich.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm") - @lich.ThoiGianKetThuc.ToString("HH:mm")</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-600">Mục đích:</span>
+                                            <span class="font-medium">@lich.MucDichSuDung</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-600">Trạng thái:</span>
+                                            <span class="font-medium @(lich.TrangThaiDatCho == "Approved" ? "text-green-600" : lich.TrangThaiDatCho == "Pending" ? "text-yellow-600" : "text-red-600")">
+                                                @(lich.TrangThaiDatCho == "Approved" ? "Đã duyệt" : lich.TrangThaiDatCho == "Pending" ? "Chờ duyệt" : "Đã hủy")
+                                            </span>
+                                        </div>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(lich.GhiChu))
+                                    {
+                                        <div class="mt-2 text-sm text-gray-600">
+                                            <span class="font-medium">Ghi chú:</span> @lich.GhiChu
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-calendar-times text-4xl mb-4"></i>
+                            <p>Chưa có lịch sử đặt chỗ</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Tab 3: Thống kê -->
+            <div id="stats-tab" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100">Tổng lượt đặt</p>
+                                <p class="text-2xl font-bold">@ViewBag.TongLuotDat</p>
+                            </div>
+                            <i class="fas fa-calendar-check text-3xl opacity-75"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-green-100">Hôm nay</p>
+                                <p class="text-2xl font-bold">@ViewBag.LuotDatHomNay</p>
+                            </div>
+                            <i class="fas fa-calendar-day text-3xl opacity-75"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-purple-100">Tuần này</p>
+                                <p class="text-2xl font-bold">@ViewBag.LuotDatTuanNay</p>
+                            </div>
+                            <i class="fas fa-calendar-week text-3xl opacity-75"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-xl p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-orange-100">Tỷ lệ sử dụng</p>
+                                <p class="text-2xl font-bold">@ViewBag.TyLeSuDung</p>
+                            </div>
+                            <i class="fas fa-chart-pie text-3xl opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <h4 class="text-lg font-semibold text-dnuBlue mb-4">Biểu đồ sử dụng</h4>
+                    <div class="bg-gray-50 rounded-lg p-6 text-center text-gray-500">
+                        <i class="fas fa-chart-line text-4xl mb-4"></i>
+                        <p>Biểu đồ thống kê sẽ được hiển thị ở đây</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Quản lý (Admin only) -->
+            @if (User.IsInRole("Admin"))
+            {
+                <div id="admin-tab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+                            <h4 class="font-semibold text-yellow-800 mb-4">
+                                <i class="fas fa-tools mr-2"></i>Quản lý trạng thái
+                            </h4>
+                            <div class="space-y-3">
+                                <button class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                                    <i class="fas fa-wrench mr-2"></i>Đặt trạng thái bảo trì
+                                </button>
+                                <button class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+                                    <i class="fas fa-check mr-2"></i>Kích hoạt lại
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                            <h4 class="font-semibold text-blue-800 mb-4">
+                                <i class="fas fa-edit mr-2"></i>Chỉnh sửa thông tin
+                            </h4>
+                            <div class="space-y-3">
+                                <a asp-action="Sua" asp-route-id="@Model.TaiNguyenId" class="block w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition text-center">
+                                    <i class="fas fa-edit mr-2"></i>Chỉnh sửa tài nguyên
+                                </a>
+                                <button class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                                    <i class="fas fa-image mr-2"></i>Thay đổi ảnh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Form đặt chỗ nhanh -->
+    @if (Model.KhaDung && !Model.DangBaoTri)
+    {
+        <div class="mt-8 bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-xl font-semibold text-dnuBlue mb-6">
+                <i class="fas fa-calendar-plus mr-2"></i>Đặt chỗ nhanh
+            </h3>
+            <form asp-controller="DatCho" asp-action="DatCho" method="get" class="space-y-4">
+                <input type="hidden" name="taiNguyenId" value="@Model.TaiNguyenId">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block mb-1 font-semibold">Ngày sử dụng</label>
+                        <input type="date" name="ngaySuDung" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue outline-none" 
+                               min="@DateTime.Now.ToString("yyyy-MM-dd")" required>
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-semibold">Bắt đầu</label>
+                        <select name="thoiGianBatDau" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue outline-none" required>
+                            <option value="">-- Chọn --</option>
+                            <option value="07:00">07:00</option>
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-semibold">Kết thúc</label>
+                        <select name="thoiGianKetThuc" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-dnuBlue outline-none" required>
+                            <option value="">-- Chọn --</option>
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-dnuBlue text-white py-3 rounded-xl hover:bg-dnuLightBlue transition font-medium">
+                    <i class="fas fa-calendar-plus"></i>Đặt chỗ ngay
+                </button>
+            </form>
+        </div>
+    }
+</div>
+
+<style>
+    .calendar-slot {
+        height: 40px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .slot-available {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+    }
+    .slot-booked {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+    }
+    .slot-in-use {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+    }
+    .slot-hover:hover {
+        filter: brightness(0.95);
+        transform: scale(1.02);
+    }
+    
+    .tab-button.active {
+        color: #1e40af;
+        border-bottom-color: #1e40af;
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+</style>
+
+<script>
+    // Tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+            });
+        });
+        
+        // Initialize schedule
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('scheduleDate').value = today;
+        loadSchedule();
+    });
+
+    // Load lịch sử sử dụng
+    function loadSchedule() {
+        const date = document.getElementById('scheduleDate').value;
+        const scheduleTable = document.getElementById('scheduleTable');
+        
+        if (!date) {
+            scheduleTable.innerHTML = `
+                <tr>
+                    <td colspan="3" class="p-4 text-center text-gray-500">
+                        <i class="fas fa-calendar-times mr-2"></i>Chọn ngày để xem lịch
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        scheduleTable.innerHTML = `
+            <tr>
+                <td colspan="3" class="p-4 text-center text-gray-500">
+                    <i class="fas fa-spinner fa-spin mr-2"></i>Đang tải lịch sử dụng...
+                </td>
+            </tr>
+        `;
+
+        // TODO: Thay thế bằng API call thực tế
+        setTimeout(() => {
+            const timeSlots = [
+                { time: '07:00 - 08:00', status: 'available' },
+                { time: '08:00 - 09:00', status: 'booked', user: 'Nhóm A', purpose: 'Học nhóm' },
+                { time: '09:00 - 10:00', status: 'booked', user: 'Nhóm A', purpose: 'Học nhóm' },
+                { time: '10:00 - 11:00', status: 'available' },
+                { time: '11:00 - 12:00', status: 'available' },
+                { time: '12:00 - 13:00', status: 'available' },
+                { time: '13:00 - 14:00', status: 'available' },
+                { time: '14:00 - 15:00', status: 'booked', user: 'Nhóm B', purpose: 'Thuyết trình' },
+                { time: '15:00 - 16:00', status: 'booked', user: 'Nhóm B', purpose: 'Thuyết trình' },
+                { time: '16:00 - 17:00', status: 'available' }
+            ];
+
+            scheduleTable.innerHTML = timeSlots.map(slot => {
+                if (slot.status === 'available') {
+                    return `
+                        <tr>
+                            <td class="p-3 font-medium">${slot.time}</td>
+                            <td class="p-3">
+                                <div class="slot-available calendar-slot slot-hover">
+                                    <div class="h-full flex items-center justify-center opacity-0 hover:opacity-100 text-xs text-green-600 font-medium">
+                                        <i class="fas fa-check mr-1"></i>Có thể đặt
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-3 text-sm text-gray-500">-</td>
+                        </tr>
+                    `;
+                } else {
+                    return `
+                        <tr>
+                            <td class="p-3 font-medium">${slot.time}</td>
+                            <td class="p-3">
+                                <div class="slot-booked calendar-slot">
+                                    <div class="h-full flex items-center justify-center text-xs font-medium text-red-700">
+                                        <i class="fas fa-user mr-1"></i>Đã đặt
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-3 text-sm">
+                                <div class="font-medium">${slot.user}</div>
+                                <div class="text-gray-500">${slot.purpose}</div>
+                            </td>
+                        </tr>
+                    `;
+                }
+            }).join('');
+        }, 500);
+    }
+
+    // Event listeners
+    document.getElementById('scheduleDate').addEventListener('change', loadSchedule);
+</script> 

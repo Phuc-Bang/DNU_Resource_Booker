@@ -1,0 +1,116 @@
+### 🚀 DNU Resource Booker - Test Ngay
+### Backend đang chạy trên: http://localhost:5287
+### Frontend đang chạy trên: http://localhost:5001
+
+### ========================================
+### 1. TEST CÁC ENDPOINTS CƠ BẢN
+### ========================================
+
+### 1.1 Lấy danh sách tài nguyên
+GET http://localhost:5287/api/TaiNguyen
+
+###
+
+### 1.2 Lấy loại tài nguyên
+GET http://localhost:5287/api/TaiNguyen/loai
+
+###
+
+### 1.3 Lấy danh sách đặt chỗ
+GET http://localhost:5287/api/DatCho
+
+###
+
+### ========================================
+### 2. TEST AUTHENTICATION
+### ========================================
+
+### 2.1 Đăng ký tài khoản mới
+POST http://localhost:5287/api/Auth/dang-ky
+Content-Type: application/json
+
+{
+  "email": "test@dnu.edu.vn",
+  "matKhau": "Test123!",
+  "xacNhanMatKhau": "Test123!",
+  "hoTen": "Nguyễn Văn Test",
+  "soDienThoai": "0123456789",
+  "maSinhVien": "SV2024001"
+}
+
+###
+
+### 2.2 Đăng nhập
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "test@dnu.edu.vn",
+  "matKhau": "Test123!"
+}
+
+###
+
+### ========================================
+### 3. TEST VỚI TOKEN (SAU KHI ĐĂNG NHẬP)
+### ========================================
+
+### 3.1 Lấy thông tin người dùng (thay YOUR_TOKEN bằng token thật)
+GET http://localhost:5287/api/NguoiDung/thong-tin
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### 3.2 Đặt chỗ tài nguyên (thay YOUR_TOKEN bằng token thật)
+POST http://localhost:5287/api/DatCho
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "taiNguyenId": 1,
+  "thoiGianBatDau": "2024-01-15T09:00:00",
+  "thoiGianKetThuc": "2024-01-15T11:00:00",
+  "mucDichSuDung": "Học nhóm môn Lập trình Web",
+  "ghiChu": "Cần máy chiếu và bảng trắng"
+}
+
+###
+
+### ========================================
+### 4. TEST ERROR CASES
+### ========================================
+
+### 4.1 Test endpoint không tồn tại
+GET http://localhost:5287/api/NonExistent
+
+###
+
+### 4.2 Test đăng nhập với thông tin sai
+POST http://localhost:5287/api/Auth/dang-nhap
+Content-Type: application/json
+
+{
+  "email": "wrong@dnu.edu.vn",
+  "matKhau": "WrongPassword"
+}
+
+###
+
+### ========================================
+### 5. HƯỚNG DẪN SỬ DỤNG
+### ========================================
+
+### Cách sử dụng:
+### 1. Cài đặt REST Client extension trong VS Code
+### 2. Mở file này
+### 3. Click "Send Request" trên từng request
+### 4. Xem response để kiểm tra kết quả
+
+### Lưu ý:
+### - Thay YOUR_TOKEN_HERE bằng token thật sau khi đăng nhập
+### - Backend phải đang chạy trên port 5287
+### - Frontend đang chạy trên port 5001
+
+### Expected Responses:
+### - Success: {"thanhCong":true,"thongBao":"","duLieu":[...]}
+### - Error: {"thanhCong":false,"thongBao":"Error message","duLieu":null} 
