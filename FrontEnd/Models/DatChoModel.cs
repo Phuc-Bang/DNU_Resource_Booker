@@ -38,8 +38,8 @@ namespace DNUResourceBooker.Web.Models
         public string? HoTenNguoiDuyet { get; set; }
         
         // Properties cho backward compatibility
-        public int LichTaiNguyenId => Id;
-        public string TrangThaiDatCho => TrangThai;
+        public int LichTaiNguyenId { get; set; }
+        public string TrangThaiDatCho { get; set; } = "Pending";
         public DateTime NgaySuDung => ThoiGianBatDau.Date;
         
         // Navigation properties

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj": {}
+    "E:\\BTL\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj": {}
   },
   "projects": {
-    "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj": {
+    "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj",
+        "projectUniqueName": "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj",
         "projectName": "DNUResourceBooker.API",
-        "projectPath": "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj",
+        "projectPath": "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\obj\\",
+        "outputPath": "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -60,6 +60,12 @@
               "target": "Package",
               "version": "[9.0.6, )"
             },
+            "Microsoft.CodeAnalysis.NetAnalyzers": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[9.0.6, )"
@@ -69,6 +75,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.6, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
@@ -98,14 +108,14 @@
         }
       }
     },
-    "E:\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj": {
+    "E:\\BTL\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj",
+        "projectUniqueName": "E:\\BTL\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj",
         "projectName": "DNUResourceBooker.Web",
-        "projectPath": "E:\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj",
+        "projectPath": "E:\\BTL\\DNU_Resource_Booker\\FrontEnd\\DNUResourceBooker.Web.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "E:\\DNU_Resource_Booker\\FrontEnd\\obj\\",
+        "outputPath": "E:\\BTL\\DNU_Resource_Booker\\FrontEnd\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -124,8 +134,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj": {
-                "projectPath": "E:\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj"
+              "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj": {
+                "projectPath": "E:\\BTL\\DNU_Resource_Booker\\BackEnd\\DNUResourceBooker.API\\DNUResourceBooker.API.csproj"
               }
             }
           }

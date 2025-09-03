@@ -106,5 +106,20 @@ namespace DNUResourceBooker.API.Controllers
             if (!result.ThanhCong || result.DuLieu == null) return BadRequest(result);
             return Ok(result.DuLieu); // Trả về danh sách đặt chỗ gần đây
         }
+
+        // Lay tat ca dat cho cho admin (co the loc theo trang thai)
+        [HttpGet("admin")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> LayTatCaDatCho([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? trangThai = null)
+        {
+            var searchDTO = new LichTaiNguyenSearchDTO
+            {
+                Page = page,
+                PageSize = pageSize,
+                TrangThaiDatCho = trangThai
+            };
+            var result = await _lichTaiNguyenService.LayDanhSachLichDatAsync(searchDTO);
+            return Ok(result);
+        }
     }
 } 

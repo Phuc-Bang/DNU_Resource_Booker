@@ -15,14 +15,11 @@ namespace DNUResourceBooker.API.Services
         Task<ServiceResponse<List<LichTaiNguyenDTO>>> LayLichSuDatChoAsync(int taiNguyenId, DateTime? tuNgay, DateTime? denNgay); // Method mới
         Task<ServiceResponse<Dictionary<string, object>>> LayThongKeTaiNguyenAsync(int taiNguyenId); // Method mới
         Task<ServiceResponse<List<dynamic>>> LayLichDatCuaTaiNguyenAsync(int taiNguyenId); // Method mới
-    }
-
-    public class LoaiTaiNguyenDTO
-    {
-        public int LoaiTaiNguyenId { get; set; }
-        public string TenLoai { get; set; } = string.Empty;
-        public string? MoTa { get; set; }
-        public string? Icon { get; set; }
-        public bool TrangThaiHoatDong { get; set; }
+        
+        // Thống kê tổng quan
+        Task<int> DemTongTaiNguyenAsync();
+        Task<int> DemTaiNguyenKhaDungAsync();
+        Task<double> TinhTyLeKhaDungAsync();
+        Task<int> DemTaiNguyenTheoLoaiAsync(int loaiTaiNguyenId);
     }
 } 

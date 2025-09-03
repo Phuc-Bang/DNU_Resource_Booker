@@ -5,8 +5,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
-using System.IdentityModel.Tokens.Jwt; // Thêm using này
-using System.Linq; // Thêm using này
+using System.IdentityModel.Tokens.Jwt; 
+using System.Linq; 
 
 namespace DNUResourceBooker.Web.Controllers
 {

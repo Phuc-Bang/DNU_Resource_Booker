@@ -3,203 +3,265 @@
     ViewData["Title"] = "Trang chủ";
 }
 
-<div class="max-w-7xl mx-auto fade-in">
-    <div class="mb-8">
-        <h1 class="text-2xl md:text-3xl font-bold text-dnuBlue mb-2 flex items-center gap-2">
-            <i class="fas fa-home mr-2"></i> Bảng điều khiển
+<!-- Hero Section -->
+<div class="bg-gradient-to-r from-dnuBlue to-dnuLightBlue text-white py-16 mb-12 rounded-2xl">
+    <div class="text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
+            DNU Resource Booker
         </h1>
-        <p class="text-gray-600">Quản lý và đặt chỗ tài nguyên một cách dễ dàng và hiệu quả</p>
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
-            <div>
-                <h3 class="font-bold text-lg mb-2">Tìm kiếm tài nguyên</h3>
-                <p class="text-gray-600 mb-4">Tìm và đặt chỗ tài nguyên sẵn có</p>
-                <a asp-controller="TaiNguyen" asp-action="Index" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
-                    <i class="fas fa-search mr-2"></i>Tìm kiếm
-                </a>
-            </div>
-            <div class="text-dnuLightBlue text-4xl">
-                <i class="fas fa-search"></i>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
-            <div>
-                <h3 class="font-bold text-lg mb-2">Lượt đặt của bạn</h3>
-                <p class="text-gray-600 mb-4">Quản lý các lượt đặt đang chờ và đã đặt</p>
-                <a asp-controller="DatCho" asp-action="LichSu" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
-                    <i class="fas fa-calendar-alt mr-2"></i>Xem lịch
-                </a>
-            </div>
-            <div class="text-dnuLightBlue text-4xl">
-                <i class="fas fa-calendar-alt"></i>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
-            <div>
-                <h3 class="font-bold text-lg mb-2">Hỗ trợ & FAQ</h3>
-                <p class="text-gray-600 mb-4">Hướng dẫn sử dụng hệ thống</p>
-                <a asp-controller="Home" asp-action="FAQ" class="bg-dnuBlue text-white px-4 py-2 rounded-lg hover:bg-dnuLightBlue transition-colors">
-                    <i class="fas fa-question-circle mr-2"></i>Truy cập
-                </a>
-            </div>
-            <div class="text-dnuLightBlue text-4xl">
-                <i class="fas fa-question-circle"></i>
-            </div>
-        </div>
-    </div>
-
-    <!-- Recent Bookings -->
-    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
-        <h3 class="font-bold text-lg mb-4 text-dnuBlue">Lượt đặt gần đây</h3>
-        <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="bg-dnuGray">
-                        <th class="p-3 text-left">Tài nguyên</th>
-                        <th class="p-3 text-left">Thời gian</th>
-                        <th class="p-3 text-left">Mục đích</th>
-                        <th class="p-3 text-left">Trạng thái</th>
-                        <th class="p-3 text-left">Hành động</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (ViewBag.DatChoGanDay != null && ((IEnumerable<dynamic>)ViewBag.DatChoGanDay).Any())
-                    {
-                        @foreach (var datCho in (IEnumerable<dynamic>)ViewBag.DatChoGanDay)
-                        {
-                            var statusClass = datCho.TrangThaiDatCho switch
-                            {
-                                "Đã xác nhận" => "status-approved px-2 py-1 rounded-full",
-                                "Chờ phê duyệt" => "status-pending px-2 py-1 rounded-full",
-                                "Đã hủy" => "status-cancelled px-2 py-1 rounded-full",
-                                _ => "status-default px-2 py-1 rounded-full"
-                            };
-                            <tr class="border-b">
-                                <td class="p-3">@datCho.TenTaiNguyen</td>
-                                <td class="p-3">@datCho.ThoiGianBatDau.ToString("dd/MM/yyyy")<br>@datCho.ThoiGianBatDau.ToString("HH:mm") - @datCho.ThoiGianKetThuc.ToString("HH:mm")</td>
-                                <td class="p-3">@datCho.MucDichSuDung</td>
-                                <td class="p-3"><span class="@statusClass">@datCho.TrangThaiDatCho</span></td>
-                                <td class="p-3">
-                                    <a asp-controller="DatCho" asp-action="ChiTiet" asp-route-id="@datCho.LichTaiNguyenId" class="text-dnuLightBlue hover:text-dnuBlue mr-2">
-                                        <i class="fas fa-info-circle"></i>
-                                    </a>
-                                    @if (datCho.TrangThaiDatCho == "Chờ phê duyệt")
-                                    {
-                                        <a asp-controller="DatCho" asp-action="HuyDatCho" asp-route-id="@datCho.LichTaiNguyenId" class="text-red-500 hover:text-red-700" onclick="return confirm('Bạn có chắc muốn hủy lượt đặt này?')">
-                                            <i class="fas fa-times-circle"></i>
-                                        </a>
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr class="border-b">
-                            <td class="p-3" colspan="5" class="text-center text-gray-500">Chưa có lượt đặt nào</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Available Resources -->
-    <div class="bg-white rounded-xl shadow-md p-6">
-        <h3 class="font-bold text-lg mb-4 text-dnuBlue">Tài nguyên phổ biến</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            @if (ViewBag.TaiNguyenPhoBien != null && ((IEnumerable<dynamic>)ViewBag.TaiNguyenPhoBien).Any())
-            {
-                @foreach (var taiNguyen in ((IEnumerable<dynamic>)ViewBag.TaiNguyenPhoBien).Take(3))
-                {
-                    <div class="border rounded-lg p-4 flex items-start card-hover">
-                        <div class="mr-4">
-                            <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">@taiNguyen.TenTaiNguyen</h4>
-                            <p class="text-gray-600 text-sm">Sức chứa: @taiNguyen.SucChua @(taiNguyen.TenLoaiTaiNguyen?.Contains("Phòng") == true ? "người" : "máy")</p>
-                            <p class="@(taiNguyen.TrangThai == "Khả dụng" ? "text-green-600" : "text-red-600")">@taiNguyen.TrangThai</p>
-                            <a asp-controller="TaiNguyen" asp-action="ChiTiet" asp-route-id="@taiNguyen.TaiNguyenId" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
-                                <i class="fas fa-calendar-day mr-1"></i>Xem lịch
-                            </a>
-                        </div>
-                    </div>
-                }
-            }
-            else
-            {
-                <div class="border rounded-lg p-4 flex items-start card-hover">
-                    <div class="mr-4">
-                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
-                    </div>
-                    <div>
-                        <h4 class="font-bold">Phòng A1.201</h4>
-                        <p class="text-gray-600 text-sm">Sức chứa: 50 người</p>
-                        <p class="text-green-600">Khả dụng</p>
-                        <a href="#" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
-                            <i class="fas fa-calendar-day mr-1"></i>Xem lịch
-                        </a>
-                    </div>
-                </div>
-                <div class="border rounded-lg p-4 flex items-start card-hover">
-                    <div class="mr-4">
-                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
-                    </div>
-                    <div>
-                        <h4 class="font-bold">Phòng Lab CNTT</h4>
-                        <p class="text-gray-600 text-sm">Sức chứa: 30 máy</p>
-                        <p class="text-green-600">Khả dụng</p>
-                        <a href="#" class="mt-2 text-dnuBlue hover:text-dnuLightBlue text-sm">
-                            <i class="fas fa-calendar-day mr-1"></i>Xem lịch
-                        </a>
-                    </div>
-                </div>
-                <div class="border rounded-lg p-4 flex items-start card-hover">
-                    <div class="mr-4">
-                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16"></div>
-                    </div>
-                    <div>
-                        <h4 class="font-bold">Máy chiếu 103</h4>
-                        <p class="text-gray-600 text-sm">Loại: Máy chiếu HD</p>
-                        <p class="text-red-600">Đang bảo trì</p>
-                        <button class="mt-2 text-blue-500 hover:text-blue-700 text-sm" disabled>
-                            <i class="fas fa-calendar-day mr-1"></i>Không khả dụng
-                        </button>
-                    </div>
-                </div>
-            }
+        <p class="text-xl md:text-2xl mb-8 text-blue-100">
+            Hệ thống đặt phòng và thiết bị trực tuyến cho sinh viên và giảng viên Đại học Đại Nam
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/TaiNguyen" class="bg-dnuGold text-dnuBlue px-8 py-3 rounded-lg font-bold text-lg hover:bg-yellow-500 transition-colors">
+                <i class="fas fa-search mr-2"></i>Tìm kiếm tài nguyên
+            </a>
+            <a href="/DatCho" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-white hover:text-dnuBlue transition-colors">
+                <i class="fas fa-calendar-alt mr-2"></i>Đặt chỗ ngay
+            </a>
         </div>
     </div>
 </div>
 
-<style>
-    .card-hover {
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .card-hover:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    .status-pending {
-        background-color: #fff3cd;
-        color: #856404;
-    }
-    .status-approved {
-        background-color: #d4edda;
-        color: #155724;
-    }
-    .status-rejected {
-        background-color: #f8d7da;
-        color: #721c24;
-    }
-    .status-cancelled {
-        background-color: #e2e3e5;
-        color: #383d41;
-    }
-</style> 
+<!-- Quick Actions -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+        <div>
+            <h3 class="font-bold text-lg mb-2 text-dnuBlue">Tìm kiếm tài nguyên</h3>
+            <p class="text-gray-600 mb-4">Tìm và đặt chỗ tài nguyên sẵn có</p>
+            <a href="/TaiNguyen" class="btn-primary">
+                <i class="fas fa-search mr-2"></i>Tìm kiếm
+            </a>
+        </div>
+        <div class="text-dnuLightBlue text-4xl">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+        <div>
+            <h3 class="font-bold text-lg mb-2 text-dnuBlue">Lượt đặt của bạn</h3>
+            <p class="text-gray-600 mb-4">Quản lý các lượt đặt đang chờ và đã đặt</p>
+            <a href="/DatCho" class="btn-primary">
+                <i class="fas fa-calendar-alt mr-2"></i>Xem lịch
+            </a>
+        </div>
+        <div class="text-dnuLightBlue text-4xl">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between card-hover">
+        <div>
+            <h3 class="font-bold text-lg mb-2 text-dnuBlue">Hỗ trợ & FAQ</h3>
+            <p class="text-gray-600 mb-4">Hướng dẫn sử dụng hệ thống</p>
+            <a href="/Support" class="btn-primary">
+                <i class="fas fa-question-circle mr-2"></i>Truy cập
+            </a>
+        </div>
+        <div class="text-dnuLightBlue text-4xl">
+            <i class="fas fa-question-circle"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="mb-12">
+    <h2 class="text-3xl font-bold text-center mb-12 text-dnuBlue">Tính năng nổi bật</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center">
+            <div class="bg-dnuBlue text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-clock text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Đặt chỗ 24/7</h3>
+            <p class="text-gray-600">Đặt chỗ mọi lúc, mọi nơi với giao diện thân thiện</p>
+        </div>
+        
+        <div class="text-center">
+            <div class="bg-dnuBlue text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-mobile-alt text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Responsive Design</h3>
+            <p class="text-gray-600">Tương thích với mọi thiết bị di động và máy tính</p>
+        </div>
+        
+        <div class="text-center">
+            <div class="bg-dnuBlue text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-shield-alt text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Bảo mật cao</h3>
+            <p class="text-gray-600">Hệ thống bảo mật JWT và xác thực email</p>
+        </div>
+        
+        <div class="text-center">
+            <div class="bg-dnuBlue text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-chart-line text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Thống kê chi tiết</h3>
+            <p class="text-gray-600">Báo cáo và thống kê sử dụng tài nguyên</p>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div class="mb-12">
+    <h2 class="text-3xl font-bold text-center mb-12 text-dnuBlue">Cách sử dụng</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+            <div class="bg-dnuGold text-dnuBlue w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">1</div>
+            <h3 class="font-bold text-lg mb-2">Tìm kiếm tài nguyên</h3>
+            <p class="text-gray-600">Tìm kiếm phòng học, phòng họp, thiết bị theo nhu cầu</p>
+        </div>
+        
+        <div class="text-center">
+            <div class="bg-dnuGold text-dnuBlue w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">2</div>
+            <h3 class="font-bold text-lg mb-2">Chọn thời gian</h3>
+            <p class="text-gray-600">Chọn ngày và khung giờ phù hợp với lịch của bạn</p>
+        </div>
+        
+        <div class="text-center">
+            <div class="bg-dnuGold text-dnuBlue w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">3</div>
+            <h3 class="font-bold text-lg mb-2">Xác nhận đặt chỗ</h3>
+            <p class="text-gray-600">Xác nhận thông tin và hoàn tất đặt chỗ</p>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="bg-white rounded-xl shadow-md p-8 mb-12">
+    <h2 class="text-3xl font-bold text-center mb-8 text-dnuBlue">Thống kê hệ thống</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="text-center">
+            <div class="text-3xl font-bold text-dnuBlue mb-2" id="totalUsers">-</div>
+            <p class="text-gray-600">Người dùng</p>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-dnuBlue mb-2" id="totalResources">-</div>
+            <p class="text-gray-600">Tài nguyên</p>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-dnuBlue mb-2" id="totalBookings">-</div>
+            <p class="text-gray-600">Lượt đặt</p>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-dnuBlue mb-2" id="successRate">-</div>
+            <p class="text-gray-600">Tỷ lệ thành công</p>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Resources -->
+<div class="mb-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-dnuBlue">Tài nguyên phổ biến</h2>
+        <a href="/TaiNguyen" class="text-dnuLightBlue hover:text-dnuBlue font-medium">
+            Xem tất cả <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="recentResources">
+        <!-- Resources will be loaded here -->
+        <div class="text-center py-8">
+            <div class="spinner mx-auto"></div>
+            <p class="text-gray-500 mt-2">Đang tải...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="bg-gradient-to-r from-dnuBlue to-dnuLightBlue text-white py-16 rounded-2xl text-center">
+    <h2 class="text-3xl font-bold mb-4">Sẵn sàng bắt đầu?</h2>
+    <p class="text-xl mb-8 text-blue-100">Tham gia hệ thống đặt tài nguyên DNU ngay hôm nay</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/DatCho" class="bg-dnuGold text-dnuBlue px-8 py-3 rounded-lg font-bold text-lg hover:bg-yellow-500 transition-colors">
+                <i class="fas fa-calendar-plus mr-2"></i>Đặt chỗ ngay
+            </a>
+        }
+        else
+        {
+            <a href="/Auth/Login" class="bg-dnuGold text-dnuBlue px-8 py-3 rounded-lg font-bold text-lg hover:bg-yellow-500 transition-colors">
+                <i class="fas fa-sign-in-alt mr-2"></i>Đăng nhập
+            </a>
+            <a href="/Auth/Register" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-white hover:text-dnuBlue transition-colors">
+                <i class="fas fa-user-plus mr-2"></i>Đăng ký
+            </a>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load statistics and recent resources
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatistics();
+            loadRecentResources();
+        });
+
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/Admin/dashboard/stats');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.ThanhCong) {
+                        document.getElementById('totalUsers').textContent = data.DuLieu.TongNguoiDung || 0;
+                        document.getElementById('totalResources').textContent = data.DuLieu.TongTaiNguyen || 0;
+                        document.getElementById('totalBookings').textContent = data.DuLieu.DatChoHomNay || 0;
+                        document.getElementById('successRate').textContent = (data.DuLieu.TyLeDatChoThanhCong || 0) + '%';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        async function loadRecentResources() {
+            try {
+                const response = await fetch('/api/TaiNguyen/phobien');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.ThanhCong && data.DuLieu) {
+                        displayRecentResources(data.DuLieu);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading recent resources:', error);
+                document.getElementById('recentResources').innerHTML = 
+                    '<div class="text-center py-8 text-gray-500">Không thể tải dữ liệu</div>';
+            }
+        }
+
+        function displayRecentResources(resources) {
+            const container = document.getElementById('recentResources');
+            if (resources.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500">Không có tài nguyên nào</div>';
+                return;
+            }
+
+            const html = resources.slice(0, 6).map(resource => `
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-dnuBlue text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-building text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-dnuBlue">${resource.tenTaiNguyen}</h3>
+                            <p class="text-gray-600 text-sm">${resource.tenLoaiTaiNguyen || 'Không xác định'}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">${resource.moTa || 'Không có mô tả'}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="badge ${resource.khaDung ? 'badge-approved' : 'badge-rejected'}">
+                            ${resource.khaDung ? 'Khả dụng' : 'Không khả dụng'}
+                        </span>
+                        <a href="/TaiNguyen/ChiTiet/${resource.taiNguyenId}" class="btn-primary text-sm">
+                            <i class="fas fa-eye mr-1"></i>Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = html;
+        }
+    </script>
+} 

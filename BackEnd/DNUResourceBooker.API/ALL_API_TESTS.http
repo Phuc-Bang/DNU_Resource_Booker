@@ -172,6 +172,33 @@ GET http://localhost:5287/api/DatCho/gan-day
 Authorization: Bearer {{token}}
 
 
+### ADMIN CONTROLLER
+
+### Dashboard Statistics
+GET http://localhost:5287/api/Admin/dashboard/stats
+Authorization: Bearer {{admin_token}}
+
+### System Settings
+GET http://localhost:5287/api/Admin/settings
+Authorization: Bearer {{admin_token}}
+
+### Thống kê chi tiết theo loại tài nguyên
+GET http://localhost:5287/api/Admin/statistics/resources-by-category
+Authorization: Bearer {{admin_token}}
+
+### Thống kê đặt chỗ theo ngày
+GET http://localhost:5287/api/Admin/statistics/bookings-by-date?fromDate=2024-01-01&toDate=2024-12-31
+Authorization: Bearer {{admin_token}}
+
+### Thống kê người dùng mới
+GET http://localhost:5287/api/Admin/statistics/new-users?fromDate=2024-01-01&toDate=2024-12-31
+Authorization: Bearer {{admin_token}}
+
+### Thống kê tổng quan
+GET http://localhost:5287/api/Admin/statistics?fromDate=2024-01-01&toDate=2024-12-31
+Authorization: Bearer {{admin_token}}
+
+
 ### Ghi chú:
 # - Thay {{token}} bằng JWT của user, {{admin_token}} bằng JWT của admin.
 # - Điều chỉnh id, dữ liệu mẫu cho phù hợp với dữ liệu thực tế.

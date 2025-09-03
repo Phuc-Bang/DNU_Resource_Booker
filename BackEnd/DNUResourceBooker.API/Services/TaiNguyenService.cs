@@ -25,7 +25,7 @@ namespace DNUResourceBooker.API.Services
             if (!string.IsNullOrEmpty(searchDTO.ViTri))
             {
                 var viTri = searchDTO.ViTri;
-                query = query.Where(x => x.ViTri.Contains(viTri));
+                query = query.Where(x => x.ViTri != null && x.ViTri.Contains(viTri));
             }
             if (searchDTO.LoaiTaiNguyenId.HasValue)
             {
@@ -306,6 +306,63 @@ namespace DNUResourceBooker.API.Services
                     MoTaLoai = x.LoaiTaiNguyen != null ? x.LoaiTaiNguyen.MoTa : null
                 }).ToListAsync();
             return ServiceResponse<List<TaiNguyenDTO>>.ThanhCongResponse(list);
+        }
+
+        // Thống kê tổng quan
+        public async Task<int> DemTongTaiNguyenAsync()
+        {
+            try
+            {
+                return await _context.TaiNguyens.CountAsync();
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        public async Task<int> DemTaiNguyenKhaDungAsync()
+        {
+            try
+            {
+                return await _context.TaiNguyens
+                    .CountAsync(t => t.KhaDung && !t.DangBaoTri);
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        public async Task<double> TinhTyLeKhaDungAsync()
+        {
+            try
+            {
+                var tongTaiNguyen = await _context.TaiNguyens.CountAsync();
+                if (tongTaiNguyen == 0) return 0.0;
+
+                var taiNguyenKhaDung = await _context.TaiNguyens
+                    .CountAsync(t => t.KhaDung && !t.DangBaoTri);
+
+                return Math.Round((double)taiNguyenKhaDung / tongTaiNguyen * 100, 2);
+            }
+            catch (Exception)
+            {
+                return 0.0;
+            }
+        }
+
+        public async Task<int> DemTaiNguyenTheoLoaiAsync(int loaiTaiNguyenId)
+        {
+            try
+            {
+                return await _context.TaiNguyens
+                    .CountAsync(t => t.LoaiTaiNguyenId == loaiTaiNguyenId);
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
         }
     }
 } 

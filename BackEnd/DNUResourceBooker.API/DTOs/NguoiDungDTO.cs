@@ -84,12 +84,4 @@ namespace DNUResourceBooker.API.DTOs
         public int AdminUsers { get; set; }
         public int RegularUsers { get; set; }
     }
-
-    public class VaiTroDTO
-    {
-        public int VaiTroId { get; set; }
-        public string TenVaiTro { get; set; } = string.Empty;
-        public string? MoTa { get; set; }
-        public int SoLuongNguoiDung { get; set; }
-    }
 } 

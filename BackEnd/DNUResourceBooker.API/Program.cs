@@ -26,6 +26,19 @@ builder.Services.AddCors(options =>
 builder.Services.AddDbContext<DNUContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Đăng ký các service vào DI container
+builder.Services.AddScoped<ITaiNguyenService, TaiNguyenService>();
+builder.Services.AddScoped<INguoiDungService, NguoiDungService>();
+builder.Services.AddScoped<ISystemSettingsService, SystemSettingsService>();
+builder.Services.AddScoped<IDatChoService, DatChoService>();
+
+// Log để debug
+Console.WriteLine("Đã đăng ký các service:");
+Console.WriteLine("- ITaiNguyenService -> TaiNguyenService");
+Console.WriteLine("- INguoiDungService -> NguoiDungService");
+Console.WriteLine("- ISystemSettingsService -> SystemSettingsService");
+Console.WriteLine("- IDatChoService -> DatChoService");
+
 // Cau hinh JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 var secretKey = jwtSettings["SecretKey"] ?? "DefaultSecretKeyForDevelopment";
@@ -51,8 +64,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 // Dang ky cac Service
-builder.Services.AddScoped<INguoiDungService, NguoiDungService>();
-builder.Services.AddScoped<ITaiNguyenService, TaiNguyenService>();
 builder.Services.AddScoped<ILichTaiNguyenService, LichTaiNguyenService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IEmailService, EmailService>();

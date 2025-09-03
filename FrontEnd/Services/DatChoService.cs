@@ -42,14 +42,45 @@ namespace DNUResourceBooker.Web.Services
                     _logger.LogWarning("[DatChoService] Không có token trong session");
                     return new List<DatChoModel>();
                 }
-                var response = await _httpClient.GetAsync("/api/DatCho");
+                var response = await _httpClient.GetAsync("/api/datcho");
                 _logger.LogInformation("[DatChoService] Response: {StatusCode}", response.StatusCode);
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
-                    _logger.LogDebug("[DatChoService] Nội dung: {Content}", content);
-                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<DatChoModel>>>(content);
-                    return wrapper?.DuLieu ?? new List<DatChoModel>();
+                    _logger.LogInformation("[DatChoService] API Response: {Content}", content);
+                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<dynamic>>>(content);
+                    if (wrapper?.DuLieu != null)
+                    {
+                        _logger.LogInformation("[DatChoService] Số lượng items từ API: {Count}", wrapper.DuLieu.Count);
+                        if (wrapper.DuLieu.Any())
+                        {
+                            var firstItem = wrapper.DuLieu.First();
+                            _logger.LogInformation("[DatChoService] Item đầu tiên: {Item}", (string)JsonConvert.SerializeObject(firstItem));
+                        }
+                        return wrapper.DuLieu.Select(item => new DatChoModel
+                        {
+                            Id = (int?)item.LichTaiNguyenId ?? 0,
+                            LichTaiNguyenId = (int?)item.LichTaiNguyenId ?? 0,
+                            NguoiDungId = (int?)item.NguoiDungId ?? 0,
+                            TaiNguyenId = (int?)item.TaiNguyenId ?? 0,
+                            ThoiGianBatDau = (DateTime?)item.ThoiGianBatDau ?? DateTime.MinValue,
+                            ThoiGianKetThuc = (DateTime?)item.ThoiGianKetThuc ?? DateTime.MinValue,
+                            MucDichSuDung = (string?)item.MucDichSuDung ?? "",
+                            GhiChu = (string?)item.GhiChu ?? "",
+                            TrangThai = (string?)item.TrangThaiDatCho ?? "Pending",
+                            TrangThaiDatCho = (string?)item.TrangThaiDatCho ?? "Pending",
+                            NgayTao = (DateTime?)item.NgayTao ?? DateTime.MinValue,
+                            NgayDuyet = (DateTime?)item.NgayDuyet,
+                            LyDoTuChoi = (string?)item.LyDoTuChoi,
+                            HoTenNguoiDat = (string?)item.HoTenNguoiDat ?? "",
+                            EmailNguoiDat = (string?)item.EmailNguoiDat ?? "",
+                            TenTaiNguyen = (string?)item.TenTaiNguyen ?? "",
+                            ViTriTaiNguyen = (string?)item.ViTriTaiNguyen ?? "",
+                            TenLoaiTaiNguyen = (string?)item.TenLoaiTaiNguyen ?? "",
+                            HoTenNguoiDuyet = (string?)item.HoTenNguoiDuyet
+                        }).ToList();
+                    }
+                    return new List<DatChoModel>();
                 }
                 return new List<DatChoModel>();
             }
@@ -75,9 +106,35 @@ namespace DNUResourceBooker.Web.Services
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
-                    _logger.LogDebug("[DatChoService] Nội dung: {Content}", content);
+                    _logger.LogInformation("[DatChoService] API Response: {Content}", content);
                     // API trả về trực tiếp list cho endpoint này
-                    return JsonConvert.DeserializeObject<List<DatChoModel>>(content) ?? new List<DatChoModel>();
+                    var data = JsonConvert.DeserializeObject<List<dynamic>>(content);
+                    if (data != null)
+                    {
+                        return data.Select(item => new DatChoModel
+                        {
+                            Id = (int?)item.LichTaiNguyenId ?? 0,
+                            LichTaiNguyenId = (int?)item.LichTaiNguyenId ?? 0,
+                            NguoiDungId = (int?)item.NguoiDungId ?? 0,
+                            TaiNguyenId = (int?)item.TaiNguyenId ?? 0,
+                            ThoiGianBatDau = (DateTime?)item.ThoiGianBatDau ?? DateTime.MinValue,
+                            ThoiGianKetThuc = (DateTime?)item.ThoiGianKetThuc ?? DateTime.MinValue,
+                            MucDichSuDung = (string?)item.MucDichSuDung ?? "",
+                            GhiChu = (string?)item.GhiChu ?? "",
+                            TrangThai = (string?)item.TrangThaiDatCho ?? "Pending",
+                            TrangThaiDatCho = (string?)item.TrangThaiDatCho ?? "Pending",
+                            NgayTao = (DateTime?)item.NgayTao ?? DateTime.MinValue,
+                            NgayDuyet = (DateTime?)item.NgayDuyet,
+                            LyDoTuChoi = (string?)item.LyDoTuChoi,
+                            HoTenNguoiDat = (string?)item.HoTenNguoiDat ?? "",
+                            EmailNguoiDat = (string?)item.EmailNguoiDat ?? "",
+                            TenTaiNguyen = (string?)item.TenTaiNguyen ?? "",
+                            ViTriTaiNguyen = (string?)item.ViTriTaiNguyen ?? "",
+                            TenLoaiTaiNguyen = (string?)item.TenLoaiTaiNguyen ?? "",
+                            HoTenNguoiDuyet = (string?)item.HoTenNguoiDuyet
+                        }).ToList();
+                    }
+                    return new List<DatChoModel>();
                 }
                 return new List<DatChoModel>();
             }
@@ -103,9 +160,34 @@ namespace DNUResourceBooker.Web.Services
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
-                    _logger.LogDebug("[DatChoService] Nội dung: {Content}", content);
-                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<DatChoModel>>(content);
-                    return wrapper?.DuLieu;
+                    _logger.LogInformation("[DatChoService] API Response: {Content}", content);
+                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<dynamic>>(content);
+                    if (wrapper?.DuLieu != null)
+                    {
+                        var item = wrapper.DuLieu;
+                        return new DatChoModel
+                        {
+                            Id = (int?)item.LichTaiNguyenId ?? 0,
+                            LichTaiNguyenId = (int?)item.LichTaiNguyenId ?? 0,
+                            NguoiDungId = (int?)item.NguoiDungId ?? 0,
+                            TaiNguyenId = (int?)item.TaiNguyenId ?? 0,
+                            ThoiGianBatDau = (DateTime?)item.ThoiGianBatDau ?? DateTime.MinValue,
+                            ThoiGianKetThuc = (DateTime?)item.ThoiGianKetThuc ?? DateTime.MinValue,
+                            MucDichSuDung = (string?)item.MucDichSuDung ?? "",
+                            GhiChu = (string?)item.GhiChu ?? "",
+                            TrangThai = (string?)item.TrangThaiDatCho ?? "Pending",
+                            TrangThaiDatCho = (string?)item.TrangThaiDatCho ?? "Pending",
+                            NgayTao = (DateTime?)item.NgayTao ?? DateTime.MinValue,
+                            NgayDuyet = (DateTime?)item.NgayDuyet,
+                            LyDoTuChoi = (string?)item.LyDoTuChoi,
+                            HoTenNguoiDat = (string?)item.HoTenNguoiDat ?? "",
+                            EmailNguoiDat = (string?)item.EmailNguoiDat ?? "",
+                            TenTaiNguyen = (string?)item.TenTaiNguyen ?? "",
+                            ViTriTaiNguyen = (string?)item.ViTriTaiNguyen ?? "",
+                            TenLoaiTaiNguyen = (string?)item.TenLoaiTaiNguyen ?? "",
+                            HoTenNguoiDuyet = (string?)item.HoTenNguoiDuyet
+                        };
+                    }
                 }
                 return null;
             }
@@ -175,9 +257,40 @@ namespace DNUResourceBooker.Web.Services
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
-                    _logger.LogDebug("[DatChoService] Nội dung: {Content}", content);
-                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<DatChoModel>>>(content);
-                    return wrapper?.DuLieu ?? new List<DatChoModel>();
+                    _logger.LogInformation("[DatChoService] API Response: {Content}", content);
+                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<dynamic>>>(content);
+                    if (wrapper?.DuLieu != null)
+                    {
+                        _logger.LogInformation("[DatChoService] Số lượng items từ API: {Count}", wrapper.DuLieu.Count);
+                        if (wrapper.DuLieu.Any())
+                        {
+                            var firstItem = wrapper.DuLieu.First();
+                            _logger.LogInformation("[DatChoService] Item đầu tiên: {Item}", (string)JsonConvert.SerializeObject(firstItem));
+                        }
+                        return wrapper.DuLieu.Select(item => new DatChoModel
+                        {
+                            Id = (int?)item.LichTaiNguyenId ?? 0,
+                            LichTaiNguyenId = (int?)item.LichTaiNguyenId ?? 0,
+                            NguoiDungId = (int?)item.NguoiDungId ?? 0,
+                            TaiNguyenId = (int?)item.TaiNguyenId ?? 0,
+                            ThoiGianBatDau = (DateTime?)item.ThoiGianBatDau ?? DateTime.MinValue,
+                            ThoiGianKetThuc = (DateTime?)item.ThoiGianKetThuc ?? DateTime.MinValue,
+                            MucDichSuDung = (string?)item.MucDichSuDung ?? "",
+                            GhiChu = (string?)item.GhiChu ?? "",
+                            TrangThai = (string?)item.TrangThaiDatCho ?? "Pending",
+                            TrangThaiDatCho = (string?)item.TrangThaiDatCho ?? "Pending",
+                            NgayTao = (DateTime?)item.NgayTao ?? DateTime.MinValue,
+                            NgayDuyet = (DateTime?)item.NgayDuyet,
+                            LyDoTuChoi = (string?)item.LyDoTuChoi,
+                            HoTenNguoiDat = (string?)item.HoTenNguoiDat ?? "",
+                            EmailNguoiDat = (string?)item.EmailNguoiDat ?? "",
+                            TenTaiNguyen = (string?)item.TenTaiNguyen ?? "",
+                            ViTriTaiNguyen = (string?)item.ViTriTaiNguyen ?? "",
+                            TenLoaiTaiNguyen = (string?)item.TenLoaiTaiNguyen ?? "",
+                            HoTenNguoiDuyet = (string?)item.HoTenNguoiDuyet
+                        }).ToList();
+                    }
+                    return new List<DatChoModel>();
                 }
                 return new List<DatChoModel>();
             }
@@ -209,9 +322,40 @@ namespace DNUResourceBooker.Web.Services
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
-                    _logger.LogDebug("[DatChoService] Nội dung: {Content}", content);
-                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<DatChoModel>>>(content);
-                    return wrapper?.DuLieu ?? new List<DatChoModel>();
+                    _logger.LogInformation("[DatChoService] API Response: {Content}", content);
+                    var wrapper = JsonConvert.DeserializeObject<ServiceResponse<List<dynamic>>>(content);
+                    if (wrapper?.DuLieu != null)
+                    {
+                        _logger.LogInformation("[DatChoService] Số lượng items từ API: {Count}", wrapper.DuLieu.Count);
+                        if (wrapper.DuLieu.Any())
+                        {
+                            var firstItem = wrapper.DuLieu.First();
+                            _logger.LogInformation("[DatChoService] Item đầu tiên: {Item}", (string)JsonConvert.SerializeObject(firstItem));
+                        }
+                        return wrapper.DuLieu.Select(item => new DatChoModel
+                        {
+                            Id = (int?)item.LichTaiNguyenId ?? 0,
+                            LichTaiNguyenId = (int?)item.LichTaiNguyenId ?? 0,
+                            NguoiDungId = (int?)item.NguoiDungId ?? 0,
+                            TaiNguyenId = (int?)item.TaiNguyenId ?? 0,
+                            ThoiGianBatDau = (DateTime?)item.ThoiGianBatDau ?? DateTime.MinValue,
+                            ThoiGianKetThuc = (DateTime?)item.ThoiGianKetThuc ?? DateTime.MinValue,
+                            MucDichSuDung = (string?)item.MucDichSuDung ?? "",
+                            GhiChu = (string?)item.GhiChu ?? "",
+                            TrangThai = (string?)item.TrangThaiDatCho ?? "Pending",
+                            TrangThaiDatCho = (string?)item.TrangThaiDatCho ?? "Pending",
+                            NgayTao = (DateTime?)item.NgayTao ?? DateTime.MinValue,
+                            NgayDuyet = (DateTime?)item.NgayDuyet,
+                            LyDoTuChoi = (string?)item.LyDoTuChoi,
+                            HoTenNguoiDat = (string?)item.HoTenNguoiDat ?? "",
+                            EmailNguoiDat = (string?)item.EmailNguoiDat ?? "",
+                            TenTaiNguyen = (string?)item.TenTaiNguyen ?? "",
+                            ViTriTaiNguyen = (string?)item.ViTriTaiNguyen ?? "",
+                            TenLoaiTaiNguyen = (string?)item.TenLoaiTaiNguyen ?? "",
+                            HoTenNguoiDuyet = (string?)item.HoTenNguoiDuyet
+                        }).ToList();
+                    }
+                    return new List<DatChoModel>();
                 }
                 
                 return new List<DatChoModel>();
@@ -234,7 +378,7 @@ namespace DNUResourceBooker.Web.Services
                     return false;
                 }
 
-                var model = new { TrangThaiDatCho = trangThai, LyDoTuChoi = lyDoTuChoi };
+                var model = new { trangThaiDatCho = trangThai, lyDoTuChoi = lyDoTuChoi };
                 var json = JsonConvert.SerializeObject(model);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 

@@ -13,13 +13,15 @@ namespace DNUResourceBooker.Web.Models
         [Display(Name = "Mô tả")]
         public string? MoTa { get; set; }
 
+        [Required(ErrorMessage = "Vị trí là bắt buộc")]
         [StringLength(200, ErrorMessage = "Vị trí không được vượt quá 200 ký tự")]
         [Display(Name = "Vị trí")]
-        public string? ViTri { get; set; }
+        public string ViTri { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Sức chứa là bắt buộc")]
         [Range(1, 1000, ErrorMessage = "Sức chứa phải từ 1 đến 1000")]
         [Display(Name = "Sức chứa")]
-        public int? SucChua { get; set; }
+        public int SucChua { get; set; }
 
         [StringLength(500, ErrorMessage = "Đường dẫn ảnh không được vượt quá 500 ký tự")]
         [Display(Name = "Ảnh minh họa")]

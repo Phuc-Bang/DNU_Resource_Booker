@@ -1,335 +1,291 @@
-// DNU Resource Booker - Main JavaScript File
+// site.js - Common JavaScript functions for DNU Resource Booker
 
-// Global variables
-let currentUser = null;
-let isLoading = false;
+document.addEventListener("DOMContentLoaded", function () {
+  // Initialize mobile menu
+  initMobileMenu();
 
-// Initialize when document is ready
-$(document).ready(function () {
-  initializeApp();
-  setupEventListeners();
-  setupToastNotifications();
+  // Initialize toast notifications
+  initToastNotifications();
+
+  // Initialize smooth scrolling
+  initSmoothScrolling();
+
+  // Initialize form validation
+  initFormValidation();
 });
 
-// Initialize application
-function initializeApp() {
-  console.log("DNU Resource Booker initialized");
+// Mobile menu functionality
+function initMobileMenu() {
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
 
-  // Add fade-in animation to cards
-  $(".card").addClass("fade-in");
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
 
-  // Initialize tooltips
-  var tooltipTriggerList = [].slice.call(
-    document.querySelectorAll('[data-bs-toggle="tooltip"]')
-  );
-  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-    return new bootstrap.Tooltip(tooltipTriggerEl);
-  });
-
-  // Initialize popovers
-  var popoverTriggerList = [].slice.call(
-    document.querySelectorAll('[data-bs-toggle="popover"]')
-  );
-  var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-    return new bootstrap.Popover(popoverTriggerEl);
-  });
+    // Close mobile menu when clicking outside
+    document.addEventListener("click", (e) => {
+      if (
+        mobileMenu &&
+        !mobileMenu.contains(e.target) &&
+        !mobileMenuBtn.contains(e.target)
+      ) {
+        mobileMenu.classList.add("hidden");
+      }
+    });
+  }
 }
 
-// Setup event listeners
-function setupEventListeners() {
-  // Form validation
-  $("form").on("submit", function (e) {
-    if (!validateForm(this)) {
-      e.preventDefault();
-      showToast("Vui lòng kiểm tra lại thông tin nhập vào", "error");
-    }
-  });
+// Toast notification functionality
+function initToastNotifications() {
+  const toast = document.getElementById("toast");
+  const closeToast = document.getElementById("closeToast");
 
-  // Auto-hide alerts
-  $(".alert").delay(5000).fadeOut();
+  if (toast && closeToast) {
+    closeToast.addEventListener("click", () => {
+      toast.classList.add("hidden");
+    });
 
-  // Calendar slot selection
-  $(".calendar-slot").on("click", function () {
-    if ($(this).hasClass("slot-available")) {
-      $(".slot-selected")
-        .removeClass("slot-selected")
-        .addClass("slot-available");
-      $(this).removeClass("slot-available").addClass("slot-selected");
-
-      // Update form fields if they exist
-      const timeSlot = $(this).data("time");
-      if (timeSlot) {
-        $("#startTime").val(timeSlot.start);
-        $("#endTime").val(timeSlot.end);
+    // Auto-hide toast after 5 seconds
+    setTimeout(() => {
+      if (toast && !toast.classList.contains("hidden")) {
+        toast.classList.add("hidden");
       }
-    }
-  });
+    }, 5000);
+  }
+}
 
-  // Search functionality
-  $("#searchForm").on("submit", function (e) {
-    e.preventDefault();
-    performSearch();
-  });
-
-  // Real-time search
-  let searchTimeout;
-  $("#searchInput").on("input", function () {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      performSearch();
-    }, 500);
+// Smooth scrolling for anchor links
+function initSmoothScrolling() {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+    });
   });
 }
 
 // Form validation
+function initFormValidation() {
+  const forms = document.querySelectorAll("form[data-validate]");
+
+  forms.forEach((form) => {
+    form.addEventListener("submit", function (e) {
+      if (!validateForm(this)) {
+        e.preventDefault();
+      }
+    });
+  });
+}
+
+// Validate form fields
 function validateForm(form) {
   let isValid = true;
-  const requiredFields = $(form).find("[required]");
+  const requiredFields = form.querySelectorAll("[required]");
 
-  requiredFields.each(function () {
-    const field = $(this);
-    const value = field.val().trim();
-
-    if (!value) {
-      field.addClass("is-invalid");
+  requiredFields.forEach((field) => {
+    if (!field.value.trim()) {
+      showFieldError(field, "Trường này là bắt buộc");
       isValid = false;
     } else {
-      field.removeClass("is-invalid");
+      clearFieldError(field);
     }
   });
 
   // Email validation
-  const emailField = $(form).find('input[type="email"]');
-  if (emailField.length && emailField.val()) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(emailField.val())) {
-      emailField.addClass("is-invalid");
+  const emailFields = form.querySelectorAll('input[type="email"]');
+  emailFields.forEach((field) => {
+    if (field.value && !isValidEmail(field.value)) {
+      showFieldError(field, "Email không hợp lệ");
       isValid = false;
     }
-  }
-
-  // Password confirmation validation
-  const passwordField = $(form).find('input[name="MatKhau"]');
-  const confirmPasswordField = $(form).find('input[name="XacNhanMatKhau"]');
-
-  if (passwordField.length && confirmPasswordField.length) {
-    if (passwordField.val() !== confirmPasswordField.val()) {
-      confirmPasswordField.addClass("is-invalid");
-      isValid = false;
-    }
-  }
+  });
 
   return isValid;
 }
 
-// Search functionality
-function performSearch() {
-  const searchTerm = $("#searchInput").val();
-  const resourceType = $("#resourceType").val();
-  const capacity = $("#capacity").val();
-  const status = $("#status").val();
+// Show field error
+function showFieldError(field, message) {
+  clearFieldError(field);
 
-  // Show loading
-  showLoading();
+  const errorDiv = document.createElement("div");
+  errorDiv.className = "text-red-600 text-sm mt-1";
+  errorDiv.textContent = message;
 
-  // Make AJAX request
-  $.ajax({
-    url: "/TaiNguyen/Search",
-    method: "GET",
-    data: {
-      tuKhoa: searchTerm,
-      loaiTaiNguyen: resourceType,
-      sucChua: capacity,
-      trangThai: status,
-    },
-    success: function (response) {
-      updateSearchResults(response);
-      hideLoading();
-    },
-    error: function () {
-      showToast("Có lỗi xảy ra khi tìm kiếm", "error");
-      hideLoading();
-    },
-  });
+  field.parentNode.appendChild(errorDiv);
+  field.classList.add("border-red-500");
 }
 
-// Update search results
-function updateSearchResults(data) {
-  const resultsContainer = $("#searchResults");
-
-  if (data.length === 0) {
-    resultsContainer.html(
-      '<div class="text-center text-muted py-4">Không tìm thấy kết quả nào</div>'
-    );
-    return;
+// Clear field error
+function clearFieldError(field) {
+  const errorDiv = field.parentNode.querySelector(".text-red-600");
+  if (errorDiv) {
+    errorDiv.remove();
   }
-
-  let html = "";
-  data.forEach(function (item) {
-    html += `
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h6 class="card-title">${item.ten}</h6>
-                        <p class="card-text small text-muted">${item.moTa}</p>
-                        <p class="card-text">
-                            <i class="fas fa-map-marker-alt me-1"></i>${
-                              item.viTri
-                            }<br>
-                            <i class="fas fa-users me-1"></i>Sức chứa: ${
-                              item.sucChua
-                            }
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge ${
-                              item.khaDung ? "bg-success" : "bg-danger"
-                            }">
-                                ${item.khaDung ? "Khả dụng" : "Không khả dụng"}
-                            </span>
-                            <a href="/TaiNguyen/ChiTiet/${
-                              item.id
-                            }" class="btn btn-sm btn-outline-primary">
-                                <i class="fas fa-calendar-day me-1"></i>Xem lịch
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-  });
-
-  resultsContainer.html(html);
+  field.classList.remove("border-red-500");
 }
 
-// Booking functionality
-function submitBooking() {
-  const formData = {
-    taiNguyenId: $("#taiNguyenId").val(),
-    ngaySuDung: $("#ngaySuDung").val(),
-    thoiGianBatDau: $("#thoiGianBatDau").val(),
-    thoiGianKetThuc: $("#thoiGianKetThuc").val(),
-    mucDichSuDung: $("#mucDichSuDung").val(),
-    ghiChu: $("#ghiChu").val(),
+// Email validation
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+// Show toast notification
+function showToast(message, type = "success") {
+  const toast = document.getElementById("toast");
+  if (toast) {
+    const toastMessage = document.getElementById("toastMessage");
+    if (toastMessage) {
+      toastMessage.textContent = message;
+    }
+
+    // Update toast classes based on type
+    toast.className = `fixed right-4 top-20 z-50 transition-all duration-300 px-4 py-2 rounded-lg shadow-lg`;
+
+    switch (type) {
+      case "success":
+        toast.classList.add("bg-green-500", "text-white");
+        break;
+      case "error":
+        toast.classList.add("bg-red-500", "text-white");
+        break;
+      case "warning":
+        toast.classList.add("bg-yellow-500", "text-white");
+        break;
+      default:
+        toast.classList.add("bg-blue-500", "text-white");
+    }
+
+    toast.classList.remove("hidden");
+
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 5000);
+  }
+}
+
+// Show loading spinner
+function showLoading(element) {
+  if (element) {
+    element.innerHTML = '<div class="spinner"></div>';
+    element.disabled = true;
+  }
+}
+
+// Hide loading spinner
+function hideLoading(element, originalText) {
+  if (element) {
+    element.innerHTML = originalText || "Submit";
+    element.disabled = false;
+  }
+}
+
+// Format date for display
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("vi-VN", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+// Format currency
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+  }).format(amount);
+}
+
+// Debounce function for search inputs
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
   };
-
-  if (!validateBookingForm(formData)) {
-    showToast("Vui lòng điền đầy đủ thông tin", "error");
-    return;
-  }
-
-  showLoading();
-
-  $.ajax({
-    url: "/DatCho/TaoDatCho",
-    method: "POST",
-    data: formData,
-    success: function (response) {
-      if (response.success) {
-        showToast("Đặt chỗ thành công!", "success");
-        setTimeout(() => {
-          window.location.href = "/DatCho/LichSu";
-        }, 2000);
-      } else {
-        showToast(response.message || "Đặt chỗ thất bại", "error");
-      }
-      hideLoading();
-    },
-    error: function () {
-      showToast("Có lỗi xảy ra khi đặt chỗ", "error");
-      hideLoading();
-    },
-  });
 }
 
-// Validate booking form
-function validateBookingForm(data) {
-  return (
-    data.taiNguyenId &&
-    data.ngaySuDung &&
-    data.thoiGianBatDau &&
-    data.thoiGianKetThuc &&
-    data.mucDichSuDung
-  );
+// Confirm action
+function confirmAction(
+  message = "Bạn có chắc chắn muốn thực hiện hành động này?"
+) {
+  return confirm(message);
 }
 
-// Loading indicators
-function showLoading() {
-  isLoading = true;
-  $("body").append(
-    '<div id="loadingOverlay" class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex align-items-center justify-content-center" style="z-index: 9999;"><div class="spinner-border text-light" role="status"><span class="visually-hidden">Loading...</span></div></div>'
-  );
+// Get URL parameters
+function getUrlParameter(name) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(name);
 }
 
-function hideLoading() {
-  isLoading = false;
-  $("#loadingOverlay").remove();
+// Set URL parameter
+function setUrlParameter(name, value) {
+  const url = new URL(window.location);
+  url.searchParams.set(name, value);
+  window.history.pushState({}, "", url);
 }
 
-// Toast notifications
-function setupToastNotifications() {
-  // Create toast container if it doesn't exist
-  if ($("#toastContainer").length === 0) {
-    $("body").append(
-      '<div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>'
-    );
+// Remove URL parameter
+function removeUrlParameter(name) {
+  const url = new URL(window.location);
+  url.searchParams.delete(name);
+  window.history.pushState({}, "", url);
+}
+
+// Copy to clipboard
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        showToast("Đã sao chép vào clipboard", "success");
+      })
+      .catch(() => {
+        showToast("Không thể sao chép", "error");
+      });
+  } else {
+    // Fallback for older browsers
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand("copy");
+      showToast("Đã sao chép vào clipboard", "success");
+    } catch (err) {
+      showToast("Không thể sao chép", "error");
+    }
+    document.body.removeChild(textArea);
   }
 }
 
-function showToast(message, type = "info") {
-  const toastId = "toast-" + Date.now();
-  const bgClass =
-    type === "success"
-      ? "bg-success"
-      : type === "error"
-      ? "bg-danger"
-      : type === "warning"
-      ? "bg-warning"
-      : "bg-info";
-
-  const toastHtml = `
-        <div id="${toastId}" class="toast align-items-center text-white ${bgClass} border-0" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body">
-                    ${message}
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    `;
-
-  $("#toastContainer").append(toastHtml);
-
-  const toast = new bootstrap.Toast(document.getElementById(toastId));
-  toast.show();
-
-  // Auto remove after 5 seconds
-  setTimeout(() => {
-    $(`#${toastId}`).remove();
-  }, 5000);
-}
-
-// Utility functions
-function formatDate(date) {
-  return new Date(date).toLocaleDateString("vi-VN");
-}
-
-function formatTime(time) {
-  return time.substring(0, 5);
-}
-
-function formatDateTime(dateTime) {
-  const date = new Date(dateTime);
-  return date.toLocaleString("vi-VN");
-}
-
-// Export functions for global use
-window.DNUResourceBooker = {
+// Export functions to global scope
+window.DNUUtils = {
   showToast,
   showLoading,
   hideLoading,
-  submitBooking,
-  performSearch,
   formatDate,
-  formatTime,
-  formatDateTime,
+  formatCurrency,
+  debounce,
+  confirmAction,
+  getUrlParameter,
+  setUrlParameter,
+  removeUrlParameter,
+  copyToClipboard,
 };

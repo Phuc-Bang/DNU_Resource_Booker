@@ -15,6 +15,7 @@ namespace DNUResourceBooker.API.Data
         public DbSet<LoaiTaiNguyen> LoaiTaiNguyens { get; set; }
         public DbSet<TaiNguyen> TaiNguyens { get; set; }
         public DbSet<LichTaiNguyen> LichTaiNguyens { get; set; }
+        public DbSet<SystemSettings> SystemSettings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -103,6 +104,19 @@ namespace DNUResourceBooker.API.Data
                 new VaiTro { VaiTroId = 1, TenVaiTro = "Admin", MoTa = "Quan tri vien he thong" },
                 new VaiTro { VaiTroId = 2, TenVaiTro = "User", MoTa = "Nguoi dung thong thuong" }
             );
+
+            // Cau hinh cho bang SystemSettings
+            modelBuilder.Entity<SystemSettings>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Key).IsRequired().HasMaxLength(100);
+                entity.Property(e => e.Value).IsRequired();
+                entity.Property(e => e.Description).HasMaxLength(200);
+                entity.Property(e => e.Category).HasMaxLength(50);
+                entity.Property(e => e.NguoiCapNhat).HasMaxLength(100);
+                entity.HasIndex(e => e.Key).IsUnique();
+                entity.HasIndex(e => e.Category);
+            });
 
             // Seed data cho LoaiTaiNguyen
             modelBuilder.Entity<LoaiTaiNguyen>().HasData(

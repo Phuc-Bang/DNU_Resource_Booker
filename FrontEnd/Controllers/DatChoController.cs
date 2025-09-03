@@ -206,14 +206,23 @@ namespace DNUResourceBooker.Web.Controllers
         {
             _logger.LogInformation("[DatChoController] GET Admin, page={Page}, trangThai={TrangThai}", page, trangThai);
             var datCho = await _datChoService.LayTatCaDatChoAsync(page, trangThai);
+            
+            // Debug logging
+            _logger.LogInformation("[DatChoController] Số lượng đặt chỗ nhận được: {Count}", datCho?.Count ?? 0);
+            if (datCho != null && datCho.Any())
+            {
+                _logger.LogInformation("[DatChoController] Đặt chỗ đầu tiên: ID={Id}, TrangThai={TrangThai}, NguoiDat={NguoiDat}", 
+                    datCho.First().LichTaiNguyenId, datCho.First().TrangThaiDatCho, datCho.First().HoTenNguoiDat);
+            }
+            
             ViewBag.DatChoList = datCho;
             ViewBag.TrangThai = trangThai;
             
             // Tính toán thống kê
-            ViewBag.ChoDuyet = datCho.Count(x => x.TrangThaiDatCho == "Pending");
-            ViewBag.DaDuyet = datCho.Count(x => x.TrangThaiDatCho == "Approved");
-            ViewBag.TuChoi = datCho.Count(x => x.TrangThaiDatCho == "CancelledByAdmin");
-            ViewBag.HomNay = datCho.Count(x => x.NgayTao.Date == DateTime.Today);
+            ViewBag.ChoDuyet = datCho?.Count(x => x.TrangThaiDatCho == "Pending") ?? 0;
+            ViewBag.DaDuyet = datCho?.Count(x => x.TrangThaiDatCho == "Approved") ?? 0;
+            ViewBag.TuChoi = datCho?.Count(x => x.TrangThaiDatCho == "CancelledByAdmin") ?? 0;
+            ViewBag.HomNay = datCho?.Count(x => x.NgayTao.Date == DateTime.Today) ?? 0;
             
             return View();
         }

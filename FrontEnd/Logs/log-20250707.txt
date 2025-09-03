@@ -6401,3 +6401,9 @@ Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: 'DNUResourceBooker.Web.Mo
 [2025-07-07 12:42:11] [12:42:11 7/7/2025] Danh sách người dùng:: []
 [2025-07-07 12:42:11] [12:42:11 7/7/2025] Số trang:: "1"
 [2025-07-07 13:02:26] [13:02:26 7/7/2025] [Admin] Settings loaded: {"NguoiDung":"null"}
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] Danh sách người dùng:: []
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] Tổng người dùng:: "0"
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] Vai trò:: [{"vaiTroId":1,"tenVaiTro":"Admin","moTa":"Quan tri vien he thong","soLuongNguoiDung":2},{"vaiTroId":2,"tenVaiTro":"User","moTa":"Nguoi dung thong thuong","soLuongNguoiDung":4}]
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] [Admin] Users loaded
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] Trang hiện tại:: "1"
+[2025-07-07 14:57:23] [14:57:23 7/7/2025] Số trang:: "1"

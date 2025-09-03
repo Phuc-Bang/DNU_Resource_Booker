@@ -16,7 +16,7 @@ namespace DNUResourceBooker.API.Services
         // Lay danh sach lich dat theo dieu kien tim kiem
         public async Task<ServiceResponse<List<LichTaiNguyenDTO>>> LayDanhSachLichDatAsync(LichTaiNguyenSearchDTO searchDTO)
         {
-            var query = _context.LichTaiNguyens.Include(x => x.NguoiDung).Include(x => x.TaiNguyen).ThenInclude(t => t.LoaiTaiNguyen).AsQueryable();
+            var query = _context.LichTaiNguyens.Include(x => x.NguoiDung).Include(x => x.TaiNguyen).ThenInclude(t => t.LoaiTaiNguyen).Include(x => x.NguoiDuyet).AsQueryable();
             if (searchDTO.NguoiDungId.HasValue)
                 query = query.Where(x => x.NguoiDungId == searchDTO.NguoiDungId);
             if (searchDTO.TaiNguyenId.HasValue)
@@ -48,6 +48,15 @@ namespace DNUResourceBooker.API.Services
                     TenLoaiTaiNguyen = x.TaiNguyen.LoaiTaiNguyen.TenLoai,
                     HoTenNguoiDuyet = x.NguoiDuyet != null ? x.NguoiDuyet.HoTen : null
                 }).ToListAsync();
+            
+            // Debug logging
+            Console.WriteLine($"[LichTaiNguyenService] LayDanhSachLichDatAsync - Số lượng kết quả: {list.Count}");
+            if (list.Any())
+            {
+                var first = list.First();
+                Console.WriteLine($"[LichTaiNguyenService] Item đầu tiên: ID={first.LichTaiNguyenId}, NguoiDat={first.HoTenNguoiDat}, TaiNguyen={first.TenTaiNguyen}, TrangThai={first.TrangThaiDatCho}");
+            }
+            
             return ServiceResponse<List<LichTaiNguyenDTO>>.ThanhCongResponse(list);
         }
 

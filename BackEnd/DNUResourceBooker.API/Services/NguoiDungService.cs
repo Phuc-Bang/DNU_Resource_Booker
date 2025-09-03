@@ -374,8 +374,8 @@ namespace DNUResourceBooker.API.Services
                     query = query.Where(u => 
                         u.HoTen.Contains(searchDTO.SearchTerm) ||
                         u.Email.Contains(searchDTO.SearchTerm) ||
-                        u.MaSinhVien.Contains(searchDTO.SearchTerm) ||
-                        u.Khoa.Contains(searchDTO.SearchTerm));
+                        (u.MaSinhVien != null && u.MaSinhVien.Contains(searchDTO.SearchTerm)) ||
+                        (u.Khoa != null && u.Khoa.Contains(searchDTO.SearchTerm)));
                 }
 
                 if (searchDTO.VaiTroId.HasValue)
@@ -697,6 +697,45 @@ namespace DNUResourceBooker.API.Services
             catch (Exception ex)
             {
                 return ServiceResponse<List<VaiTroDTO>>.LoiResponse($"Loi khi lay danh sach vai tro: {ex.Message}");
+            }
+        }
+
+        // Thống kê tổng quan
+        public async Task<int> DemTongNguoiDungAsync()
+        {
+            try
+            {
+                return await _context.NguoiDungs.CountAsync();
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        public async Task<int> DemNguoiDungMoiAsync(DateTime tuNgay, DateTime denNgay)
+        {
+            try
+            {
+                return await _context.NguoiDungs
+                    .CountAsync(u => u.NgayTao >= tuNgay && u.NgayTao <= denNgay);
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        public async Task<int> DemNguoiDungHoatDongAsync()
+        {
+            try
+            {
+                return await _context.NguoiDungs
+                    .CountAsync(u => u.TrangThaiHoatDong);
+            }
+            catch (Exception)
+            {
+                return 0;
             }
         }
     }

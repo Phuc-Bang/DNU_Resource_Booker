@@ -175,8 +175,6 @@ E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\rjimswa.dswa.cache.json
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\scopedcss\bundle\DNUResourceBooker.Web.styles.css
-E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\compressed\xi8ubiz0pz-j0294b2mym.gz
-E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\compressed\lebiax1cug-hzcod9kal9.gz
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\staticwebassets.build.json
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\staticwebassets.build.json.cache
 E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\staticwebassets.development.json
@@ -376,3 +374,5 @@ E:\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\DNUResourceBooker.Web.pdb
 E:\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\DNUResourceBooker.Web.genruntimeconfig.cache
 E:\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\ref\DNUResourceBooker.Web.dll
 E:\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\compressed\xi8ubiz0pz-to71l9hom8.gz
+E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\compressed\xi8ubiz0pz-hmq3lfam0z.gz
+E:\BTL\DNU_Resource_Booker\FrontEnd\obj\Debug\net9.0\compressed\lebiax1cug-f3wfjz7k7m.gz

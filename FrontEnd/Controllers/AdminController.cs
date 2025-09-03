@@ -17,6 +17,12 @@ namespace DNUResourceBooker.Web.Controllers
             _logger = logger;
         }
 
+        // GET: Admin/Index - Redirect to Dashboard
+        public IActionResult Index()
+        {
+            return RedirectToAction("Dashboard");
+        }
+
         // GET: Admin/Dashboard
         public async Task<IActionResult> Dashboard()
         {

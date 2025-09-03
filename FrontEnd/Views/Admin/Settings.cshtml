@@ -37,19 +37,31 @@
         <!-- Tab Content -->
         <div id="generalTabContent">
             <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-cog"></i> Cài đặt chung</h2>
-            <form>
+            <form id="generalSettingsForm">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tên hệ thống</label>
+                        <input type="text" id="systemName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phiên bản</label>
+                        <input type="text" id="version" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả hệ thống</label>
+                        <textarea id="description" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")></textarea>
+                    </div>
+                    <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Múi giờ</label>
-                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
-                            <option value="Asia/Ho_Chi_Minh" selected>Asia/Ho_Chi_Minh (GMT+7)</option>
+                        <select id="timeZone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                            <option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh (GMT+7)</option>
                             <option value="UTC">UTC (GMT+0)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Ngôn ngữ</label>
-                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
-                            <option value="vi" selected>Tiếng Việt</option>
+                        <select id="language" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled")>
+                            <option value="vi">Tiếng Việt</option>
                             <option value="en">English</option>
                         </select>
                     </div>
@@ -65,18 +77,34 @@
         </div>
         <div id="emailTabContent" class="hidden">
             <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-envelope"></i> Cài đặt email</h2>
-            <form>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Server</label>
-                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+            <form id="emailSettingsForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Server</label>
+                        <input type="text" id="smtpServer" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Port</label>
+                        <input type="number" id="smtpPort" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email gửi đi</label>
+                        <input type="email" id="emailFrom" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tên hiển thị</label>
+                        <input type="text" id="emailDisplayName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
                 </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Email gửi đi</label>
-                    <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
-                </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu email</label>
-                    <input type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="enableSSL" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="enableSSL" class="text-sm font-medium text-gray-700">Bật SSL</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="enableNotifications" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="enableNotifications" class="text-sm font-medium text-gray-700">Bật thông báo email</label>
+                    </div>
                 </div>
                 <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
                     <i class="fas fa-save"></i> Lưu thay đổi
@@ -85,14 +113,42 @@
         </div>
         <div id="bookingTabContent" class="hidden">
             <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-calendar-check"></i> Cài đặt đặt chỗ</h2>
-            <form>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian tối đa đặt trước (ngày)</label>
-                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+            <form id="bookingSettingsForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian đặt trước tối thiểu (ngày)</label>
+                        <input type="number" id="minBookingAdvance" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian đặt trước tối đa (ngày)</label>
+                        <input type="number" id="maxBookingAdvance" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian sử dụng tối thiểu (phút)</label>
+                        <input type="number" id="minUsageTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian sử dụng tối đa (giờ)</label>
+                        <input type="number" id="maxUsageTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giờ mở cửa</label>
+                        <input type="time" id="openingTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giờ đóng cửa</label>
+                        <input type="time" id="closingTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
                 </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Số lượt đặt tối đa/ngày</label>
-                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="autoApprove" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="autoApprove" class="text-sm font-medium text-gray-700">Tự động duyệt đặt chỗ</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="allowOverlap" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="allowOverlap" class="text-sm font-medium text-gray-700">Cho phép đặt chỗ trùng lịch</label>
+                    </div>
                 </div>
                 <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
                     <i class="fas fa-save"></i> Lưu thay đổi
@@ -101,14 +157,38 @@
         </div>
         <div id="securityTabContent" class="hidden">
             <h2 class="text-lg font-semibold text-dnuBlue mb-4 flex items-center gap-2"><i class="fas fa-shield-alt"></i> Bảo mật</h2>
-            <form>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Yêu cầu xác thực 2 lớp</label>
-                    <input type="checkbox" class="mr-3" @(isAdmin ? "" : "disabled") />
+            <form id="securitySettingsForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Độ dài mật khẩu tối thiểu</label>
+                        <input type="number" id="minPasswordLength" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian hết hạn session (phút)</label>
+                        <input type="number" id="sessionTimeout" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Số lần đăng nhập sai tối đa</label>
+                        <input type="number" id="maxLoginAttempts" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Thời gian khóa tài khoản (phút)</label>
+                        <input type="number" id="lockoutDuration" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                    </div>
                 </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Đổi mật khẩu định kỳ (ngày)</label>
-                    <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-dnuBlue" @(isAdmin ? "" : "disabled") />
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="require2FA" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="require2FA" class="text-sm font-medium text-gray-700">Yêu cầu xác thực 2 lớp</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="logLoginAttempts" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="logLoginAttempts" class="text-sm font-medium text-gray-700">Ghi log đăng nhập</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="enableCaptcha" class="mr-3" @(isAdmin ? "" : "disabled")>
+                        <label for="enableCaptcha" class="text-sm font-medium text-gray-700">Bật CAPTCHA</label>
+                    </div>
                 </div>
                 <button type="submit" class="bg-dnuBlue text-white px-6 py-3 rounded-lg font-bold hover:bg-dnuLightBlue transition flex items-center gap-2" @(isAdmin ? "" : "disabled")>
                     <i class="fas fa-save"></i> Lưu thay đổi
@@ -120,6 +200,11 @@
 
 @section Scripts {
     <script>
+        // Global variables
+        let currentSettings = {};
+        const API_BASE_URL = '/api/admin';
+
+        // Utility functions
         function sendAdminLog(msg, data) {
             let logMsg = `[${new Date().toLocaleString()}] ${msg}` + (data !== undefined ? (': ' + JSON.stringify(data)) : '');
             fetch('/api/admin/log', {
@@ -129,9 +214,113 @@
             });
             console.log(msg, data);
         }
-        sendAdminLog('[Admin] Settings loaded', {
-            NguoiDung: '@(ViewBag.NguoiDung != null ? Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.NguoiDung) : "null")'
-        });
+
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+
+        // Load settings from API
+        async function loadSettings() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/settings`);
+                const result = await response.json();
+                
+                if (result.ThanhCong && result.DuLieu) {
+                    currentSettings = result.DuLieu;
+                    populateForms();
+                    sendAdminLog('[Admin] Settings loaded successfully', currentSettings);
+                } else {
+                    showNotification('Không thể tải cài đặt hệ thống', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showNotification('Lỗi khi tải cài đặt hệ thống', 'error');
+            }
+        }
+
+        // Populate forms with current settings
+        function populateForms() {
+            // General Settings
+            if (currentSettings.General) {
+                document.getElementById('systemName').value = currentSettings.General.SystemName || '';
+                document.getElementById('version').value = currentSettings.General.Version || '';
+                document.getElementById('description').value = currentSettings.General.Description || '';
+                document.getElementById('timeZone').value = currentSettings.General.TimeZone || 'Asia/Ho_Chi_Minh';
+                document.getElementById('language').value = currentSettings.General.Language || 'vi';
+                document.getElementById('maintenanceMode').checked = currentSettings.General.MaintenanceMode || false;
+            }
+
+            // Email Settings
+            if (currentSettings.Email) {
+                document.getElementById('smtpServer').value = currentSettings.Email.SmtpServer || '';
+                document.getElementById('smtpPort').value = currentSettings.Email.SmtpPort || 587;
+                document.getElementById('emailFrom').value = currentSettings.Email.EmailFrom || '';
+                document.getElementById('emailDisplayName').value = currentSettings.Email.EmailDisplayName || '';
+                document.getElementById('enableSSL').checked = currentSettings.Email.EnableSSL || false;
+                document.getElementById('enableNotifications').checked = currentSettings.Email.EnableNotifications || false;
+            }
+
+            // Booking Settings
+            if (currentSettings.Booking) {
+                document.getElementById('minBookingAdvance').value = currentSettings.Booking.MinBookingAdvance || 2;
+                document.getElementById('maxBookingAdvance').value = currentSettings.Booking.MaxBookingAdvance || 30;
+                document.getElementById('minUsageTime').value = currentSettings.Booking.MinUsageTime || 30;
+                document.getElementById('maxUsageTime').value = currentSettings.Booking.MaxUsageTime || 8;
+                document.getElementById('openingTime').value = currentSettings.Booking.OpeningTime || '07:00';
+                document.getElementById('closingTime').value = currentSettings.Booking.ClosingTime || '22:00';
+                document.getElementById('autoApprove').checked = currentSettings.Booking.AutoApprove || false;
+                document.getElementById('allowOverlap').checked = currentSettings.Booking.AllowOverlap || false;
+            }
+
+            // Security Settings
+            if (currentSettings.Security) {
+                document.getElementById('minPasswordLength').value = currentSettings.Security.MinPasswordLength || 8;
+                document.getElementById('sessionTimeout').value = currentSettings.Security.SessionTimeout || 30;
+                document.getElementById('maxLoginAttempts').value = currentSettings.Security.MaxLoginAttempts || 5;
+                document.getElementById('lockoutDuration').value = currentSettings.Security.LockoutDuration || 15;
+                document.getElementById('require2FA').checked = currentSettings.Security.Require2FA || false;
+                document.getElementById('logLoginAttempts').checked = currentSettings.Security.LogLoginAttempts || false;
+                document.getElementById('enableCaptcha').checked = currentSettings.Security.EnableCaptcha || false;
+            }
+        }
+
+        // Save settings to API
+        async function saveSettings(category, settings) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/settings/${category}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(settings)
+                });
+
+                const result = await response.json();
+                
+                if (result.ThanhCong) {
+                    showNotification(result.ThongBao || 'Cập nhật thành công');
+                    sendAdminLog(`[Admin] ${category} settings saved successfully`, settings);
+                } else {
+                    showNotification(result.ThongBao || 'Có lỗi xảy ra', 'error');
+                }
+            } catch (error) {
+                console.error(`Error saving ${category} settings:`, error);
+                showNotification('Lỗi khi lưu cài đặt', 'error');
+            }
+        }
+
         // Tab functionality
         const tabs = ['general', 'email', 'booking', 'security'];
         tabs.forEach(tab => {
@@ -147,10 +336,76 @@
                 sendAdminLog('[Admin] Settings tab switched', tab);
             });
         });
-        // Debug log khi submit form ở mỗi tab
-        document.querySelectorAll('#generalTabContent form, #emailTabContent form, #bookingTabContent form, #securityTabContent form').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                sendAdminLog('[Admin] Settings form submitted', { tab: this.closest('div[id$="TabContent"]').id, formData: Object.fromEntries(new FormData(this)) });
+
+        // Form submission handlers
+        document.getElementById('generalSettingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                SystemName: document.getElementById('systemName').value,
+                Version: document.getElementById('version').value,
+                Description: document.getElementById('description').value,
+                TimeZone: document.getElementById('timeZone').value,
+                Language: document.getElementById('language').value,
+                MaintenanceMode: document.getElementById('maintenanceMode').checked
+            };
+            
+            await saveSettings('general', settings);
+        });
+
+        document.getElementById('emailSettingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                SmtpServer: document.getElementById('smtpServer').value,
+                SmtpPort: parseInt(document.getElementById('smtpPort').value),
+                EmailFrom: document.getElementById('emailFrom').value,
+                EmailDisplayName: document.getElementById('emailDisplayName').value,
+                EnableSSL: document.getElementById('enableSSL').checked,
+                EnableNotifications: document.getElementById('enableNotifications').checked
+            };
+            
+            await saveSettings('email', settings);
+        });
+
+        document.getElementById('bookingSettingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                MinBookingAdvance: parseInt(document.getElementById('minBookingAdvance').value),
+                MaxBookingAdvance: parseInt(document.getElementById('maxBookingAdvance').value),
+                MinUsageTime: parseInt(document.getElementById('minUsageTime').value),
+                MaxUsageTime: parseInt(document.getElementById('maxUsageTime').value),
+                OpeningTime: document.getElementById('openingTime').value,
+                ClosingTime: document.getElementById('closingTime').value,
+                AutoApprove: document.getElementById('autoApprove').checked,
+                AllowOverlap: document.getElementById('allowOverlap').checked
+            };
+            
+            await saveSettings('booking', settings);
+        });
+
+        document.getElementById('securitySettingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                MinPasswordLength: parseInt(document.getElementById('minPasswordLength').value),
+                SessionTimeout: parseInt(document.getElementById('sessionTimeout').value),
+                MaxLoginAttempts: parseInt(document.getElementById('maxLoginAttempts').value),
+                LockoutDuration: parseInt(document.getElementById('lockoutDuration').value),
+                Require2FA: document.getElementById('require2FA').checked,
+                LogLoginAttempts: document.getElementById('logLoginAttempts').checked,
+                EnableCaptcha: document.getElementById('enableCaptcha').checked
+            };
+            
+            await saveSettings('security', settings);
+        });
+
+        // Initialize settings when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            sendAdminLog('[Admin] Settings page loaded', {
+                NguoiDung: '@(ViewBag.NguoiDung != null ? Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.NguoiDung) : "null")'
             });
         });
     </script>
